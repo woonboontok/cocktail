@@ -14,8 +14,8 @@ const INVENTORY_CATEGORIES = {
   fresh_garnishes: "Fresh Produce, Dairy & Garnishes"
 };
 
-const INVENTORY_LAST_UPDATED = "28 November 2026";
-const INVENTORY_SYNC_VERSION = "20261128_3";
+const INVENTORY_LAST_UPDATED = "30 November 2026";
+const INVENTORY_SYNC_VERSION = "20261130_2";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -104,7 +104,9 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "creme-de-mure": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 16, refrigerate: "preferred", notes: "In stock: Giffard Crème de Mûre (Blackberry Liqueur) 700ml (70cl), 16% ABV. Rich wild blackberry liqueur for Bramble and berry cocktails. Refrigerate after opening." },
   "creme-de-violette": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 16, refrigerate: false, notes: "In stock: Giffard Crème de Violette Liqueur 700ml (70cl), 16% ABV. Fragrant violet blossom liqueur for classic Aviation, Blue Moon, and floral cocktails. No refrigeration needed unless opened." },
   "coconut-cream": { inStock: true, incoming: false, quantity: 1, unit: "can", refrigerate: "must", notes: "In stock: Sweet rich cream of coconut / coconut cream for Piña Colada and tropical drinks. Refrigerate after opening." },
-  "fresh-strawberries": { inStock: true, incoming: false, quantity: 1, unit: "pack", refrigerate: "must", notes: "Fresh strawberries; short shelf life; replenish during weekly grocery shopping. Keep refrigerated." }
+  "fresh-strawberries": { inStock: true, incoming: false, quantity: 1, unit: "pack", refrigerate: "must", notes: "Fresh strawberries; short shelf life; replenish during weekly grocery shopping. Keep refrigerated." },
+  "tsipouro-tyrnavou": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Tsipouro Tyrnavou, 200ml, 40% ABV." },
+  "lawrenny-espresso-martini": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Shake over ice and serve chilled." }
 };
 
 const INGREDIENT_GROUPS = {
@@ -231,11 +233,19 @@ const INGREDIENT_GROUPS = {
   },
   "sidecar-base": {
     label: "Sidecar Base Spirit",
-    inventoryIds: ["hennessy-vsop-cognac", "otard-xo-gold-cognac", "premier-french-brandy-napoleon-special-reserve", "tanqueray-gin", "bacardi-superior", "jim-beam-black"]
+    inventoryIds: ["hennessy-vsop-cognac", "otard-xo-gold-cognac", "premier-french-brandy-napoleon-special-reserve", "tsipouro-tyrnavou", "tanqueray-gin", "bacardi-superior", "jim-beam-black"]
   },
   "pisco": {
     label: "Pisco",
     inventoryIds: ["pisco"]
+  },
+  "pisco-sour-spirit": {
+    label: "Pisco / Tsipouro Sour Base",
+    inventoryIds: ["pisco", "tsipouro-tyrnavou"]
+  },
+  "tsipouro": {
+    label: "Tsipouro",
+    inventoryIds: ["tsipouro-tyrnavou"]
   },
   "triple-sec": {
     label: "Triple Sec / Orange Liqueur",
@@ -456,12 +466,14 @@ const DEFAULT_INVENTORY = [
 
   // --- BASE SPIRITS (Shopping List / Expansion) ---
   { id: "pisco", name: "BarSol Pisco Primero Quebranta 700ml", category: "spirits", subCategory: "Brandy › Pisco", spiritFamily: "Brandy", spiritStyle: "Pisco", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 41.3, notes: "In stock: BarSol Pisco Primero Quebranta (41.3% ABV, 700ml). Artisanal Peruvian unaged grape brandy distilled from 100% Quebranta grapes in Bodega San Isidro, Ica Valley. Subtle floral, dried fruit, and citrus notes; the benchmark spirit for Pisco Sour, Pisco Punch, and Chilcano." },
+  { id: "tsipouro-tyrnavou", name: "Tsipouro Tyrnavou 200ml", category: "spirits", subCategory: "Brandy › Tsipouro", spiritFamily: "Brandy", spiritStyle: "Tsipouro", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Tsipouro Tyrnavou, 200ml, 40% ABV. Greek pomace spirit; serve neat or chilled, or use in spirit-forward cocktails." },
   { id: "giffard-cachaca-thoquino", name: "Giffard Cachaça Thoquino 700ml", category: "spirits", subCategory: "Rum › Cachaça", spiritFamily: "Rum", spiritStyle: "Cachaça", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Giffard Cachaça Thoquino, 40% ABV, 700ml. Award-winning Brazilian sugarcane agricole spirit with fresh-cut grass, floral citrus peel, and clean sweetness. The definitive premium base for Caipirinha, Batida, and Brazilian Mule." },
 
   // --- LIQUEURS (User In Stock) ---
   { id: "disaronno-amaretto", name: "Disaronno Originale Amaretto Liqueur 700ml", category: "liqueurs", subCategory: "Nut & Spice", inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 28, notes: "In stock: 1 bottle. Incoming spare: Disaronno Originale Amaretto 700ml (28% ABV)." },
   { id: "kahlua", name: "Kahlúa Coffee Liqueur", category: "liqueurs", subCategory: "Coffee", inStock: true, abv: 20, notes: "Mexican Arabica coffee and sugarcane rum liqueur for White Russian and B-52." },
   { id: "walcher-coffee", name: "Walcher Premium Coffee Liqueur", category: "liqueurs", subCategory: "Coffee", inStock: true, abv: 20, notes: "Artisanal South Tyrol organic coffee liqueur with deep espresso roast." },
+  { id: "lawrenny-espresso-martini", name: "Lawrenny Espresso Martini 1000ml", category: "liqueurs", subCategory: "Ready-to-Serve Cocktails › Coffee", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Tasmanian cold-brew coffee cocktail with local bush and meadow honey, toasted wattle seed, vanilla, nutmeg, cinnamon, and cocoa. Shake over ice and serve chilled." },
   { id: "cointreau", name: "Cointreau", category: "liqueurs", subCategory: "Citrus & Orange", inStock: true, abv: 40, notes: "Premier French 40% ABV crystal triple sec. Essential for Margarita and Sidecar." },
   { id: "grand-marnier", name: "Grand Marnier 350ml", category: "liqueurs", subCategory: "Citrus & Orange", inStock: true, quantity: 1, unit: "bottle", abv: 40, notes: "Existing 350ml bottle of Cognac-based bitter orange liqueur." },
   { id: "grand-marnier-700ml", name: "Grand Marnier 700ml", category: "liqueurs", subCategory: "Citrus & Orange", inStock: true, quantity: 1, unit: "bottle", abv: 40, notes: "Received spare 700ml bottle of Cognac-based bitter orange liqueur." },
@@ -758,7 +770,7 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for after dinner or alongside a small dessert, when you’re in an indulgent and unhurried mood. Serve it cold in the suggested glass and sip slowly, like a liquid dessert.",
     difficulty: 3,
     popularity: 9.9,
-    proTip: "Freshly pulled hot espresso produces the thickest crema! The temperature contrast against ice shocks the oils into creating a luxuriant, velvety froth. Float 3 coffee beans for health, wealth, and happiness.\n\nClassic 1-Ingredient Variants:\n• Hazelnut Espresso Martini: Add or swap 0.75 oz of Frangelico Hazelnut Liqueur for a toasted nutty, Nutella-like finish.\n• Mezcal Espresso Martini: Swap vodka for Topanito Mezcal for an astonishing pairing of smoke, roasted agave, and espresso.",
+    proTip: "Freshly pulled hot espresso produces the thickest crema! The temperature contrast against ice shocks the oils into creating a luxuriant, velvety froth. Float 3 coffee beans for health, wealth, and happiness.\n\nReady-to-serve shortcut: Lawrenny Espresso Martini is a complete cocktail, not a coffee-liqueur substitute. Use its separate ready-to-serve recipe rather than combining it with these scratch ingredients.\n\nClassic 1-Ingredient Variants:\n• Hazelnut Espresso Martini: Add or swap 0.75 oz of Frangelico Hazelnut Liqueur for a toasted nutty, Nutella-like finish.\n• Mezcal Espresso Martini: Swap vodka for Topanito Mezcal for an astonishing pairing of smoke, roasted agave, and espresso.",
     ingredients: [
       { amountOz: "1.5 oz", amountMl: "45 ml", item: "Absolut Vodka Original Blue", substitute: "Smirnoff Red Vodka", inventoryId: "absolut-blue", ingredientGroup: "neutral-vodka" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Kahlúa Coffee Liqueur", substitute: "Frangelico Hazelnut Liqueur (Hazelnut Martini) or Walcher Coffee", inventoryId: "kahlua" },
@@ -774,6 +786,30 @@ const DEFAULT_DRINKS = [
       "Carefully float 3 coffee beans on the center of the dense crema foam (health, wealth, happiness)."
     ],
     tags: ["vodka", "kahlua", "frangelico", "coffee", "espresso", "modern-classic", "after-dinner", "in-stock"]
+  },
+  {
+    id: "lawrenny-ready-espresso-martini",
+    name: "Lawrenny Ready-to-Serve Espresso Martini",
+    otherNames: "Lawrenny Espresso Martini",
+    category: "Cocktail",
+    baseSpirit: "Liqueur/Wine",
+    glassware: "Coupe / Martini",
+    alcoholLevel: "Medium (~18% ABV before dilution)",
+    alcoholScore: 3,
+    tasteProfile: "Honeyed Cold Brew, Mocha, Toasted Wattle Seed & Warm Spice",
+    bestMoment: "Best for an after-dinner treat or an easy round with friends, when you want rich coffee flavor without building a cocktail from separate ingredients. Shake it very cold and serve at once in a chilled coupe.",
+    difficulty: 1,
+    popularity: 8.8,
+    proTip: "Lawrenny describes this as a complete espresso martini made with cold-brew coffee, local bush and meadow honey, toasted wattle seed, vanilla, nutmeg, cinnamon, and cocoa. The producer says to pour over ice, shake, and serve; the 90 ml measure here is a suggested single serve, not a stated producer measure.",
+    ingredients: [
+      { amountOz: "3 oz", amountMl: "90 ml", item: "Lawrenny Espresso Martini", substitute: "Serve as bottled; no additional vodka, coffee liqueur, espresso, or syrup needed", inventoryId: "lawrenny-espresso-martini" }
+    ],
+    instructions: [
+      "Measure 90 ml of Lawrenny Espresso Martini into a shaker filled with ice.",
+      "Shake until very cold and lightly frothy, about 10 seconds.",
+      "Strain into a chilled coupe or martini glass and serve immediately."
+    ],
+    tags: ["lawrenny", "espresso-martini", "ready-to-serve", "coffee", "after-dinner", "in-stock"]
   },
   {
     id: "mojito",
@@ -1324,21 +1360,21 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for a calm evening after the day has slowed down, when you’re in a reflective and unhurried mood. Serve it as directed and take small, deliberate sips.",
     difficulty: 2,
     popularity: 9.5,
-    proTip: "Sugar only half the coupe rim so the crunchy sweetness is optional. The classic 2 : 0.75 : 0.75 ratio strikes an ideal balance between rich grape spirit and tart citrus.\n\nFamous 1-Ingredient Sour / Daisy Family Variants:\n• White Lady (Chelsea Sidecar): Swap Cognac for 1.5 oz Tanqueray London Dry Gin (and optionally add 0.5 oz egg white) for a crisp, floral, porcelain-foamed classic.\n• Between the Sheets: Split the base with 1 oz Bacardi Superior White Rum and 1 oz Cognac/Bourbon with Cointreau and lemon juice for a drier, prohibition-era twist.\n• Margarita: Swap Cognac for Tequila and lemon for fresh lime juice!",
+    proTip: "Sugar only half the coupe rim so the crunchy sweetness is optional. The classic 2 : 0.75 : 0.75 ratio strikes an ideal balance between rich grape spirit and tart citrus. Tsipouro Tyrnavou makes a drier, more rustic Greek pomace-spirit variation; use the same measure and adjust sweetness to taste.\n\nFamous 1-Ingredient Sour / Daisy Family Variants:\n• White Lady (Chelsea Sidecar): Swap Cognac for 1.5 oz Tanqueray London Dry Gin (and optionally add 0.5 oz egg white) for a crisp, floral, porcelain-foamed classic.\n• Between the Sheets: Split the base with 1 oz Bacardi Superior White Rum and 1 oz Cognac/Bourbon with Cointreau and lemon juice for a drier, prohibition-era twist.\n• Margarita: Swap Cognac for Tequila and lemon for fresh lime juice!",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Cognac / French Brandy (or Bourbon)", substitute: "Tanqueray Gin (White Lady), Bacardi White Rum (Between the Sheets), or Jim Beam Black", inventoryId: "hennessy-vsop-cognac", ingredientGroup: "sidecar-base" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Cognac / French Brandy (or Bourbon)", substitute: "Tsipouro Tyrnavou (Greek pomace-spirit variation), Tanqueray Gin (White Lady), Bacardi White Rum (Between the Sheets), or Jim Beam Black", inventoryId: "hennessy-vsop-cognac", ingredientGroup: "sidecar-base" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Cointreau", substitute: "Grand Marnier (Grand Sidecar) or Lumina Triple Sec", inventoryId: "cointreau", ingredientGroup: "triple-sec" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons", ingredientGroup: "fresh-lemon" },
       { amountOz: "Rim", amountMl: "Rim", item: "Granulated Sugar", substitute: "Superfine sugar rim", inventoryId: "granulated-sugar" }
     ],
     instructions: [
       "Wet half the rim of a coupe glass with a lemon wedge and dip into granulated sugar.",
-      "Combine spirit (cognac, gin, or rum), Cointreau, and fresh lemon juice in a shaker with ice.",
+      "Combine spirit (cognac, tsipouro, gin, or rum), Cointreau, and fresh lemon juice in a shaker with ice.",
       "Shake with vigor for 12 seconds until frosty.",
       "Double strain into the prepared coupe glass.",
       "Garnish with an expressed orange or lemon twist."
     ],
-    tags: ["brandy", "cognac", "gin", "rum", "cointreau", "sour", "classic", "paris", "in-stock"]
+    tags: ["brandy", "cognac", "tsipouro", "gin", "rum", "cointreau", "sour", "classic", "paris", "in-stock"]
   },
   {
     id: "penicillin",
@@ -1673,21 +1709,21 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for the quiet moment before dinner or the first round of an evening, when you’re in a curious and conversation-ready mood. Serve it chilled and take small sips to follow the herbal finish.",
     difficulty: 3,
     popularity: 9.5,
-    proTip: "Always drop Angostura bitters directly onto the egg white foam rather than into the shaker. The bitters sit as aromatic art on top.",
+    proTip: "Always drop Angostura bitters directly onto the egg white foam rather than into the shaker. For a Greek pomace-spirit variation, use Tsipouro Tyrnavou in the same measure as the pisco; its profile is more rustic and can be more assertive, so taste before adding the full syrup measure.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "BarSol Pisco Primero Quebranta", substitute: "Tanqueray Gin (Gin Sour) or Bacardi Rum", inventoryId: "pisco", ingredientGroup: "pisco" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "BarSol Pisco Primero Quebranta", substitute: "Tsipouro Tyrnavou (Greek pomace-spirit variation), Tanqueray Gin (Gin Sour), or Bacardi Rum", inventoryId: "pisco", ingredientGroup: "pisco-sour-spirit" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Fresh Lime Juice", substitute: "Fresh key lime juice", inventoryId: "fresh-limes" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Simple Syrup", substitute: "Rich simple syrup", inventoryId: "simple-syrup" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Egg White", substitute: "Aquafaba", inventoryId: "egg-white" },
       { amountOz: "3 drops", amountMl: "3 drops", item: "Angostura Bitters (on foam)", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" }
     ],
     instructions: [
-      "Dry shake pisco, lime juice, simple syrup, and egg white without ice for 10 seconds.",
+      "Dry shake pisco or Tsipouro Tyrnavou, lime juice, simple syrup, and egg white without ice for 10 seconds.",
       "Add ice and wet shake hard for 12 seconds until thoroughly chilled and foamy.",
       "Double strain into a chilled coupe glass.",
       "Carefully drop 3 drops of Angostura bitters on the dense white foam."
     ],
-    tags: ["pisco", "sour", "egg-white", "south-america", "silky", "in-stock"]
+    tags: ["pisco", "tsipouro", "sour", "egg-white", "south-america", "silky", "in-stock"]
   },
   {
     id: "bramble",
