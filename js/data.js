@@ -14,8 +14,8 @@ const INVENTORY_CATEGORIES = {
   fresh_garnishes: "Fresh Produce, Dairy & Garnishes"
 };
 
-const INVENTORY_LAST_UPDATED = "30 November 2026";
-const INVENTORY_SYNC_VERSION = "20261130_2";
+const INVENTORY_LAST_UPDATED = "5 December 2026";
+const INVENTORY_SYNC_VERSION = "20261205_2";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -106,7 +106,9 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "coconut-cream": { inStock: true, incoming: false, quantity: 1, unit: "can", refrigerate: "must", notes: "In stock: Sweet rich cream of coconut / coconut cream for Piña Colada and tropical drinks. Refrigerate after opening." },
   "fresh-strawberries": { inStock: true, incoming: false, quantity: 1, unit: "pack", refrigerate: "must", notes: "Fresh strawberries; short shelf life; replenish during weekly grocery shopping. Keep refrigerated." },
   "tsipouro-tyrnavou": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Tsipouro Tyrnavou, 200ml, 40% ABV." },
-  "lawrenny-espresso-martini": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Shake over ice and serve chilled." }
+  "lawrenny-espresso-martini": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Shake over ice and serve chilled." },
+  "rittenhouse-rye": { inStock: false, incoming: true, quantity: 0, unit: "bottle", abv: 50, notes: "Incoming order: Rittenhouse Straight Rye Whisky 750ml (Agent Stock), 50% ABV (100 Proof)." },
+  "absolut-blue": { inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Absolut Vodka - Blue (Original) 700ml (40% ABV)." }
 };
 
 const INGREDIENT_GROUPS = {
@@ -160,19 +162,19 @@ const INGREDIENT_GROUPS = {
   },
   "rye-whiskey": {
     label: "Rye Whiskey",
-    inventoryIds: ["jd-bonded-rye"]
+    inventoryIds: ["jd-bonded-rye", "rittenhouse-rye"]
   },
   "rye-bourbon": {
     label: "Rye / Bourbon Whiskey",
-    inventoryIds: ["jd-bonded-rye", "jim-beam-black", "jack-daniels-black-label"]
+    inventoryIds: ["jd-bonded-rye", "rittenhouse-rye", "jim-beam-black", "jack-daniels-black-label"]
   },
   "shot-whiskey": {
     label: "Shot & Mixer Whiskey",
-    inventoryIds: ["jameson-irish-whiskey", "jim-beam-black", "jack-daniels-black-label", "jd-bonded-rye"]
+    inventoryIds: ["jameson-irish-whiskey", "jim-beam-black", "jack-daniels-black-label", "jd-bonded-rye", "rittenhouse-rye"]
   },
   "tonight-whiskey": {
     label: "Tonight Not Going Home Whiskey",
-    inventoryIds: ["jd-bonded-rye", "jim-beam-black", "jw-black-label", "jack-daniels-black-label"]
+    inventoryIds: ["jd-bonded-rye", "rittenhouse-rye", "jim-beam-black", "jw-black-label", "jack-daniels-black-label"]
   },
   "french-75-spirit": {
     label: "French 75 Base Spirit",
@@ -186,6 +188,7 @@ const INGREDIENT_GROUPS = {
     label: "Old Fashioned Base Spirit",
     inventoryIds: [
       "jd-bonded-rye",
+      "rittenhouse-rye",
       "jack-daniels-black-label",
       "jim-beam-black",
       "mount-gay-black-barrel",
@@ -436,6 +439,7 @@ const INGREDIENT_GROUPS_BY_INVENTORY_ID = Object.entries(INGREDIENT_GROUPS).redu
 const DEFAULT_INVENTORY = [
   // --- BASE SPIRITS (User In Stock) ---
   { id: "jd-bonded-rye", name: "Jack Daniel's Bonded Rye Tennessee Whiskey", category: "spirits", subCategory: "Whiskey › Tennessee Rye", spiritFamily: "Whiskey", spiritStyle: "Tennessee Rye", inStock: true, abv: 50, notes: "Bold 100-proof rye with cracked pepper, baking spice, and oak." },
+  { id: "rittenhouse-rye", name: "Rittenhouse Straight Rye Whisky 750ml (Agent Stock)", category: "spirits", subCategory: "Whiskey › Straight Rye", spiritFamily: "Whiskey", spiritStyle: "Straight Rye", inStock: false, incoming: true, quantity: 0, unit: "bottle", abv: 50, premium: false, refrigerate: false, notes: "Incoming order: Rittenhouse Straight Rye Whisky 750ml (Agent Stock), 50% ABV (100 Proof). Classic bartender-favorite Kentucky bottled-in-bond straight rye for Manhattan, Sazerac, and Vieux Carre." },
   { id: "jack-daniels-black-label", name: "Jack Daniel's Black Label Extra Aged Tennessee Whiskey 700ml", category: "spirits", subCategory: "Whiskey › Tennessee", spiritFamily: "Whiskey", spiritStyle: "Tennessee Whiskey", inStock: true, incoming: false, quantity: 1.5, unit: "bottle", abv: 40, notes: "One full 700ml bottle plus one existing bottle about half full (1.5 bottle-equivalents total). Classic charcoal-mellowed Tennessee whiskey with mellow oak, vanilla, and caramel notes." },
   { id: "jim-beam-black", name: "Jim Beam Black Aged Bourbon", category: "spirits", subCategory: "Whiskey › Bourbon", spiritFamily: "Whiskey", spiritStyle: "Bourbon", inStock: true, abv: 43, notes: "Extra-aged Kentucky straight bourbon. Rich caramel and vanilla." },
   { id: "jw-black-label", name: "Johnnie Walker Black Label Scotch Whisky", category: "spirits", subCategory: "Whiskey › Scotch", spiritFamily: "Whiskey", spiritStyle: "Scotch", inStock: true, abv: 40, notes: "12-year blended Scotch whisky with balanced fruit and gentle peat smoke." },
@@ -453,7 +457,7 @@ const DEFAULT_INVENTORY = [
   { id: "codigo-1530-reposado-cristalino", name: "Codigo 1530 Reposado Cristalino Tequila (750ml)", category: "spirits", subCategory: "Agave › Tequila Reposado Cristalino", spiritFamily: "Agave", spiritStyle: "Reposado Cristalino", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, premium: true, notes: "In stock: 750ml bottle at 40% ABV. Oak-aged reposado tequila charcoal-filtered to a clear spirit; its agave, vanilla, and oak notes suit Margaritas, Palomas, and spirit-forward tequila cocktails." },
   { id: "topanito-mezcal-artesanal-espadin", name: "Topanito Mezcal Artesanal Espadín", category: "spirits", subCategory: "Agave › Mezcal", spiritFamily: "Agave", spiritStyle: "Mezcal", inStock: true, incoming: false, quantity: 1, unit: "bottle", proof: "52% ABV", abv: 52, notes: "Artisanal mezcal with smoky agave, mineral lift, and citrus." },
   { id: "smirnoff-red", name: "Smirnoff Red Vodka", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, abv: 37.5, notes: "Ultra-clean triple-distilled neutral vodka for Moscow Mule and Kamikaze." },
-  { id: "absolut-blue", name: "Absolut Vodka Original Blue", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, abv: 40, notes: "Rich Swedish winter wheat vodka for Espresso Martini and Cosmopolitan." },
+  { id: "absolut-blue", name: "Absolut Vodka Original Blue", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Absolut Vodka - Blue (Original) 700ml (40% ABV). Rich Swedish winter wheat vodka for Espresso Martini and Cosmopolitan." },
   { id: "absolut-citron", name: "Absolut Citron Vodka 1000ml", category: "spirits", subCategory: "Vodka › Flavored / Citrus", spiritFamily: "Vodka", spiritStyle: "Citrus Vodka", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Swedish winter wheat vodka infused with natural citrus flavors from lemon and lime peel, with no added sugar. The definitive spirit behind Toby Cecchini's 1988 Cosmopolitan and the classic Lemon Drop." },
   { id: "jameson-irish-whiskey", name: "Jameson Irish Whiskey 700ml", category: "spirits", subCategory: "Whiskey › Irish", spiritFamily: "Whiskey", spiritStyle: "Irish", inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Jameson Irish Whiskey 700ml (40% ABV)." },
   { id: "the-botanist-gin", name: "The Botanist Islay Dry Gin (1 Litre)", category: "spirits", subCategory: "Gin › Islay Dry", spiritFamily: "Gin", spiritStyle: "Islay Dry", inStock: true, quantity: 1, unit: "bottle", abv: 46, premium: true, notes: "Forager's gin from Bruichladdich Distillery, Islay. 22 hand-foraged local botanicals plus 9 classic gin botanicals. Complex, floral, and herbaceous." },
@@ -627,7 +631,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.9,
     proTip: "Keep the classic build spirit-forward: use 2 oz rye or bourbon, 0.25 oz syrup, and 3 dashes of bitters. Never muddle fruit; express the orange peel oils over the drink.\n\nVariants use the same bitters and orange garnish, with the base spirit and syrup creating the change:\n- Mount Gay Rum Old Fashioned: use 2 oz Mount Gay Black Barrel and 0.25 oz simple syrup. Its bourbon-cask finish adds vanilla and toasted oak, while the rum brings molasses and baking spice. Demerara deepens caramel; Myers's Dark Rum makes the result richer and more molasses-forward.\n- Oaxaca Old Fashioned: split the base into 1.5 oz reposado tequila and 0.5 oz mezcal, then use agave syrup. The mezcal adds smoke and the tequila keeps the agave core.\n- Anejo Tequila Old Fashioned: use 2 oz Teremana Anejo with demerara syrup for vanilla, caramel, and toasted oak.\n- Cristalino Tequila Old Fashioned: use 2 oz Codigo 1530 Reposado Cristalino with demerara syrup for soft oak and vanilla over agave, while the filtered spirit keeps the drink clear.\n- Brandy Old Fashioned: use 2 oz Hennessy VSOP or French brandy for rounder dried-fruit and spice notes.\nUse simple syrup for a cleaner classic; demerara deepens the caramel notes, while agave syrup keeps the Oaxaca version focused on agave.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye (or Jim Beam Black)", substitute: "Jim Beam Black Bourbon | Mount Gay Barbados Rum Black Barrel (Mount Gay Rum Old Fashioned) | Myers's Dark Rum (richer rum variant) | 1.5 oz reposado tequila + 0.5 oz mezcal (Oaxaca Old Fashioned) | Teremana Anejo (Anejo Tequila Old Fashioned) | Codigo 1530 Reposado Cristalino (Cristalino Tequila Old Fashioned) | Hennessy VSOP Cognac (Brandy Old Fashioned)", inventoryId: "jd-bonded-rye", ingredientGroup: "old-fashioned-base" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye (or Jim Beam Black)", substitute: "Rittenhouse Straight Rye Whisky | Jim Beam Black Bourbon | Mount Gay Barbados Rum Black Barrel (Mount Gay Rum Old Fashioned) | Myers's Dark Rum (richer rum variant) | 1.5 oz reposado tequila + 0.5 oz mezcal (Oaxaca Old Fashioned) | Teremana Anejo (Anejo Tequila Old Fashioned) | Codigo 1530 Reposado Cristalino (Cristalino Tequila Old Fashioned) | Hennessy VSOP Cognac (Brandy Old Fashioned)", inventoryId: "jd-bonded-rye", ingredientGroup: "old-fashioned-base" },
       { amountOz: "0.25 oz", amountMl: "7.5 ml", item: "Simple Syrup (or 1 sugar cube)", substitute: "Rich demerara syrup for rum and aged tequila variants | Agave syrup for the Oaxaca Old Fashioned | Brown sugar", inventoryId: "simple-syrup", ingredientGroup: "old-fashioned-sweetener" },
       { amountOz: "3 dashes", amountMl: "3 dashes", item: "Angostura Bitters", substitute: "Orange bitters + aromatic bitters", inventoryId: "angostura-bitters" },
       { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Orange Peel & Maraschino Cherry", substitute: "Expressed orange twist", inventoryId: "fresh-oranges" }
@@ -944,7 +948,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.7,
     proTip: "Always use Rye whiskey for classic spice and bite. Bourbon can make a Manhattan overly cloying when paired with sweet vermouth.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Jim Beam Black Aged Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Rittenhouse Straight Rye Whisky | Jim Beam Black Aged Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Martini Rosso Red Vermouth", substitute: "Sweet red vermouth", inventoryId: "martini-rosso" },
       { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" },
       { amountOz: "Garnish", amountMl: "Garnish", item: "Expressed orange twist (or maraschino cherry)", substitute: "Maraschino cherry", inventoryId: "fresh-oranges" }
@@ -1185,7 +1189,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.6,
     proTip: "Try a 1.5 : 1 : 1 ratio (1.5 oz Bourbon to 1 oz Campari and 1 oz Sweet Vermouth) so the whiskey shines through the assertive bitterness of Campari.",
     ingredients: [
-      { amountOz: "1.5 oz", amountMl: "45 ml", item: "Jim Beam Black Aged Bourbon", substitute: "Jack Daniel's Bonded Rye", inventoryId: "jim-beam-black", ingredientGroup: "rye-bourbon" },
+      { amountOz: "1.5 oz", amountMl: "45 ml", item: "Jim Beam Black Aged Bourbon", substitute: "Rittenhouse Straight Rye Whisky | Jack Daniel's Bonded Rye", inventoryId: "jim-beam-black", ingredientGroup: "rye-bourbon" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Campari", substitute: "Aperol (sweeter, lower ABV)", inventoryId: "campari" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Martini Rosso Red Vermouth", substitute: "Sweet red vermouth", inventoryId: "martini-rosso" },
       { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Orange Peel Twist", substitute: "Brandied cherry", inventoryId: "fresh-oranges" }
@@ -1331,7 +1335,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.6,
     proTip: "Serve neat in a thoroughly chilled glass with no ice. The absinthe rinse should coat the glass walls before being discarded, leaving an ethereal herbal aroma.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Jim Beam Black or Cognac", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Rittenhouse Straight Rye Whisky | Jim Beam Black or Cognac", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
       { amountOz: "1 tsp", amountMl: "5 ml", item: "Absinthe (Rinse)", substitute: "White Sambuca or Herbsaint rinse", inventoryId: "pere-kermanns-absinthe", ingredientGroup: "absinthe" },
       { amountOz: "1 cube", amountMl: "1 cube", item: "Sugar Cube (or 0.25 oz Simple Syrup)", substitute: "Simple syrup", inventoryId: "simple-syrup" },
       { amountOz: "3 dashes", amountMl: "3 dashes", item: "Peychaud's Bitters", substitute: "Angostura bitters (2 dashes)", inventoryId: "peychaud-bitters" },
@@ -1340,7 +1344,7 @@ const DEFAULT_DRINKS = [
     instructions: [
       "Chill an Old Fashioned rocks glass with crushed ice and water.",
       "In a mixing glass, muddle the sugar cube with Peychaud's (or Angostura) bitters and a splash of water until dissolved.",
-      "Add Jack Daniel's Bonded Rye and ice cubes; stir for 30 seconds.",
+      "Add rye whiskey and ice cubes; stir for 30 seconds.",
       "Dump the ice from the chilled rocks glass and pour in a dash of absinthe; roll to coat the inside walls and discard the excess.",
       "Strain the chilled rye into the absinthe-rinsed glass without ice.",
       "Express lemon peel oils over the drink, then discard the peel (traditional New Orleans style)."
@@ -1514,7 +1518,7 @@ const DEFAULT_DRINKS = [
     proTip: "The Morgenthaler secret: pairing Disaronno Amaretto with high-proof bourbon (Jim Beam Black / JD Bonded Rye) cuts the sweet almond liqueur into a magnificent, balanced masterpiece.",
     ingredients: [
       { amountOz: "1.5 oz", amountMl: "45 ml", item: "Disaronno Originale Amaretto", substitute: "Almond liqueur", inventoryId: "disaronno-amaretto" },
-      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Jim Beam Black Aged Bourbon", substitute: "Jack Daniel's Bonded Rye", inventoryId: "jim-beam-black", ingredientGroup: "rye-bourbon" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Jim Beam Black Aged Bourbon", substitute: "Rittenhouse Straight Rye Whisky (100 Proof) | Jack Daniel's Bonded Rye", inventoryId: "jim-beam-black", ingredientGroup: "rye-bourbon" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons" },
       { amountOz: "0.25 oz", amountMl: "7.5 ml", item: "Simple Syrup", substitute: "Demerara or agave", inventoryId: "simple-syrup" },
       { amountOz: "0.5 oz", amountMl: "15 ml", item: "Egg White", substitute: "Aquafaba or omit", inventoryId: "egg-white" }
@@ -1881,7 +1885,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.8,
     proTip: "Equal parts 4-way harmony: Bourbon, Aperol, Amaro Nonino, and Lemon Juice. Shaken cold, it is one of the most celebrated modern classics of the 21st century. With Amaro Nonino Quintessentia now in stock, you can enjoy this modern classic in its purest, intended form.",
     ingredients: [
-      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Jim Beam Black Aged Bourbon", substitute: "Jack Daniel's Bonded Rye", inventoryId: "jim-beam-black", ingredientGroup: "rye-bourbon" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Jim Beam Black Aged Bourbon", substitute: "Rittenhouse Straight Rye Whisky (100 Proof) | Jack Daniel's Bonded Rye", inventoryId: "jim-beam-black", ingredientGroup: "rye-bourbon" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Aperol", substitute: "Campari (for a darker, more bitter riff)", inventoryId: "aperol" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Amaro Nonino Quintessentia", substitute: "Disaronno/Campari mix or sweet vermouth", inventoryId: "amaro-nonino", ingredientGroup: "amaro" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh pressed lemon juice", inventoryId: "fresh-lemons" }
@@ -2115,7 +2119,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.6,
     proTip: "Walter Bergeron created this at the Monteleone Carousel Bar. The split base of spicy Rye and rich Cognac/Bourbon produces unmatched sophistication.",
     ingredients: [
-      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Jack Daniel's Bonded Rye", substitute: "Straight rye whiskey", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Jack Daniel's Bonded Rye", substitute: "Rittenhouse Straight Rye Whisky | Jim Beam Black Aged Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Cognac / French Brandy (or Jim Beam Black)", substitute: "Jim Beam Black Aged Bourbon", inventoryId: "jim-beam-black" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Martini Rosso Red Vermouth", substitute: "Sweet red vermouth", inventoryId: "martini-rosso" },
       { amountOz: "1 tsp", amountMl: "5 ml", item: "Bénédictine (or St-Germain)", substitute: "St-Germain Elderflower Liqueur", inventoryId: "st-germain" },
@@ -4559,7 +4563,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.5,
     proTip: "Created in 1898 at Boston's Locke-Ober cafe. Squeezing fresh Navel oranges rather than bottled juice makes the world of difference against the spicy 100-proof rye.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Jim Beam Black Aged Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Rittenhouse Straight Rye Whisky | Jim Beam Black Aged Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Navel Orange Juice", substitute: "Strained fresh orange juice", inventoryId: "fresh-oranges" },
       { amountOz: "1 tsp", amountMl: "5 ml", item: "Pomegranate Grenadine", substitute: "Raspberry Rhapsody syrup", inventoryId: "pomegranate-grenadine" }
@@ -5343,9 +5347,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for the quiet moment before dinner or the first round of an evening, when you’re in a curious and conversation-ready mood. Serve it very cold and let each slow sip open up.",
     difficulty: 2,
     popularity: 9.6,
-    proTip: "Created at Bourbon & Branch in San Francisco, this modern classic swaps out sweet vermouth for Italian Amaro. Amaro Nonino Quintessentia brings silky alpine botanicals, bitter orange peel, and warm baking spices that pair exceptionally with Jack Daniel's Bonded Rye or Jim Beam Black.",
+    proTip: "Created at Bourbon & Branch in San Francisco, this modern classic swaps out sweet vermouth for Italian Amaro. Amaro Nonino Quintessentia brings silky alpine botanicals, bitter orange peel, and warm baking spices that pair exceptionally with 100-proof rye (Jack Daniel's Bonded Rye or Rittenhouse Straight Rye Whisky) or Jim Beam Black.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Jim Beam Black Aged Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Rittenhouse Straight Rye Whisky | Jim Beam Black Aged Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Amaro Nonino Quintessentia", substitute: "Amaro Averna or Campari/Vermouth mix", inventoryId: "amaro-nonino", ingredientGroup: "amaro" },
       { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" },
       { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Orange Peel Twist", substitute: "Brandied cherry", inventoryId: "fresh-oranges" }
@@ -6173,7 +6177,7 @@ const DEFAULT_DRINKS = [
     popularity: 9.2,
     proTip: "Use only 0.25 oz of Fernet-Branca — it punches far above its volume. The rye's pepper and grain backbone is the star; Fernet adds a herbal, mentholated backbone without overwhelming the spirit. Stir very gently: over-dilution washes out the Fernet's complexity.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Jim Beam Black Bourbon or any rye whiskey", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Jack Daniel's Bonded Rye", substitute: "Rittenhouse Straight Rye Whisky | Jim Beam Black Bourbon", inventoryId: "jd-bonded-rye", ingredientGroup: "rye-bourbon" },
       { amountOz: "0.25 oz", amountMl: "7.5 ml", item: "Fernet-Branca", substitute: "Amaro Nonino (less intense)", inventoryId: "fernet-branca", ingredientGroup: "fernet-branca" },
       { amountOz: "0.25 oz", amountMl: "7.5 ml", item: "Simple Syrup", substitute: "Demerara syrup for deeper caramel", inventoryId: "simple-syrup", ingredientGroup: "simple-syrup" },
       { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "Orange bitters", inventoryId: "angostura-bitters" },
