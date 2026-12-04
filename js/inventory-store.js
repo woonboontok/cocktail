@@ -50,16 +50,22 @@
   }
 
   function normalizeInventoryRecord(item) {
-    return {
-      ...item,
+    const normalized = {
       id: item.id.trim(),
       name: item.name.trim(),
+      category: item.category,
       inStock: item.inStock === true,
       incoming: item.incoming === true,
       quantity: item.quantity === undefined ? (item.inStock ? 1 : 0) : Math.max(0, Number(item.quantity)),
       unit: typeof item.unit === "string" && item.unit.trim() ? item.unit.trim() : getDefaultUnit(item),
       refrigerate: item.refrigerate === true ? "preferred" : item.refrigerate === false ? false : item.refrigerate
     };
+    ["subCategory", "brand", "spiritFamily", "spiritStyle", "notes", "proof", "aliasOf"].forEach(key => {
+      if (typeof item[key] === "string") normalized[key] = item[key];
+    });
+    if (typeof item.premium === "boolean") normalized.premium = item.premium;
+    if (typeof item.abv === "number" || typeof item.abv === "string") normalized.abv = item.abv;
+    return normalized;
   }
 
   function mergeInventoryRecords(savedRecords, defaultInventory, removedIds) {

@@ -615,18 +615,23 @@
 
   function handleSaveAdminItem(e) {
     e.preventDefault();
-    const id = document.getElementById("form-item-id").value.trim();
-    const name = document.getElementById("form-item-name").value.trim();
+    const VALID_UNITS = new Set(["bottle", "can", "carton", "pcs", "bunch", "pack", "ml"]);
+    const id = document.getElementById("form-item-id").value.trim().slice(0, 80);
+    const name = document.getElementById("form-item-name").value.trim().slice(0, 120);
     if (!name) return alert("Please enter an item name");
 
-    const category = document.getElementById("form-item-category").value;
-    const subCategory = document.getElementById("form-item-subcategory").value.trim();
-    const quantity = parseFloat(document.getElementById("form-item-quantity").value) || 0;
-    const unit = document.getElementById("form-item-unit").value;
-    const notes = document.getElementById("form-item-notes").value.trim();
+    const rawCategory = document.getElementById("form-item-category").value;
+    const category = Object.prototype.hasOwnProperty.call(INVENTORY_CATEGORIES, rawCategory) ? rawCategory : "spirits";
+    const subCategory = document.getElementById("form-item-subcategory").value.trim().slice(0, 80);
+    const parsedQty = parseFloat(document.getElementById("form-item-quantity").value);
+    const quantity = Number.isFinite(parsedQty) && parsedQty >= 0 ? Math.min(parsedQty, 9999) : 0;
+    const rawUnit = document.getElementById("form-item-unit").value;
+    const unit = VALID_UNITS.has(rawUnit) ? rawUnit : "bottle";
+    const notes = document.getElementById("form-item-notes").value.trim().slice(0, 500);
     const inStock = document.getElementById("form-item-in-stock").checked && quantity > 0;
     const refrigEl = document.getElementById("form-item-refrigerate");
-    const refrigerate = refrigEl ? refrigEl.value : false;
+    const rawRefrig = refrigEl ? refrigEl.value : "false";
+    const refrigerate = (rawRefrig === "must" || rawRefrig === "preferred") ? rawRefrig : false;
 
     let savedItemId = id;
     if (id) {
@@ -699,8 +704,19 @@
   }
 
   function importBackupFile(e) {
+    const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
     const file = e.target.files[0];
     if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".json")) {
+      alert("Please select a valid .json backup file.");
+      e.target.value = "";
+      return;
+    }
+    if (file.size > MAX_BACKUP_BYTES) {
+      alert("Backup file is too large (maximum 2 MB).");
+      e.target.value = "";
+      return;
+    }
 
     const reader = new FileReader();
     reader.onerror = () => alert("Unable to read the selected backup file.");

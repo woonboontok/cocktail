@@ -15,6 +15,7 @@
     const { openDrinkModal, closeDrinkModal } = drinkModal;
     const { keepFocusInOpenModal } = modalUtils;
     let searchAnnouncementTimer = null;
+    let searchRenderTimer = null;
     const {
       openAddItemModal, closeAdminItemModal, handleSaveAdminItem,
       exportFullBackup, importBackupFile, resetInventoryToDefault,
@@ -93,7 +94,11 @@
         state.searchQuery = e.target.value;
         const resultsCount = document.getElementById("results-count");
         if (resultsCount) resultsCount.setAttribute("aria-live", "off");
-        renderDrinkCards();
+        if (searchRenderTimer) window.clearTimeout(searchRenderTimer);
+        searchRenderTimer = window.setTimeout(() => {
+          renderDrinkCards();
+          searchRenderTimer = null;
+        }, 120);
         if (searchAnnouncementTimer) window.clearTimeout(searchAnnouncementTimer);
         searchAnnouncementTimer = window.setTimeout(() => {
           if (resultsCount) resultsCount.setAttribute("aria-live", "polite");
@@ -187,7 +192,8 @@
       // Keep the theme cookie compatible with hosted installs; guarded Web Storage
       // remains the primary preference source and also supports local previews.
       try {
-        document.cookie = `${THEME_COOKIE}=${encodeURIComponent(choice)}; max-age=31536000; path=/; SameSite=Lax`;
+        const secureFlag = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `${THEME_COOKIE}=${encodeURIComponent(choice)}; max-age=31536000; path=/; SameSite=Lax${secureFlag}`;
       } catch (error) {
         console.warn("Unable to persist the theme cookie", error);
       }

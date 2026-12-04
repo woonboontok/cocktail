@@ -15,9 +15,9 @@
   function formatMeasurement(ing) {
     if (!ing.amountOz && !ing.amountMl) return "";
     if (unitPreference === "oz") {
-      return ing.amountOz || ing.amountMl;
+      return escapeHTML(ing.amountOz || ing.amountMl);
     } else if (unitPreference === "ml") {
-      return ing.amountMl || ing.amountOz;
+      return escapeHTML(ing.amountMl || ing.amountOz);
     } else {
       if (ing.amountOz && ing.amountMl && ing.amountOz !== ing.amountMl) {
         return `${escapeHTML(ing.amountOz)} <span class="measurement-secondary">(${escapeHTML(ing.amountMl)})</span>`;

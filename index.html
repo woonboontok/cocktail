@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Boon's Home Bar | Cocktail, Mocktail & Shots Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +77,7 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="search-input" class="search-input" aria-label="Search drinks" placeholder="Search by drink name, alternate name, spirit, or ingredient (e.g. Cointreau, Bourbon, Mint)...">
+            <input type="text" id="search-input" class="search-input" aria-label="Search drinks" maxlength="120" placeholder="Search by drink name, alternate name, spirit, or ingredient (e.g. Cointreau, Bourbon, Mint)...">
           </div>
 
           <div class="sort-group">
@@ -202,7 +203,7 @@
       <!-- Admin Toolbar -->
       <div class="admin-toolbar">
         <div class="admin-toolbar-left">
-          <input type="text" id="admin-search-input" class="admin-search-input" aria-label="Search inventory items" placeholder="Search bottles or ingredients...">
+          <input type="text" id="admin-search-input" class="admin-search-input" aria-label="Search inventory items" maxlength="120" placeholder="Search bottles or ingredients...">
           <select id="admin-category-filter" class="custom-select admin-filter-select" aria-label="Filter inventory by category">
             <option value="all">All Categories</option>
             <option value="spirits">Base Spirits</option>
@@ -272,7 +273,7 @@
         <div class="form-row">
           <div class="form-group">
             <label for="form-drink-name">Drink Name *</label>
-            <input type="text" id="form-drink-name" class="form-control" placeholder="e.g. Midnight Speakeasy Sour" required>
+            <input type="text" id="form-drink-name" class="form-control" maxlength="120" placeholder="e.g. Midnight Speakeasy Sour" required>
           </div>
           <div class="form-group">
             <label for="form-category">Category *</label>
@@ -299,7 +300,7 @@
           </div>
           <div class="form-group">
             <label for="form-glassware">Glassware</label>
-            <input type="text" id="form-glassware" class="form-control" placeholder="Coupe, Rocks, Highball, Shot...">
+            <input type="text" id="form-glassware" class="form-control" maxlength="80" placeholder="Coupe, Rocks, Highball, Shot...">
           </div>
         </div>
 
@@ -316,28 +317,28 @@
           </div>
           <div class="form-group">
             <label for="form-taste-profile">Taste Profile</label>
-            <input type="text" id="form-taste-profile" class="form-control" placeholder="e.g. Citrusy, Smoky, Bittersweet...">
+            <input type="text" id="form-taste-profile" class="form-control" maxlength="120" placeholder="e.g. Citrusy, Smoky, Bittersweet...">
           </div>
         </div>
 
         <div class="form-group">
           <label for="form-best-moment">Best enjoyed when (Optional)</label>
-          <textarea id="form-best-moment" class="form-control" rows="2" placeholder="e.g. A slow after-dinner sip; serve very cold and enjoy as the aromas open."></textarea>
+          <textarea id="form-best-moment" class="form-control" rows="2" maxlength="400" placeholder="e.g. A slow after-dinner sip; serve very cold and enjoy as the aromas open."></textarea>
         </div>
 
         <div class="form-group">
           <label for="form-ingredients">Ingredients (One per line with oz / ml & substitutes in brackets)</label>
-          <textarea id="form-ingredients" class="form-control" rows="4" placeholder="2 oz (60 ml) Bourbon [Sub: Rye whiskey]&#10;0.75 oz (22.5 ml) Lemon Juice&#10;0.5 oz (15 ml) Simple Syrup" required></textarea>
+          <textarea id="form-ingredients" class="form-control" rows="4" maxlength="3000" placeholder="2 oz (60 ml) Bourbon [Sub: Rye whiskey]&#10;0.75 oz (22.5 ml) Lemon Juice&#10;0.5 oz (15 ml) Simple Syrup" required></textarea>
         </div>
 
         <div class="form-group">
           <label for="form-instructions">Preparation Instructions (One step per line)</label>
-          <textarea id="form-instructions" class="form-control" rows="4" placeholder="Add all ingredients to a shaker with ice.&#10;Shake vigorously for 12 seconds.&#10;Strain into a chilled coupe glass and garnish." required></textarea>
+          <textarea id="form-instructions" class="form-control" rows="4" maxlength="3000" placeholder="Add all ingredients to a shaker with ice.&#10;Shake vigorously for 12 seconds.&#10;Strain into a chilled coupe glass and garnish." required></textarea>
         </div>
 
         <div class="form-group">
           <label for="form-pro-tip">Pro-Tip / Secret Technique (Optional)</label>
-          <input type="text" id="form-pro-tip" class="form-control" placeholder="e.g. Express an orange peel over the rim for essential citrus aromatics.">
+          <input type="text" id="form-pro-tip" class="form-control" maxlength="800" placeholder="e.g. Express an orange peel over the rim for essential citrus aromatics.">
         </div>
 
         <div class="modal-form-actions">
@@ -360,7 +361,7 @@
         <input type="hidden" id="form-item-id">
         <div class="form-group">
           <label for="form-item-name">Item Name *</label>
-          <input type="text" id="form-item-name" class="form-control" placeholder="e.g. Buffalo Trace Bourbon" required>
+          <input type="text" id="form-item-name" class="form-control" maxlength="120" placeholder="e.g. Buffalo Trace Bourbon" required>
         </div>
 
         <div class="form-row">
@@ -378,7 +379,7 @@
           </div>
           <div class="form-group">
             <label for="form-item-subcategory">Subcategory</label>
-            <input type="text" id="form-item-subcategory" class="form-control" placeholder="e.g. Bourbon & Whiskies">
+            <input type="text" id="form-item-subcategory" class="form-control" maxlength="80" placeholder="e.g. Bourbon & Whiskies">
           </div>
         </div>
 
@@ -403,7 +404,7 @@
 
         <div class="form-group">
           <label for="form-item-notes">Notes / Flavor Profile / Proof</label>
-          <textarea id="form-item-notes" class="form-control" rows="3" placeholder="e.g. Rich caramel notes, 90 proof. Great in Old Fashioned."></textarea>
+          <textarea id="form-item-notes" class="form-control" rows="3" maxlength="500" placeholder="e.g. Rich caramel notes, 90 proof. Great in Old Fashioned."></textarea>
         </div>
 
         <div class="form-group form-group-checkbox">

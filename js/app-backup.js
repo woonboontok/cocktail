@@ -4,6 +4,9 @@
 
   const FORMAT = "boons-home-bar-backup";
   const VERSION = 1;
+  const MAX_INVENTORY_RECORDS = 2000;
+  const MAX_CUSTOM_DRINKS = 500;
+  const MAX_DRINK_STATUSES = 5000;
 
   function isPlainObject(value) {
     return Boolean(value && typeof value === "object" && !Array.isArray(value));
@@ -31,7 +34,8 @@
 
     const data = legacy ? { inventory: payload } : payload.data;
     const { inventory, customDrinks, drinkStatuses, preferences } = data;
-    if (!Array.isArray(inventory) || inventory.length === 0 || !inventory.every(item => helpers.isValidInventoryRecord(item))) {
+    if (!Array.isArray(inventory) || inventory.length === 0 || inventory.length > MAX_INVENTORY_RECORDS ||
+        !inventory.every(item => helpers.isValidInventoryRecord(item))) {
       return { ok: false, error: "Backup inventory must contain valid inventory records." };
     }
     const inventoryIds = inventory.map(item => item.id.trim());
@@ -42,18 +46,20 @@
     const normalizedInventory = inventory.map(helpers.normalizeInventoryRecord);
     if (legacy) return { ok: true, legacy: true, data: { inventory: normalizedInventory } };
 
-    if (!Array.isArray(customDrinks) || !customDrinks.every(helpers.isValidCustomDrink)) {
+    if (!Array.isArray(customDrinks) || customDrinks.length > MAX_CUSTOM_DRINKS ||
+        !customDrinks.every(helpers.isValidCustomDrink)) {
       return { ok: false, error: "Backup custom recipes are invalid." };
     }
     const drinkIds = customDrinks.map(drink => drink.id.trim());
     if (new Set(drinkIds).size !== drinkIds.length) {
       return { ok: false, error: "Backup contains duplicate custom recipe IDs." };
     }
-    if (!isPlainObject(drinkStatuses) || !Object.values(drinkStatuses).every(status =>
-      isPlainObject(status) && Object.entries(status).every(([key, value]) =>
-        ["tried", "constructed"].includes(key) && typeof value === "boolean"
-      )
-    )) {
+    if (!isPlainObject(drinkStatuses) || Object.keys(drinkStatuses).length > MAX_DRINK_STATUSES ||
+        !Object.values(drinkStatuses).every(status =>
+          isPlainObject(status) && Object.entries(status).every(([key, value]) =>
+            ["tried", "constructed"].includes(key) && typeof value === "boolean"
+          )
+        )) {
       return { ok: false, error: "Backup drink progress is invalid." };
     }
 
@@ -63,14 +69,26 @@
       return { ok: false, error: "Backup preferences are invalid." };
     }
 
+    const cleanStatuses = {};
+    Object.entries(drinkStatuses).forEach(([id, status]) => {
+      if (id === "__proto__" || id === "constructor" || id === "prototype") return;
+      cleanStatuses[id] = {};
+      if (typeof status.tried === "boolean") cleanStatuses[id].tried = status.tried;
+      if (typeof status.constructed === "boolean") cleanStatuses[id].constructed = status.constructed;
+    });
+
     return {
       ok: true,
       legacy: false,
       data: {
         inventory: normalizedInventory,
         customDrinks: helpers.normalizeCustomDrinks(customDrinks),
-        drinkStatuses: JSON.parse(JSON.stringify(drinkStatuses)),
-        preferences: { ...preferences }
+        drinkStatuses: cleanStatuses,
+        preferences: {
+          unitPreference: preferences.unitPreference,
+          theme: preferences.theme,
+          filtersCollapsed: preferences.filtersCollapsed
+        }
       }
     };
   }

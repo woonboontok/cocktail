@@ -80,12 +80,30 @@
   }
 
   function normalizeCustomDrinks(drinks) {
-    return drinks.filter(isValidCustomDrink).map(drink => ({
-        ...drink,
+    return drinks.filter(isValidCustomDrink).map(drink => {
+      const normalized = {
+        id: drink.id.trim(),
+        name: drink.name.trim(),
+        category: drink.category,
         difficulty: Math.max(1, Math.min(5, Math.round(Number(drink.difficulty) || 2))),
         popularity: Number.isFinite(Number(drink.popularity)) ? Number(drink.popularity) : 5,
-        tools: Array.isArray(drink.tools) ? drink.tools.filter(tool => typeof tool === "string") : undefined
-      }));
+        ingredients: drink.ingredients.map(ing => {
+          const cleanIng = { item: ing.item };
+          ["amountOz", "amountMl", "substitute", "inventoryId", "ingredientGroup"].forEach(key => {
+            if (typeof ing[key] === "string") cleanIng[key] = ing[key];
+          });
+          return cleanIng;
+        }),
+        instructions: drink.instructions.slice()
+      };
+      ["otherNames", "baseSpirit", "glassware", "alcoholLevel", "tasteProfile", "bestMoment", "proTip"].forEach(key => {
+        if (typeof drink[key] === "string") normalized[key] = drink[key];
+      });
+      if (Number.isFinite(Number(drink.alcoholScore))) normalized.alcoholScore = Number(drink.alcoholScore);
+      if (Array.isArray(drink.tags)) normalized.tags = drink.tags.slice();
+      if (Array.isArray(drink.tools)) normalized.tools = drink.tools.filter(tool => typeof tool === "string");
+      return normalized;
+    });
   }
 
   function saveCustomDrinks() {
@@ -165,7 +183,8 @@
       appStorage.setItem(STORAGE_KEY_THEME, parsed.data.preferences.theme);
       appStorage.setItem(STORAGE_KEY_FILTERS_COLLAPSED, appState.filtersCollapsed);
       try {
-        document.cookie = `${THEME_COOKIE}=${encodeURIComponent(parsed.data.preferences.theme)}; max-age=31536000; path=/; SameSite=Lax`;
+        const secureFlag = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `${THEME_COOKIE}=${encodeURIComponent(parsed.data.preferences.theme)}; max-age=31536000; path=/; SameSite=Lax${secureFlag}`;
       } catch (error) {
         console.warn("Unable to restore the theme cookie", error);
       }
@@ -510,12 +529,12 @@
     else if (/martini/.test(primaryGlass)) glassShape = "martini";
     else if (/coupe|nick & nora/.test(primaryGlass)) glassShape = "coupe";
 
-    let color = "var(--accent-gold)";
-    if (name.includes("aperol") || name.includes("sunrise")) color = "#ff9f43";
-    else if (name.includes("negroni") || name.includes("bloody") || name.includes("mary")) color = "#e95d64";
-    else if (drink.category === "Mocktail") color = "#72e0b0";
-    else if (drink.category === "Shot") color = "#ff7a9d";
-    else if (drink.baseSpirit === "Rum") color = "#e6b35a";
+    let accentClass = "accent-gold";
+    if (name.includes("aperol") || name.includes("sunrise")) accentClass = "accent-citrus";
+    else if (name.includes("negroni") || name.includes("bloody") || name.includes("mary")) accentClass = "accent-crimson";
+    else if (drink.category === "Mocktail") accentClass = "accent-mint";
+    else if (drink.category === "Shot") accentClass = "accent-rose";
+    else if (drink.baseSpirit === "Rum") accentClass = "accent-amber";
 
     const iconShapes = {
       coupe: `<path class="glass-liquid" d="M24 22h48c-5 14-13 22-24 25-11-3-19-11-24-25Z"/><path class="glass-outline" d="M17 16h62c-5 20-16 31-31 35-15-4-26-15-31-35ZM48 51v27M35 82h26"/><path class="glass-detail" d="M29 22h38"/>`,
@@ -541,7 +560,7 @@
     };
     if (/shot glass.*pint|pint.*shot glass/.test(glassware)) glassShape = "shot-pint";
     const icon = `<svg class="glass-icon" viewBox="0 0 96 96" role="img" aria-label="${escapeHTML(drink.glassware || "Cocktail glass")}">${iconShapes[glassShape] || iconShapes.coupe}</svg>`;
-    return { icon, color };
+    return { icon, accentClass };
   }
 
   function renderDrinkCards() {
@@ -603,7 +622,7 @@
             <div class="card-statuses">${status.tried ? `<span class="drink-status tried">✓ Tried</span>` : ""}${status.constructed ? `<span class="drink-status constructed">⚗ Made</span>` : ""}${stockBadge}${freshProduceBadge}</div>
           </div>
 
-          <div class="drink-card-visual" style="--drink-accent: ${visual.color};">${visual.icon}</div>
+          <div class="drink-card-visual ${visual.accentClass}">${visual.icon}</div>
 
           <div class="card-title-block">
             <h3 class="drink-name">${escapeHTML(drink.name)}</h3>
@@ -690,21 +709,27 @@
 
   function handleSaveCustomRecipe(e) {
     e.preventDefault();
-    const name = document.getElementById("form-drink-name").value.trim();
+    const VALID_CATEGORIES = new Set(["Cocktail", "Mocktail", "Shot"]);
+    const VALID_BASE_SPIRITS = new Set([
+      "Whiskey/Bourbon", "Gin", "Rum", "Tequila/Mezcal", "Vodka", "Liqueur/Wine", "Non-Alcoholic"
+    ]);
+    const name = document.getElementById("form-drink-name").value.trim().slice(0, 120);
     if (!name) return alert("Please enter a drink name");
 
-    const category = document.getElementById("form-category").value;
-    const baseSpirit = document.getElementById("form-base-spirit").value;
-    const glassware = document.getElementById("form-glassware").value;
-    const difficulty = parseInt(document.getElementById("form-difficulty").value, 10) || 2;
-    const tasteProfile = document.getElementById("form-taste-profile").value.trim();
-    const bestMoment = document.getElementById("form-best-moment").value.trim();
-    const proTip = document.getElementById("form-pro-tip").value.trim();
-    const ingredientsRaw = document.getElementById("form-ingredients").value.trim();
-    const instructionsRaw = document.getElementById("form-instructions").value.trim();
+    const rawCategory = document.getElementById("form-category").value;
+    const category = VALID_CATEGORIES.has(rawCategory) ? rawCategory : "Cocktail";
+    const rawBaseSpirit = document.getElementById("form-base-spirit").value;
+    const baseSpirit = VALID_BASE_SPIRITS.has(rawBaseSpirit) ? rawBaseSpirit : "Whiskey/Bourbon";
+    const glassware = document.getElementById("form-glassware").value.trim().slice(0, 80);
+    const difficulty = Math.max(1, Math.min(5, parseInt(document.getElementById("form-difficulty").value, 10) || 2));
+    const tasteProfile = document.getElementById("form-taste-profile").value.trim().slice(0, 120);
+    const bestMoment = document.getElementById("form-best-moment").value.trim().slice(0, 400);
+    const proTip = document.getElementById("form-pro-tip").value.trim().slice(0, 800);
+    const ingredientsRaw = document.getElementById("form-ingredients").value.trim().slice(0, 3000);
+    const instructionsRaw = document.getElementById("form-instructions").value.trim().slice(0, 3000);
 
     // Parse ingredients: one per line: "2 oz (60 ml) Gin [Sub: Vodka]"
-    const ingredients = ingredientsRaw.split("\n").filter(l => l.trim()).map(line => {
+    const ingredients = ingredientsRaw.split("\n").filter(l => l.trim()).slice(0, 30).map(line => {
       let item = line.trim();
       let substitute = "";
       let amountOz = "";
@@ -733,7 +758,7 @@
       };
     });
 
-    const instructions = instructionsRaw.split("\n").filter(l => l.trim()).map(l => l.replace(/^\d+\.\s*/, "").trim());
+    const instructions = instructionsRaw.split("\n").filter(l => l.trim()).slice(0, 30).map(l => l.replace(/^\d+\.\s*/, "").trim());
 
     const newDrink = {
       id: "custom-" + Date.now(),
