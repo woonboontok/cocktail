@@ -649,6 +649,7 @@
       }
     } else {
       // Add new
+      if (inventory.length >= 2000) return alert("The inventory limit is 2,000 items.");
       const newId = "custom-inv-" + Date.now();
       savedItemId = newId;
       inventory.push({

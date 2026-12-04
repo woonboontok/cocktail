@@ -67,20 +67,20 @@
 
   function isValidCustomDrink(drink) {
     return Boolean(drink && typeof drink === "object" && !Array.isArray(drink) &&
-      typeof drink.id === "string" && drink.id.trim() && typeof drink.name === "string" && drink.name.trim() &&
+      typeof drink.id === "string" && drink.id.trim() && drink.id.length <= 120 && typeof drink.name === "string" && drink.name.trim() && drink.name.length <= 120 &&
       ["Cocktail", "Mocktail", "Shot"].includes(drink.category) &&
-      ["otherNames", "baseSpirit", "glassware", "alcoholLevel", "tasteProfile", "bestMoment", "proTip"].every(key => drink[key] === undefined || drink[key] === null || typeof drink[key] === "string") &&
-      Array.isArray(drink.ingredients) && drink.ingredients.every(ing => ing && typeof ing.item === "string" &&
-        ["amountOz", "amountMl", "substitute", "inventoryId", "ingredientGroup"].every(key => ing[key] === undefined || ing[key] === null || typeof ing[key] === "string")) &&
-      Array.isArray(drink.instructions) && drink.instructions.every(step => typeof step === "string") &&
-      (drink.tags === undefined || (Array.isArray(drink.tags) && drink.tags.every(tag => typeof tag === "string"))) &&
+      ["otherNames", "baseSpirit", "glassware", "alcoholLevel", "tasteProfile", "bestMoment", "proTip"].every(key => drink[key] === undefined || drink[key] === null || (typeof drink[key] === "string" && drink[key].length <= ({ otherNames: 160, baseSpirit: 40, glassware: 80, alcoholLevel: 80, tasteProfile: 240, bestMoment: 400, proTip: 800 }[key]))) &&
+      Array.isArray(drink.ingredients) && drink.ingredients.length <= 30 && drink.ingredients.every(ing => ing && typeof ing.item === "string" && ing.item.length <= 300 &&
+        ["amountOz", "amountMl", "substitute", "inventoryId", "ingredientGroup"].every(key => ing[key] === undefined || ing[key] === null || (typeof ing[key] === "string" && ing[key].length <= 300))) &&
+      Array.isArray(drink.instructions) && drink.instructions.length <= 30 && drink.instructions.every(step => typeof step === "string" && step.length <= 500) &&
+      (drink.tags === undefined || (Array.isArray(drink.tags) && drink.tags.length <= 30 && drink.tags.every(tag => typeof tag === "string" && tag.length <= 80))) &&
       (drink.difficulty === undefined || Number.isFinite(Number(drink.difficulty))) &&
       (drink.popularity === undefined || Number.isFinite(Number(drink.popularity))) &&
-      (drink.tools === undefined || (Array.isArray(drink.tools) && drink.tools.every(tool => typeof tool === "string"))));
+      (drink.tools === undefined || (Array.isArray(drink.tools) && drink.tools.length <= 30 && drink.tools.every(tool => typeof tool === "string" && tool.length <= 80))));
   }
 
   function normalizeCustomDrinks(drinks) {
-    return drinks.filter(isValidCustomDrink).map(drink => {
+    return drinks.slice(0, 500).filter(isValidCustomDrink).map(drink => {
       const normalized = {
         id: drink.id.trim(),
         name: drink.name.trim(),
@@ -122,7 +122,8 @@
 
   function normalizeDrinkStatuses(value) {
     if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-    return Object.fromEntries(Object.entries(value).flatMap(([drinkId, status]) => {
+    return Object.fromEntries(Object.entries(value).slice(0, 5000).flatMap(([drinkId, status]) => {
+      if (drinkId.length > 120 || ["__proto__", "constructor", "prototype"].includes(drinkId)) return [];
       if (!status || typeof status !== "object" || Array.isArray(status)) return [];
       const normalized = {};
       ["tried", "constructed"].forEach(key => {
@@ -709,6 +710,7 @@
 
   function handleSaveCustomRecipe(e) {
     e.preventDefault();
+    if (customDrinks.length >= 500) return alert("The custom recipe limit is 500. Delete a recipe before adding another.");
     const VALID_CATEGORIES = new Set(["Cocktail", "Mocktail", "Shot"]);
     const VALID_BASE_SPIRITS = new Set([
       "Whiskey/Bourbon", "Gin", "Rum", "Tequila/Mezcal", "Vodka", "Liqueur/Wine", "Non-Alcoholic"

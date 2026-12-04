@@ -55,6 +55,7 @@
       return { ok: false, error: "Backup contains duplicate custom recipe IDs." };
     }
     if (!isPlainObject(drinkStatuses) || Object.keys(drinkStatuses).length > MAX_DRINK_STATUSES ||
+        Object.keys(drinkStatuses).some(id => id.length > 120) ||
         !Object.values(drinkStatuses).every(status =>
           isPlainObject(status) && Object.entries(status).every(([key, value]) =>
             ["tried", "constructed"].includes(key) && typeof value === "boolean"
@@ -71,7 +72,7 @@
 
     const cleanStatuses = {};
     Object.entries(drinkStatuses).forEach(([id, status]) => {
-      if (id === "__proto__" || id === "constructor" || id === "prototype") return;
+      if (id.length > 120 || id === "__proto__" || id === "constructor" || id === "prototype") return;
       cleanStatuses[id] = {};
       if (typeof status.tried === "boolean") cleanStatuses[id].tried = status.tried;
       if (typeof status.constructed === "boolean") cleanStatuses[id].constructed = status.constructed;

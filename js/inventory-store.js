@@ -28,6 +28,7 @@
   }
 
   function isValidInventoryRecord(item, categories) {
+    const stringLimits = { subCategory: 80, brand: 100, spiritFamily: 80, spiritStyle: 100, notes: 500, unit: 30, proof: 40, aliasOf: 120 };
     const validRefrigeration = item && (
       item.refrigerate === undefined ||
       item.refrigerate === false ||
@@ -36,16 +37,16 @@
       item.refrigerate === "preferred"
     );
     return Boolean(item && typeof item === "object" && !Array.isArray(item) &&
-      typeof item.id === "string" && item.id.trim() &&
-      typeof item.name === "string" && item.name.trim() &&
+      typeof item.id === "string" && item.id.trim() && item.id.length <= 120 &&
+      typeof item.name === "string" && item.name.trim() && item.name.length <= 120 &&
       Object.prototype.hasOwnProperty.call(categories, item.category) &&
-      ["subCategory", "brand", "spiritFamily", "spiritStyle", "notes", "unit", "proof", "aliasOf"].every(key => item[key] === undefined || item[key] === null || typeof item[key] === "string") &&
+      Object.entries(stringLimits).every(([key, limit]) => item[key] === undefined || item[key] === null || (typeof item[key] === "string" && item[key].length <= limit)) &&
       (item.inStock === undefined || typeof item.inStock === "boolean") &&
       (item.incoming === undefined || typeof item.incoming === "boolean") &&
       (item.premium === undefined || typeof item.premium === "boolean") &&
       validRefrigeration &&
-      (item.abv === undefined || typeof item.abv === "number" || typeof item.abv === "string") &&
-      (item.quantity === undefined || (Number.isFinite(Number(item.quantity)) && Number(item.quantity) >= 0)) &&
+      (item.abv === undefined || (typeof item.abv === "number" && Number.isFinite(item.abv)) || (typeof item.abv === "string" && item.abv.length <= 40)) &&
+      (item.quantity === undefined || (Number.isFinite(Number(item.quantity)) && Number(item.quantity) >= 0 && Number(item.quantity) <= 9999)) &&
       (item.unit === undefined || typeof item.unit === "string"));
   }
 
@@ -106,7 +107,7 @@
       const saved = storage.getItem(storageKey);
       if (saved) {
         const decoded = JSON.parse(saved);
-        if (!Array.isArray(decoded)) throw new Error("Saved inventory must be an array");
+        if (!Array.isArray(decoded) || decoded.length > 2000) throw new Error("Saved inventory must be an array of at most 2,000 records");
         const parsed = decoded.filter(item => isValidInventoryRecord(item, categories)).map(normalizeInventoryRecord);
         if (parsed.length !== decoded.length) console.warn("Skipped invalid saved inventory records");
         const merged = mergeInventoryRecords(parsed, defaultInventory, removedIds);
