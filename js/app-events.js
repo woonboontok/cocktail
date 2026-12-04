@@ -16,6 +16,7 @@
     const { keepFocusInOpenModal } = modalUtils;
     let searchAnnouncementTimer = null;
     let searchRenderTimer = null;
+    let adminSearchTimer = null;
     const {
       openAddItemModal, closeAdminItemModal, handleSaveAdminItem,
       exportFullBackup, importBackupFile, resetInventoryToDefault,
@@ -232,7 +233,12 @@
     const adminSearch = document.getElementById("admin-search-input");
     if (adminSearch) {
       adminSearch.addEventListener("input", (e) => {
-        setAdminSearchQuery(e.target.value);
+        const query = e.target.value;
+        if (adminSearchTimer) window.clearTimeout(adminSearchTimer);
+        adminSearchTimer = window.setTimeout(() => {
+          setAdminSearchQuery(query);
+          adminSearchTimer = null;
+        }, 120);
       });
     }
 

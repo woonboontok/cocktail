@@ -364,6 +364,7 @@
     unitPills.forEach(pill => {
       pill.addEventListener("click", (e) => {
         const u = pill.getAttribute("data-unit");
+        if (!["both", "oz", "ml"].includes(u)) return;
         unitPreference = u;
         setUnitPreference(u);
         storage.setItem(storageKeyUnit, u);

@@ -38,6 +38,7 @@
     );
     return Boolean(item && typeof item === "object" && !Array.isArray(item) &&
       typeof item.id === "string" && item.id.trim() && item.id.length <= 120 &&
+      !["__proto__", "constructor", "prototype"].includes(item.id.trim()) &&
       typeof item.name === "string" && item.name.trim() && item.name.length <= 120 &&
       Object.prototype.hasOwnProperty.call(categories, item.category) &&
       Object.entries(stringLimits).every(([key, limit]) => item[key] === undefined || item[key] === null || (typeof item[key] === "string" && item[key].length <= limit)) &&

@@ -65,9 +65,12 @@
     }
   }
 
+  const RESERVED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
   function isValidCustomDrink(drink) {
     return Boolean(drink && typeof drink === "object" && !Array.isArray(drink) &&
-      typeof drink.id === "string" && drink.id.trim() && drink.id.length <= 120 && typeof drink.name === "string" && drink.name.trim() && drink.name.length <= 120 &&
+      typeof drink.id === "string" && drink.id.trim() && drink.id.length <= 120 && !RESERVED_KEYS.has(drink.id.trim()) &&
+      typeof drink.name === "string" && drink.name.trim() && drink.name.length <= 120 &&
       ["Cocktail", "Mocktail", "Shot"].includes(drink.category) &&
       ["otherNames", "baseSpirit", "glassware", "alcoholLevel", "tasteProfile", "bestMoment", "proTip"].every(key => drink[key] === undefined || drink[key] === null || (typeof drink[key] === "string" && drink[key].length <= ({ otherNames: 160, baseSpirit: 40, glassware: 80, alcoholLevel: 80, tasteProfile: 240, bestMoment: 400, proTip: 800 }[key]))) &&
       Array.isArray(drink.ingredients) && drink.ingredients.length <= 30 && drink.ingredients.every(ing => ing && typeof ing.item === "string" && ing.item.length <= 300 &&
@@ -121,27 +124,36 @@
   }
 
   function normalizeDrinkStatuses(value) {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-    return Object.fromEntries(Object.entries(value).slice(0, 5000).flatMap(([drinkId, status]) => {
-      if (drinkId.length > 120 || ["__proto__", "constructor", "prototype"].includes(drinkId)) return [];
-      if (!status || typeof status !== "object" || Array.isArray(status)) return [];
+    const clean = Object.create(null);
+    if (!value || typeof value !== "object" || Array.isArray(value)) return clean;
+    Object.entries(value).slice(0, 5000).forEach(([drinkId, status]) => {
+      if (drinkId.length > 120 || RESERVED_KEYS.has(drinkId)) return;
+      if (!status || typeof status !== "object" || Array.isArray(status)) return;
       const normalized = {};
       ["tried", "constructed"].forEach(key => {
         if (typeof status[key] === "boolean") normalized[key] = status[key];
       });
-      return Object.keys(normalized).length ? [[drinkId, normalized]] : [];
-    }));
+      if (Object.keys(normalized).length) clean[drinkId] = normalized;
+    });
+    return clean;
   }
 
   function toggleDrinkStatus(drinkId, status) {
-    const current = drinkStatuses[drinkId] || {};
+    if (typeof drinkId !== "string" || !drinkId || RESERVED_KEYS.has(drinkId)) return;
+    if (status !== "tried" && status !== "constructed") return;
+    const current = Object.prototype.hasOwnProperty.call(drinkStatuses, drinkId) ? drinkStatuses[drinkId] : {};
     current[status] = !current[status];
     drinkStatuses[drinkId] = current;
     appStorage.setItem(STORAGE_KEY_DRINK_STATUS, JSON.stringify(drinkStatuses));
     renderApp();
   }
 
-  function getDrinkStatus(drinkId) { return drinkStatuses[drinkId] || {}; }
+  function getDrinkStatus(drinkId) {
+    if (typeof drinkId !== "string" || RESERVED_KEYS.has(drinkId) || !Object.prototype.hasOwnProperty.call(drinkStatuses, drinkId)) {
+      return {};
+    }
+    return drinkStatuses[drinkId];
+  }
 
   function getBackupSnapshot() {
     return appBackup.createBackup({
