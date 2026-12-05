@@ -144,7 +144,14 @@
     const current = Object.prototype.hasOwnProperty.call(drinkStatuses, drinkId) ? drinkStatuses[drinkId] : {};
     current[status] = !current[status];
     drinkStatuses[drinkId] = current;
-    appStorage.setItem(STORAGE_KEY_DRINK_STATUS, JSON.stringify(drinkStatuses));
+    // Persist a plain object even though the in-memory map has a null prototype
+    // for prototype-pollution protection. This also keeps storage serialization
+    // independent of the map's internal representation.
+    const serializedStatuses = JSON.stringify(Object.fromEntries(Object.entries(drinkStatuses)));
+    const saved = appStorage.setItem(STORAGE_KEY_DRINK_STATUS, serializedStatuses);
+    if (!saved || appStorage.getItem(STORAGE_KEY_DRINK_STATUS) !== serializedStatuses) {
+      announceStatus("Your drink progress could not be saved in this browser. It will reset when you leave or refresh; export a backup if possible.");
+    }
     renderApp();
   }
 
