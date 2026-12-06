@@ -14,8 +14,8 @@ const INVENTORY_CATEGORIES = {
   fresh_garnishes: "Fresh Produce, Dairy & Garnishes"
 };
 
-const INVENTORY_LAST_UPDATED = "5 December 2026";
-const INVENTORY_SYNC_VERSION = "20261205_2";
+const INVENTORY_LAST_UPDATED = "6 December 2026";
+const INVENTORY_SYNC_VERSION = "20261206_1";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -108,7 +108,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "tsipouro-tyrnavou": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Tsipouro Tyrnavou, 200ml, 40% ABV." },
   "lawrenny-espresso-martini": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Shake over ice and serve chilled." },
   "rittenhouse-rye": { inStock: false, incoming: true, quantity: 0, unit: "bottle", abv: 50, notes: "Incoming order: Rittenhouse Straight Rye Whisky 750ml (Agent Stock), 50% ABV (100 Proof)." },
-  "absolut-blue": { inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Absolut Vodka - Blue (Original) 700ml (40% ABV)." }
+  "absolut-blue": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles. Absolut Vodka Original Blue 700ml each (40% ABV)." }
 };
 
 const INGREDIENT_GROUPS = {
@@ -457,7 +457,7 @@ const DEFAULT_INVENTORY = [
   { id: "codigo-1530-reposado-cristalino", name: "Codigo 1530 Reposado Cristalino Tequila (750ml)", category: "spirits", subCategory: "Agave › Tequila Reposado Cristalino", spiritFamily: "Agave", spiritStyle: "Reposado Cristalino", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, premium: true, notes: "In stock: 750ml bottle at 40% ABV. Oak-aged reposado tequila charcoal-filtered to a clear spirit; its agave, vanilla, and oak notes suit Margaritas, Palomas, and spirit-forward tequila cocktails." },
   { id: "topanito-mezcal-artesanal-espadin", name: "Topanito Mezcal Artesanal Espadín", category: "spirits", subCategory: "Agave › Mezcal", spiritFamily: "Agave", spiritStyle: "Mezcal", inStock: true, incoming: false, quantity: 1, unit: "bottle", proof: "52% ABV", abv: 52, notes: "Artisanal mezcal with smoky agave, mineral lift, and citrus." },
   { id: "smirnoff-red", name: "Smirnoff Red Vodka", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, abv: 37.5, notes: "Ultra-clean triple-distilled neutral vodka for Moscow Mule and Kamikaze." },
-  { id: "absolut-blue", name: "Absolut Vodka Original Blue", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Absolut Vodka - Blue (Original) 700ml (40% ABV). Rich Swedish winter wheat vodka for Espresso Martini and Cosmopolitan." },
+  { id: "absolut-blue", name: "Absolut Vodka Original Blue", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles. Absolut Vodka - Blue (Original) 700ml each (40% ABV). Rich Swedish winter wheat vodka for Espresso Martini and Cosmopolitan." },
   { id: "absolut-citron", name: "Absolut Citron Vodka 1000ml", category: "spirits", subCategory: "Vodka › Flavored / Citrus", spiritFamily: "Vodka", spiritStyle: "Citrus Vodka", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Swedish winter wheat vodka infused with natural citrus flavors from lemon and lime peel, with no added sugar. The definitive spirit behind Toby Cecchini's 1988 Cosmopolitan and the classic Lemon Drop." },
   { id: "jameson-irish-whiskey", name: "Jameson Irish Whiskey 700ml", category: "spirits", subCategory: "Whiskey › Irish", spiritFamily: "Whiskey", spiritStyle: "Irish", inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Jameson Irish Whiskey 700ml (40% ABV)." },
   { id: "the-botanist-gin", name: "The Botanist Islay Dry Gin (1 Litre)", category: "spirits", subCategory: "Gin › Islay Dry", spiritFamily: "Gin", spiritStyle: "Islay Dry", inStock: true, quantity: 1, unit: "bottle", abv: 46, premium: true, notes: "Forager's gin from Bruichladdich Distillery, Islay. 22 hand-foraged local botanicals plus 9 classic gin botanicals. Complex, floral, and herbaceous." },

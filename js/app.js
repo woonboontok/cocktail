@@ -20,6 +20,7 @@
   const STORAGE_KEY_FILTERS_COLLAPSED = "speakeasy_filters_collapsed_v1";
   const THEME_COOKIE = "speakeasy_theme";
   const VALID_THEMES = new Set(["auto", "morning", "afternoon", "twilight", "evening", "night", "latenight", "graveyard"]);
+  const RESERVED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
   const inventoryStore = window.BoonBarInventoryStore;
   const appBackup = window.BoonBarAppBackup;
   const { getDefaultUnit, getDefaultQuantity } = inventoryStore;
@@ -64,8 +65,6 @@
       return [];
     }
   }
-
-  const RESERVED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
   function isValidCustomDrink(drink) {
     return Boolean(drink && typeof drink === "object" && !Array.isArray(drink) &&
