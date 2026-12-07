@@ -14,8 +14,8 @@ const INVENTORY_CATEGORIES = {
   fresh_garnishes: "Fresh Produce, Dairy & Garnishes"
 };
 
-const INVENTORY_LAST_UPDATED = "6 December 2026";
-const INVENTORY_SYNC_VERSION = "20261206_1";
+const INVENTORY_LAST_UPDATED = "7 December 2026";
+const INVENTORY_SYNC_VERSION = "20261207_2";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -107,7 +107,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "fresh-strawberries": { inStock: true, incoming: false, quantity: 1, unit: "pack", refrigerate: "must", notes: "Fresh strawberries; short shelf life; replenish during weekly grocery shopping. Keep refrigerated." },
   "tsipouro-tyrnavou": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Tsipouro Tyrnavou, 200ml, 40% ABV." },
   "lawrenny-espresso-martini": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Shake over ice and serve chilled." },
-  "rittenhouse-rye": { inStock: false, incoming: true, quantity: 0, unit: "bottle", abv: 50, notes: "Incoming order: Rittenhouse Straight Rye Whisky 750ml (Agent Stock), 50% ABV (100 Proof)." },
+  "rittenhouse-rye": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 50, notes: "In stock: Rittenhouse Straight Rye Whisky 750ml, 50% ABV (100 Proof). Opened for a Manhattan." },
   "absolut-blue": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles. Absolut Vodka Original Blue 700ml each (40% ABV)." }
 };
 
@@ -439,7 +439,7 @@ const INGREDIENT_GROUPS_BY_INVENTORY_ID = Object.entries(INGREDIENT_GROUPS).redu
 const DEFAULT_INVENTORY = [
   // --- BASE SPIRITS (User In Stock) ---
   { id: "jd-bonded-rye", name: "Jack Daniel's Bonded Rye Tennessee Whiskey", category: "spirits", subCategory: "Whiskey › Tennessee Rye", spiritFamily: "Whiskey", spiritStyle: "Tennessee Rye", inStock: true, abv: 50, notes: "Bold 100-proof rye with cracked pepper, baking spice, and oak." },
-  { id: "rittenhouse-rye", name: "Rittenhouse Straight Rye Whisky 750ml (Agent Stock)", category: "spirits", subCategory: "Whiskey › Straight Rye", spiritFamily: "Whiskey", spiritStyle: "Straight Rye", inStock: false, incoming: true, quantity: 0, unit: "bottle", abv: 50, premium: false, refrigerate: false, notes: "Incoming order: Rittenhouse Straight Rye Whisky 750ml (Agent Stock), 50% ABV (100 Proof). Classic bartender-favorite Kentucky bottled-in-bond straight rye for Manhattan, Sazerac, and Vieux Carre." },
+  { id: "rittenhouse-rye", name: "Rittenhouse Straight Rye Whisky 750ml (Agent Stock)", category: "spirits", subCategory: "Whiskey › Straight Rye", spiritFamily: "Whiskey", spiritStyle: "Straight Rye", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 50, premium: false, refrigerate: false, notes: "In stock: Rittenhouse Straight Rye Whisky 750ml (Agent Stock), 50% ABV (100 Proof). Classic bartender-favorite Kentucky bottled-in-bond straight rye for Manhattan, Sazerac, and Vieux Carre." },
   { id: "jack-daniels-black-label", name: "Jack Daniel's Black Label Extra Aged Tennessee Whiskey 700ml", category: "spirits", subCategory: "Whiskey › Tennessee", spiritFamily: "Whiskey", spiritStyle: "Tennessee Whiskey", inStock: true, incoming: false, quantity: 1.5, unit: "bottle", abv: 40, notes: "One full 700ml bottle plus one existing bottle about half full (1.5 bottle-equivalents total). Classic charcoal-mellowed Tennessee whiskey with mellow oak, vanilla, and caramel notes." },
   { id: "jim-beam-black", name: "Jim Beam Black Aged Bourbon", category: "spirits", subCategory: "Whiskey › Bourbon", spiritFamily: "Whiskey", spiritStyle: "Bourbon", inStock: true, abv: 43, notes: "Extra-aged Kentucky straight bourbon. Rich caramel and vanilla." },
   { id: "jw-black-label", name: "Johnnie Walker Black Label Scotch Whisky", category: "spirits", subCategory: "Whiskey › Scotch", spiritFamily: "Whiskey", spiritStyle: "Scotch", inStock: true, abv: 40, notes: "12-year blended Scotch whisky with balanced fruit and gentle peat smoke." },
@@ -6359,6 +6359,34 @@ const DEFAULT_DRINKS = [
       "Express essential oils from an orange peel over the surface and discard or rest on the rim."
     ],
     tags: ["gin", "cointreau", "violette", "floral", "sour", "modern-classic", "equal-parts"]
+  },
+  {
+    id: "tequila-lime-lagerita",
+    name: "Tequila Chelada (Mexican Lager Cooler)",
+    otherNames: "Tequila Lime Lagerita, Simple Beerita, Tequila Michelada",
+    category: "Cocktail",
+    baseSpirit: "Tequila/Mezcal",
+    glassware: "Beer Glass / Pint",
+    alcoholLevel: "Medium (varies with the beer's ABV)",
+    alcoholScore: 3,
+    tasteProfile: "Crisp Lager, Bright Lime, Clean Agave & Lively Bubbles",
+    bestMoment: "Best for a warm afternoon barbecue or casual game-night with friends, when you want something bright, cold, and easy to sip. Build it in a chilled large beer glass and drink while the lager is still sparkling.",
+    difficulty: 1,
+    popularity: 8.5,
+    proTip: "Beer, lime, and salt is commonly called a Chelada; the Michelada name and seasonings vary by region. Adding tequila makes this a tequila-spiked Mexican lager cooler, in the same broad family as a simple Lagerita or Beerita. Your build has no orange liqueur or added sweetener, so the lager's malt and the tequila's agave carry the balance. Budweiser Magnum's ABV varies by market, so use the label on your can if estimating the finished drink's strength.",
+    ingredients: [
+      { amountOz: "1.5 oz", amountMl: "45 ml", item: "Teremana Tequila Blanco", substitute: "Any blanco tequila", inventoryId: "teremana-tequila", ingredientGroup: "tequila" },
+      { amountOz: "1 oz", amountMl: "30 ml", item: "Fresh Lime Juice", substitute: "Freshly squeezed lime juice", inventoryId: "fresh-limes" },
+      { amountOz: "16.9 oz", amountMl: "500 ml", item: "Budweiser Magnum Lager", substitute: "Any chilled lager", inventoryId: "beer-lager", ingredientGroup: "beer" },
+      { amountOz: "To rim", amountMl: "To rim", item: "Coarse Salt", substitute: "Tajín or chili salt", inventoryId: "coarse-salt" }
+    ],
+    instructions: [
+      "Chill a large beer glass and the lager well, then rub the rim with lime and dip it in coarse salt.",
+      "Pour the tequila and fresh lime juice into the glass.",
+      "Slowly add the Budweiser Magnum, tilting the glass to control the foam.",
+      "Stir once gently and serve immediately while cold and fizzy."
+    ],
+    tags: ["tequila", "beer", "lager", "lime", "chelada", "michelada", "beerita", "lagerita", "refreshing", "in-stock"]
   },
   {
     id: "blue-moon",
