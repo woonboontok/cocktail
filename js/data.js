@@ -15,7 +15,7 @@ const INVENTORY_CATEGORIES = {
 };
 
 const INVENTORY_LAST_UPDATED = "12 December 2026";
-const INVENTORY_SYNC_VERSION = "20261212_1";
+const INVENTORY_SYNC_VERSION = "20261212_2";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -93,6 +93,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "fresh-mint": { inStock: true, incoming: false, quantity: 1, unit: "bunch", refrigerate: "must", notes: "Fresh mint leaves. In stock: 1 bunch. Keep refrigerated." },
   "beer-lager": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 5.3, notes: "German wheat & lager beers in stock: Erdinger Weissbier and Paulaner (Hefe-Weißbier / Münchner Hell)." },
   "stella-artois": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 5, refrigerate: "preferred", notes: "In stock: Stella Artois Belgian Pilsner, 5.0% ABV. Crisp, clean pilsner for The Spaghett, Somaek, Sake Bomb, and Tequila Chelada." },
+  "four-pillars-navy-strength-gin": { inStock: false, incoming: true, quantity: 1, unit: "bottle", abv: 58.8, notes: "Incoming: Four Pillars Navy Strength Gin 700ml (58.8% ABV, $85.24). Australian craft gin distilled with native finger lime, fresh ginger, turmeric, whole oranges, and Tasmanian pepperberry." },
   "makgeolli": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 6, notes: "Makgeolli (Korean unfiltered sparkling rice wine), ~6% ABV. Keep refrigerated." },
   "drambuie": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Drambuie Honeyed Scotch Liqueur, 40% ABV, 700ml. In stock." },
   "amaro-nonino": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 35, notes: "Amaro Nonino Herbal Infusion (Quintessentia), 35% ABV, 700ml. In stock." },
@@ -147,7 +148,7 @@ const INGREDIENT_GROUPS = {
   },
   "gin": {
     label: "Dry & Botanical Gin",
-    inventoryIds: ["tanqueray-gin", "the-botanist-gin", "monkey-47-dry-gin"]
+    inventoryIds: ["tanqueray-gin", "the-botanist-gin", "monkey-47-dry-gin", "four-pillars-navy-strength-gin"]
   },
   "vodka": {
     label: "Vodka",
@@ -179,7 +180,7 @@ const INGREDIENT_GROUPS = {
   },
   "french-75-spirit": {
     label: "French 75 Base Spirit",
-    inventoryIds: ["tanqueray-gin", "the-botanist-gin", "monkey-47-dry-gin", "jim-beam-black", "hennessy-vsop-cognac"]
+    inventoryIds: ["tanqueray-gin", "the-botanist-gin", "monkey-47-dry-gin", "four-pillars-navy-strength-gin", "jim-beam-black", "hennessy-vsop-cognac"]
   },
   "irish-coffee-whiskey": {
     label: "Irish Whiskey / Bourbon",
@@ -453,6 +454,7 @@ const DEFAULT_INVENTORY = [
   { id: "goslings-black-seal-151", name: "Goslings Black Seal 151 Overproof Rum", category: "spirits", subCategory: "Rum › Overproof 151", spiritFamily: "Rum", spiritStyle: "Overproof 151", inStock: true, quantity: 1, unit: "bottle", proof: "75.5% ABV", abv: 75.5, notes: "High-proof Bermuda dark rum for Zombie floats and other overproof-rum recipes." },
   { id: "tanqueray-gin", name: "Tanqueray London Dry Gin", category: "spirits", subCategory: "Gin › London Dry", spiritFamily: "Gin", spiritStyle: "London Dry", inStock: true, abv: 43.1, notes: "Crisp, juniper-led London Dry gin (43.1% ABV) for Negroni, Dry Martini, and French 75." },
   { id: "monkey-47-dry-gin", name: "Monkey 47 Schwarzwald Dry Gin (500ml)", category: "spirits", subCategory: "Gin › Dry Gin", spiritFamily: "Gin", spiritStyle: "Dry Gin", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 47, premium: true, notes: "In stock: 500ml bottle at 47% ABV. Complex Black Forest gin with citrus, spice, and herbal notes; especially expressive in a Bee's Knees, Gin & Tonic, or Negroni." },
+  { id: "four-pillars-navy-strength-gin", name: "Four Pillars Navy Strength Gin (700ml)", category: "spirits", subCategory: "Gin › Navy Strength", spiritFamily: "Gin", spiritStyle: "Navy Strength", inStock: false, incoming: true, quantity: 1, unit: "bottle", abv: 58.8, premium: true, refrigerate: false, notes: "Incoming: Four Pillars Navy Strength Gin 700ml (58.8% ABV, $85.24). Bold Australian craft gin with native finger lime, fresh ginger, turmeric, whole oranges, and Tasmanian pepperberry. Exceptional in Gimlets, Negronis, Gin & Tonics, and Southsides." },
   { id: "teremana-tequila", name: "Teremana Tequila Blanco 1000ml", category: "spirits", subCategory: "Agave › Tequila Blanco", spiritFamily: "Agave", spiritStyle: "Blanco Tequila", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1000ml Teremana Tequila Blanco at 40% ABV; crisp agave, citrus peel, and a clean finish ideal for margaritas, Palomas, and tequila-forward cocktails." },
   { id: "teremana-tequila-anejo", name: "Teremana Tequila Añejo 1000ml", category: "spirits", subCategory: "Agave › Tequila Añejo", spiritFamily: "Agave", spiritStyle: "Añejo Tequila", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1000ml Teremana Tequila Añejo at 40% ABV. Rich agave, toasted oak, and vanilla finish; ideal for sipping, Añejo Old Fashioned, and Anejo Margaritas." },
   { id: "codigo-1530-reposado-cristalino", name: "Codigo 1530 Reposado Cristalino Tequila (750ml)", category: "spirits", subCategory: "Agave › Tequila Reposado Cristalino", spiritFamily: "Agave", spiritStyle: "Reposado Cristalino", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, premium: true, notes: "In stock: 750ml bottle at 40% ABV. Oak-aged reposado tequila charcoal-filtered to a clear spirit; its agave, vanilla, and oak notes suit Margaritas, Palomas, and spirit-forward tequila cocktails." },
@@ -718,9 +720,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for the quiet moment before dinner or the first round of an evening, when you’re in a curious and conversation-ready mood. Serve it very cold and let each slow sip open up.",
     difficulty: 2,
     popularity: 9.8,
-    proTip: "The golden equal-parts rule: 1:1:1. Use one dense crystal-clear ice block so dilution is slow, allowing the herbal layers to evolve as you sip.",
+    proTip: "The golden equal-parts rule: 1:1:1. Use one dense crystal-clear ice block so dilution is slow, allowing the herbal layers to evolve as you sip.\n\nNavy Strength Upgrade: Four Pillars Navy Strength Gin (58.8% ABV) stands up powerfully to Campari's bitterness and sweet vermouth, adding bright native finger lime and ginger warmth.",
     ingredients: [
-      { amountOz: "1 oz", amountMl: "30 ml", item: "Monkey 47 Schwarzwald Dry Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "monkey-47-dry-gin", ingredientGroup: "gin" },
+      { amountOz: "1 oz", amountMl: "30 ml", item: "Monkey 47 Schwarzwald Dry Gin", substitute: "Four Pillars Navy Strength Gin | Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "monkey-47-dry-gin", ingredientGroup: "gin" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Campari", substitute: "Aperol (for a milder, sweeter Contessa)", inventoryId: "campari" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Martini Rosso Red Vermouth", substitute: "Sweet red vermouth", inventoryId: "martini-rosso" },
       { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Orange Peel", substitute: "Orange slice", inventoryId: "fresh-oranges" }
@@ -1307,9 +1309,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for a relaxed sunny gathering, weekend lunch, or easygoing catch-up, when you’re in a playful and carefree mood. Serve it cold over fresh ice and enjoy it while the fruit is vivid.",
     difficulty: 3,
     popularity: 9.5,
-    proTip: "Fresh lime juice paired with simple syrup produces a far crisper, brighter cocktail than artificial bottled lime cordial. Shake hard with plenty of ice for 12 seconds to achieve proper chilling and dilution.\n\nClassic 1-Ingredient Variants:\n• Vodka Gimlet: Swap Tanqueray London Dry Gin for 2 oz Absolut Vodka Original Blue.\n• Southside: Add 6–8 fresh mint leaves directly to the shaker for Al Capone's classic.",
+    proTip: "Fresh lime juice paired with simple syrup produces a far crisper, brighter cocktail than artificial bottled lime cordial. Shake hard with plenty of ice for 12 seconds to achieve proper chilling and dilution.\n\nClassic 1-Ingredient Variants:\n• Royal Navy Gimlet: Use Four Pillars Navy Strength Gin (58.8% ABV) — its finger lime and ginger botanicals make an electric, authentic Navy-proof sour.\n• Vodka Gimlet: Swap gin for 2 oz Absolut Vodka Original Blue.\n• Southside: Add 6–8 fresh mint leaves directly to the shaker.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "The Botanist Islay Dry Gin", substitute: "Tanqueray London Dry Gin | Monkey 47 Schwarzwald Dry Gin | Absolut Vodka (for a Vodka Gimlet)", inventoryId: "the-botanist-gin", ingredientGroup: "gin" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "The Botanist Islay Dry Gin", substitute: "Four Pillars Navy Strength Gin | Tanqueray London Dry Gin | Monkey 47 Schwarzwald Dry Gin | Absolut Vodka (for a Vodka Gimlet)", inventoryId: "the-botanist-gin", ingredientGroup: "gin" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lime Juice", substitute: "Fresh squeezed lime only", inventoryId: "fresh-limes", ingredientGroup: "fresh-lime" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Simple Syrup", substitute: "Agave syrup", inventoryId: "simple-syrup", ingredientGroup: "simple-syrup" }
     ],
@@ -1856,9 +1858,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for the quiet moment before dinner or the first round of an evening, when you’re in a curious and conversation-ready mood. Serve it chilled and take small sips to follow the herbal finish.",
     difficulty: 2,
     popularity: 9.7,
-    proTip: "The ultimate equal parts masterpiece: 0.75 oz Gin, 0.75 oz Green Chartreuse, 0.75 oz Maraschino, 0.75 oz Lime. None dominates; they harmonize into alchemy.",
+    proTip: "The ultimate equal parts masterpiece: 0.75 oz Gin, 0.75 oz Green Chartreuse, 0.75 oz Maraschino, 0.75 oz Lime. None dominates; they harmonize into alchemy.\n\nNavy Strength Tip: Four Pillars Navy Strength Gin (58.8% ABV) matches Green Chartreuse's 55% ABV proof-for-proof, keeping juniper and citrus bright against the herbal liqueur.",
     ingredients: [
-      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Tanqueray London Dry Gin", substitute: "Any dry gin", inventoryId: "tanqueray-gin", ingredientGroup: "gin" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Tanqueray London Dry Gin", substitute: "Four Pillars Navy Strength Gin | Any dry gin", inventoryId: "tanqueray-gin", ingredientGroup: "gin" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Green Chartreuse", substitute: "St-Germain or Yellow Chartreuse", inventoryId: "green-chartreuse" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Luxardo Maraschino Liqueur", substitute: "Peter Heering Cherry + Cointreau", inventoryId: "maraschino-liqueur", ingredientGroup: "maraschino" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lime Juice", substitute: "Fresh lime juice", inventoryId: "fresh-limes" }
@@ -4419,9 +4421,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for a warm afternoon, a sunny lunch, or the first round with friends, when you’re in a bright and sociable mood. Serve it well chilled and enjoy it before it warms.",
     difficulty: 3,
     popularity: 9.7,
-    proTip: "Regarded as the Mojito's refined, high-society cousin served 'up' in a coupe glass. Shaking fresh mint leaves directly with ice bruises the herbs gently and blankets the gin in refreshing essential oils.",
+    proTip: "Regarded as the Mojito's refined, high-society cousin served 'up' in a coupe glass. Shaking fresh mint leaves directly with ice bruises the herbs gently and blankets the gin in refreshing essential oils.\n\nNavy Strength Tip: Four Pillars Navy Strength Gin brings punchy finger lime and fresh ginger spice that lift the mint and lime.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Tanqueray London Dry Gin", substitute: "Any dry botanical gin", inventoryId: "tanqueray-gin", ingredientGroup: "gin" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Tanqueray London Dry Gin", substitute: "Four Pillars Navy Strength Gin | Any dry botanical gin", inventoryId: "tanqueray-gin", ingredientGroup: "gin" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Fresh Lime Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-limes" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Simple Syrup", substitute: "Rich simple syrup", inventoryId: "simple-syrup" },
       { amountOz: "6-8 leaves", amountMl: "6-8 leaves", item: "Fresh Spearmint Leaves", substitute: "Fresh mint sprigs", inventoryId: "fresh-mint" }
@@ -4505,9 +4507,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for a relaxed sunny gathering, weekend lunch, or easygoing catch-up, when you’re in a playful and carefree mood. Serve it cold over fresh ice and enjoy it while the fruit is vivid.",
     difficulty: 3,
     popularity: 9.6,
-    proTip: "The gin-based counterpart of the Sidecar. Dry shaking with egg white produces an ethereal porcelain-white froth cap that floats on top of the pale golden nectar.",
+    proTip: "The gin-based counterpart of the Sidecar. Dry shaking with egg white produces an ethereal porcelain-white froth cap that floats on top of the pale golden nectar. Four Pillars Navy Strength Gin (58.8% ABV) cuts cleanly through the Cointreau and silky egg-white foam.",
     ingredients: [
-      { amountOz: "1.5 oz", amountMl: "45 ml", item: "Tanqueray London Dry Gin", substitute: "Any dry botanical gin", inventoryId: "tanqueray-gin", ingredientGroup: "gin" },
+      { amountOz: "1.5 oz", amountMl: "45 ml", item: "Tanqueray London Dry Gin", substitute: "Four Pillars Navy Strength Gin | Any dry botanical gin", inventoryId: "tanqueray-gin", ingredientGroup: "gin" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Cointreau", substitute: "Grand Marnier or Lumina Triple Sec", inventoryId: "cointreau" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons" },
       { amountOz: "0.5 oz", amountMl: "15 ml", item: "Egg White (Optional for foam)", substitute: "Aquafaba or omit", inventoryId: "egg-white" }
@@ -4766,9 +4768,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for the quiet moment before dinner or the first round of an evening, when you’re in a curious and conversation-ready mood. Serve it very cold and let each slow sip open up.",
     difficulty: 3,
     popularity: 9.9,
-    proTip: "Pairing your Tanqueray London Dry with Fever-Tree Indian Tonic is an elite tier match. Rub the lime wheel along the rim of the glass before dropping it in to distribute essential citrus oils.",
+    proTip: "Pairing your gin with Fever-Tree Indian Tonic is an elite tier match. Rub the lime wheel along the rim of the glass before dropping it in to distribute essential citrus oils.\n\nNavy Strength Serve: Four Pillars Navy Strength Gin (58.8% ABV) is built for G&Ts—its intense finger lime, turmeric, and ginger botanicals stay vivid against tonic (try a pink grapefruit or lime wedge).",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Monkey 47 Schwarzwald Dry Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "monkey-47-dry-gin", ingredientGroup: "gin" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Monkey 47 Schwarzwald Dry Gin", substitute: "Four Pillars Navy Strength Gin | Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "monkey-47-dry-gin", ingredientGroup: "gin" },
       { amountOz: "4 oz", amountMl: "120 ml", item: "Fever-Tree Premium Indian Tonic Water", substitute: "Any quality tonic water", ingredientGroup: "tonic-water" },
       { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Lime Wheels", substitute: "Lemon or grapefruit twist", inventoryId: "fresh-limes" }
     ],
@@ -6467,6 +6469,92 @@ const DEFAULT_DRINKS = [
       "Tuck a fresh lemon wedge into the neck of the bottle and enjoy straight from the bottle—or pour into a chilled pint glass if preferred."
     ],
     tags: ["aperol", "campari", "beer", "lager", "lemon", "spritz", "low-abv", "refreshing", "in-stock"]
+  },
+  {
+    id: "army-and-navy",
+    name: "Army & Navy",
+    otherNames: "Prohibition Almond Gin Sour",
+    category: "Cocktail",
+    baseSpirit: "Gin",
+    glassware: "Coupe / Nick & Nora",
+    alcoholLevel: "High (~27% ABV)",
+    alcoholScore: 4,
+    tasteProfile: "Bold Juniper & Finger Lime, Nutty Almond Orgeat, Tart Lemon & Warm Spice",
+    bestMoment: "Best for an unhurried evening aperitif or a thoughtful first round before dinner, when you want a classic sour with rich almond texture and a crisp botanical backbone. Serve up in a chilled coupe and sip while frosty.",
+    difficulty: 2,
+    popularity: 9.0,
+    proTip: "First published in David Embury's 1948 classic 'The Fine Art of Mixing Drinks'. A Navy Strength gin like Four Pillars (58.8% ABV) is the ideal match here: its high proof and bright finger lime, ginger, and turmeric cut cleanly through the silky, nutty richness of orgeat syrup so the drink finishes crisp rather than cloying.",
+    ingredients: [
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Four Pillars Navy Strength Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "four-pillars-navy-strength-gin", ingredientGroup: "gin" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Orgeat Syrup (Almond)", substitute: "0.5 oz if using a sweeter orgeat", inventoryId: "orgeat-syrup" },
+      { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" }
+    ],
+    instructions: [
+      "Chill a coupe or Nick & Nora glass.",
+      "Combine Four Pillars Navy Strength Gin, fresh lemon juice, orgeat syrup, and Angostura bitters in a cocktail shaker with ice.",
+      "Shake vigorously for 12 seconds until well chilled and lightly frothy.",
+      "Double strain into the chilled glass and garnish with a lemon twist."
+    ],
+    tags: ["gin", "navy-strength", "orgeat", "lemon", "sour", "classic", "prohibition", "in-stock"]
+  },
+  {
+    id: "pegu-club",
+    name: "Pegu Club",
+    otherNames: "Rangoon Gin Sour (1920s)",
+    category: "Cocktail",
+    baseSpirit: "Gin",
+    glassware: "Coupe / Nick & Nora",
+    alcoholLevel: "High (~27% ABV)",
+    alcoholScore: 4,
+    tasteProfile: "Zesty Lime, Candied Orange, Crisp Botanical Gin & Spiced Bitters",
+    bestMoment: "Best for a warm evening aperitivo or a lively pre-dinner round, when you want something sharper and drier than a Margarita or White Lady. Serve ice-cold straight up and enjoy while brisk.",
+    difficulty: 2,
+    popularity: 8.9,
+    proTip: "Named after the famous British officers' club in Rangoon (Yangon) in the 1920s, the Pegu Club sits between a Gin Sidecar and a Gimlet. High-proof Four Pillars Navy Strength Gin (58.8% ABV) keeps the gin's juniper, finger lime, and whole-orange notes front and center against Cointreau and fresh lime.",
+    ingredients: [
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Four Pillars Navy Strength Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "four-pillars-navy-strength-gin", ingredientGroup: "gin" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Cointreau", substitute: "Grand Marnier or Lumina Triple Sec", inventoryId: "cointreau", ingredientGroup: "triple-sec" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lime Juice", substitute: "Fresh lime juice", inventoryId: "fresh-limes" },
+      { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "1 dash Angostura + 1 dash orange bitters", inventoryId: "angostura-bitters" }
+    ],
+    instructions: [
+      "Chill a coupe or Nick & Nora glass.",
+      "Add gin, Cointreau, fresh lime juice, and Angostura bitters to a shaker filled with ice.",
+      "Shake hard for 12 seconds until frosted.",
+      "Fine strain into the chilled glass and garnish with a lime wheel or expressed orange peel."
+    ],
+    tags: ["gin", "navy-strength", "cointreau", "lime", "bitters", "classic", "in-stock"]
+  },
+  {
+    id: "eastside",
+    name: "Eastside",
+    otherNames: "Cucumber Mint Gin Sour",
+    category: "Cocktail",
+    baseSpirit: "Gin",
+    glassware: "Coupe",
+    alcoholLevel: "Medium-High (~24% ABV)",
+    alcoholScore: 3,
+    tasteProfile: "Cooling Cucumber, Fresh Spearmint, Bright Lime & Crisp Juniper",
+    bestMoment: "Best for a humid afternoon, sunny terrace, or refreshing reset before dinner, when you want something garden-fresh yet punchy. Serve double-strained into a frosted coupe while the aromatics are vivid.",
+    difficulty: 2,
+    popularity: 9.1,
+    proTip: "Created by George Delgado at Libation in New York as a cucumber-infused riff on the Southside. Four Pillars Navy Strength Gin's 58.8% ABV and native finger lime + ginger botanicals prevent the delicate cucumber and mint from tasting watered down.",
+    ingredients: [
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Four Pillars Navy Strength Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "four-pillars-navy-strength-gin", ingredientGroup: "gin" },
+      { amountOz: "1 oz", amountMl: "30 ml", item: "Fresh Lime Juice", substitute: "Fresh lime juice", inventoryId: "fresh-limes" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Simple Syrup", substitute: "Rich simple syrup", inventoryId: "simple-syrup" },
+      { amountOz: "3 slices", amountMl: "3 slices", item: "Japanese Cucumber (Fresh)", substitute: "English cucumber slices", inventoryId: "fresh-cucumber" },
+      { amountOz: "6-8 leaves", amountMl: "6-8 leaves", item: "Fresh Spearmint Leaves", substitute: "Fresh mint sprigs", inventoryId: "fresh-mint" }
+    ],
+    instructions: [
+      "Chill a coupe glass.",
+      "Gently muddle the Japanese cucumber slices and simple syrup in the bottom of a cocktail shaker.",
+      "Add Four Pillars Navy Strength Gin, fresh lime juice, and fresh spearmint leaves, then fill with ice.",
+      "Shake vigorously for 12 seconds and double strain through a fine-mesh strainer into the chilled coupe.",
+      "Garnish with a thin cucumber ribbon or fresh mint leaf."
+    ],
+    tags: ["gin", "navy-strength", "cucumber", "mint", "lime", "refreshing", "modern-classic", "in-stock"]
   }
 ];
 
