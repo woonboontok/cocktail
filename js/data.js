@@ -15,7 +15,7 @@ const INVENTORY_CATEGORIES = {
 };
 
 const INVENTORY_LAST_UPDATED = "12 December 2026";
-const INVENTORY_SYNC_VERSION = "20261212_2";
+const INVENTORY_SYNC_VERSION = "20261212_3";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -71,7 +71,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "tonic-water": { inStock: true, aliasOf: "fever-tree-indian-tonic" },
   "midori": { inStock: true, quantity: 1, unit: "bottle" },
   "energy-drink": { inStock: true, quantity: 4, unit: "can" },
-  "jameson-irish-whiskey": { inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Jameson Irish Whiskey 700ml." },
+  "jameson-irish-whiskey": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles (including received spare Jameson Irish Whiskey 700ml, 40% ABV)." },
   "disaronno-amaretto": { inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 28, notes: "In stock: 1 bottle. Incoming spare: Disaronno Originale Amaretto 700ml." },
   "grand-marnier": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Existing 350ml bottle in stock." },
   "grand-marnier-700ml": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Received spare Grand Marnier 700ml bottle." },
@@ -462,7 +462,7 @@ const DEFAULT_INVENTORY = [
   { id: "smirnoff-red", name: "Smirnoff Red Vodka", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, abv: 37.5, notes: "Ultra-clean triple-distilled neutral vodka for Moscow Mule and Kamikaze." },
   { id: "absolut-blue", name: "Absolut Vodka Original Blue", category: "spirits", subCategory: "Vodka › Neutral", spiritFamily: "Vodka", spiritStyle: "Neutral", inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles. Absolut Vodka - Blue (Original) 700ml each (40% ABV). Rich Swedish winter wheat vodka for Espresso Martini and Cosmopolitan." },
   { id: "absolut-citron", name: "Absolut Citron Vodka 1000ml", category: "spirits", subCategory: "Vodka › Flavored / Citrus", spiritFamily: "Vodka", spiritStyle: "Citrus Vodka", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Swedish winter wheat vodka infused with natural citrus flavors from lemon and lime peel, with no added sugar. The definitive spirit behind Toby Cecchini's 1988 Cosmopolitan and the classic Lemon Drop." },
-  { id: "jameson-irish-whiskey", name: "Jameson Irish Whiskey 700ml", category: "spirits", subCategory: "Whiskey › Irish", spiritFamily: "Whiskey", spiritStyle: "Irish", inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1 bottle. Incoming spare: Jameson Irish Whiskey 700ml (40% ABV)." },
+  { id: "jameson-irish-whiskey", name: "Jameson Irish Whiskey 700ml", category: "spirits", subCategory: "Whiskey › Irish", spiritFamily: "Whiskey", spiritStyle: "Irish", inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles (including received spare Jameson Irish Whiskey 700ml, 40% ABV)." },
   { id: "the-botanist-gin", name: "The Botanist Islay Dry Gin (1 Litre)", category: "spirits", subCategory: "Gin › Islay Dry", spiritFamily: "Gin", spiritStyle: "Islay Dry", inStock: true, quantity: 1, unit: "bottle", abv: 46, premium: true, notes: "Forager's gin from Bruichladdich Distillery, Islay. 22 hand-foraged local botanicals plus 9 classic gin botanicals. Complex, floral, and herbaceous." },
   { id: "kawashima-sake", name: "Kawashima Matsu no Hana Junmai Shu Sake 750ml", category: "spirits", subCategory: "Sake › Junmai", spiritFamily: "Sake", spiritStyle: "Junmai", inStock: true, quantity: 1, unit: "bottle", abv: 15.4, notes: "Traditional Japanese pure rice sake (Junmai). Clean, slightly earthy umami with gentle sweetness and a dry finish." },
   { id: "choya-rokkonshojo-sake", name: "Choya Rokkonshojo Junmai Ginjo Sake 720ml", category: "spirits", subCategory: "Sake › Junmai Ginjo", spiritFamily: "Sake", spiritStyle: "Junmai Ginjo", inStock: true, quantity: 1, unit: "bottle", abv: 15, premium: true, notes: "Premium Japanese Junmai Ginjo sake from Choya. Fragrant, delicate floral and fruity aroma with a smooth, refreshing, and clean finish." },
