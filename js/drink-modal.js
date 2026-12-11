@@ -110,7 +110,8 @@
       "fever-tree-ginger-beer",
       "bundaberg-ginger-beer",
       "ginger-beer",
-      "beer-lager"
+      "beer-lager",
+      "stella-artois"
     ]);
     const bottledMixerGroups = new Set(["soda-water", "lime-soda", "tonic-water", "ginger-beer", "beer"]);
     const usesBottledMixer = (drink.ingredients || []).some(ing => {

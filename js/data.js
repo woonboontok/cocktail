@@ -14,8 +14,8 @@ const INVENTORY_CATEGORIES = {
   fresh_garnishes: "Fresh Produce, Dairy & Garnishes"
 };
 
-const INVENTORY_LAST_UPDATED = "7 December 2026";
-const INVENTORY_SYNC_VERSION = "20261207_2";
+const INVENTORY_LAST_UPDATED = "12 December 2026";
+const INVENTORY_SYNC_VERSION = "20261212_1";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -92,6 +92,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "baijiu": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 52, notes: "Luzhou Laojiao Black Cap Baijiu, 750ml, 52% ABV. In stock." },
   "fresh-mint": { inStock: true, incoming: false, quantity: 1, unit: "bunch", refrigerate: "must", notes: "Fresh mint leaves. In stock: 1 bunch. Keep refrigerated." },
   "beer-lager": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 5.3, notes: "German wheat & lager beers in stock: Erdinger Weissbier and Paulaner (Hefe-Weißbier / Münchner Hell)." },
+  "stella-artois": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 5, refrigerate: "preferred", notes: "In stock: Stella Artois Belgian Pilsner, 5.0% ABV. Crisp, clean pilsner for The Spaghett, Somaek, Sake Bomb, and Tequila Chelada." },
   "makgeolli": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 6, notes: "Makgeolli (Korean unfiltered sparkling rice wine), ~6% ABV. Keep refrigerated." },
   "drambuie": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Drambuie Honeyed Scotch Liqueur, 40% ABV, 700ml. In stock." },
   "amaro-nonino": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 35, notes: "Amaro Nonino Herbal Infusion (Quintessentia), 35% ABV, 700ml. In stock." },
@@ -384,7 +385,7 @@ const INGREDIENT_GROUPS = {
   "lime-soda": { label: "Lime Soda", inventoryIds: ["chang-lime-soda"] },
   "soju": { label: "Soju", inventoryIds: ["soju", "jinro-fruit-soju"] },
   "baijiu": { label: "Baijiu", inventoryIds: ["baijiu"] },
-  "beer": { label: "Beer / Lager / Weissbier", inventoryIds: ["beer-lager"] },
+  "beer": { label: "Beer / Lager / Weissbier", inventoryIds: ["beer-lager", "stella-artois"] },
   "makgeolli": { label: "Makgeolli", inventoryIds: ["makgeolli"] }
 };
 
@@ -559,6 +560,7 @@ const DEFAULT_INVENTORY = [
   { id: "whipped-cream", name: "Whipped Cream", category: "mixers_sodas", subCategory: "Dairy & Cream", inStock: true, refrigerate: "must", notes: "Fluffy crown for the Blowjob shot and dessert-style drinks." },
   { id: "yakult", name: "Yakult Ace Lite Probiotic Fermented Drink", category: "mixers_sodas", subCategory: "Dairy & Fermented", inStock: true, incoming: false, quantity: 1, unit: "pack", refrigerate: "must", notes: "In stock: Yakult Ace Lite probiotic fermented milk drink. Keep refrigerated. Popular mixer across East Asia (Korea, Japan, Singapore, Taiwan) for Yakult Soju and probiotic mocktails." },
   { id: "beer-lager", name: "Premium Beer (Erdinger Weissbier & Paulaner)", category: "mixers_sodas", subCategory: "Beer & Cider", inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 5.3, refrigerate: "preferred", notes: "Bavarian wheat beer and crisp lagers in stock: Erdinger Weissbier and Paulaner (Hefe-Weißbier / Münchner Hell). Ideal for Somaek, Sake Bomb, and Bavarian Russ." },
+  { id: "stella-artois", name: "Stella Artois (Belgian Pilsner)", category: "mixers_sodas", subCategory: "Beer & Cider", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 5, refrigerate: "preferred", notes: "In stock: Stella Artois Belgian Pilsner, 5.0% ABV. Crisp, clean pilsner with subtle floral Saaz hop bitterness; great for The Spaghett, Somaek, Sake Bomb, and Tequila Chelada." },
 
   // --- FRESH PRODUCE & GARNISHES (User In Stock & Shopping List) ---
   { id: "fresh-lemons", name: "Fresh Lemons (Juice & Twists)", category: "fresh_garnishes", subCategory: "Fresh Citrus & Herbs", inStock: true, refrigerate: "must", notes: "Essential souring agent for Whiskey Sour, French 75, Corpse Reviver, and White Lady." },
@@ -2940,7 +2942,7 @@ const DEFAULT_DRINKS = [
     proTip: "U-Boot means ‘submarine’ in German: the chilled shot disappears beneath the beer. Unlike a Jägerbomb, which uses an energy drink, this version lets lager soften Jägermeister’s herbal bitterness.\n\nVariants: Use a crisp lager for a drier finish or Weissbier for a rounder, softly fruity one.",
     ingredients: [
       { amountOz: "1.5 oz", amountMl: "45 ml", item: "Jägermeister Herbal Liqueur", substitute: "Another chilled herbal liqueur", inventoryId: "jagermeister" },
-      { amountOz: "11 oz", amountMl: "330 ml", item: "Cold Lager or Weissbier (Erdinger / Paulaner)", substitute: "Any cold crisp lager or wheat beer", inventoryId: "beer-lager", ingredientGroup: "beer" }
+      { amountOz: "11 oz", amountMl: "330 ml", item: "Cold Lager or Weissbier (Stella Artois / Erdinger / Paulaner)", substitute: "Any cold crisp lager or wheat beer", inventoryId: "beer-lager", ingredientGroup: "beer" }
     ],
     instructions: [
       "Chill a pint glass, a shot glass, the beer, and the Jägermeister.",
@@ -5926,7 +5928,7 @@ const DEFAULT_DRINKS = [
     proTip: "Somaek (a portmanteau of Soju + Maekju, the Korean word for beer) is the ultimate Korean drinking ritual. The classic golden ratio is '3 parts Soju to 7 parts crisp beer'. While crisp Asian lagers are classic, using authentic Bavarian wheat beer (Erdinger Weissbier or Paulaner) yields an extraordinarily rich, creamy, and velvety head that elevates this into a gourmet pocha experience! The party trick: after pouring Soju into the beer, strike the bottom of the glass firmly with a spoon or tap a metal chopstick — this instantly triggers acoustic cavitation, erupting into a cascading vortex of micro-foam throughout the entire glass!",
     ingredients: [
       { amountOz: "1.5 oz", amountMl: "45 ml", item: "Soju (Korean Spirit)", substitute: "Kawashima Junmai Sake", inventoryId: "soju", ingredientGroup: "soju" },
-      { amountOz: "4 oz", amountMl: "120 ml", item: "Premium Beer (Erdinger Weissbier or Paulaner)", substitute: "Any cold crisp lager or wheat beer", inventoryId: "beer-lager", ingredientGroup: "beer" }
+      { amountOz: "4 oz", amountMl: "120 ml", item: "Premium Beer (Stella Artois, Erdinger Weissbier, or Paulaner)", substitute: "Stella Artois for classic crisp Somaek, or Erdinger/Paulaner for a creamier head", inventoryId: "beer-lager", ingredientGroup: "beer" }
     ],
     instructions: [
       "Fill a chilled beer glass or pint with 4 oz of cold Erdinger Weissbier or Paulaner.",
@@ -5952,7 +5954,7 @@ const DEFAULT_DRINKS = [
     proTip: "An iconic Japanese-American izakaya ritual! A shot glass of sake is balanced across two parallel chopsticks resting on top of a pint glass of beer. The drinkers chant 'Ichi... Ni... San... SAKE BOMB!' and pound the table with both fists until the vibration drops the sake into the beer, erupting in a fountain of foam. Erdinger Weissbier or Paulaner brings complex bready wheat esters that pair marvelously with Kawashima Junmai's clean rice umami.",
     ingredients: [
       { amountOz: "1.5 oz", amountMl: "45 ml", item: "Kawashima Sake", substitute: "Choya Rokkonshojo Junmai Ginjo Sake", inventoryId: "kawashima-sake", ingredientGroup: "sake", preferNonPremium: true },
-      { amountOz: "6 oz", amountMl: "180 ml", item: "Premium Beer (Erdinger Weissbier or Paulaner)", substitute: "Any cold crisp lager or wheat beer", inventoryId: "beer-lager", ingredientGroup: "beer" }
+      { amountOz: "6 oz", amountMl: "180 ml", item: "Premium Beer (Stella Artois, Erdinger Weissbier, or Paulaner)", substitute: "Stella Artois for a classic crisp lager bomb, or Erdinger/Paulaner", inventoryId: "beer-lager", ingredientGroup: "beer" }
     ],
     instructions: [
       "Fill a pint glass halfway with cold Erdinger Weissbier or Paulaner.",
@@ -6377,7 +6379,7 @@ const DEFAULT_DRINKS = [
     ingredients: [
       { amountOz: "1.5 oz", amountMl: "45 ml", item: "Teremana Tequila Blanco", substitute: "Any blanco tequila", inventoryId: "teremana-tequila", ingredientGroup: "tequila" },
       { amountOz: "1 oz", amountMl: "30 ml", item: "Fresh Lime Juice", substitute: "Freshly squeezed lime juice", inventoryId: "fresh-limes" },
-      { amountOz: "16.9 oz", amountMl: "500 ml", item: "Budweiser Magnum Lager", substitute: "Any chilled lager", inventoryId: "beer-lager", ingredientGroup: "beer" },
+      { amountOz: "16.9 oz", amountMl: "500 ml", item: "Chilled Crisp Lager (Stella Artois or Budweiser Magnum)", substitute: "Any chilled crisp lager", inventoryId: "stella-artois", ingredientGroup: "beer" },
       { amountOz: "To rim", amountMl: "To rim", item: "Coarse Salt", substitute: "Tajín or chili salt", inventoryId: "coarse-salt" }
     ],
     instructions: [
@@ -6437,6 +6439,34 @@ const DEFAULT_DRINKS = [
       "Garnish with a lemon twist or brandied maraschino cherry."
     ],
     tags: ["gin", "violette", "floral", "sour", "vintage", "classic"]
+  },
+  {
+    id: "the-spaghett",
+    name: "The Spaghett",
+    otherNames: "Spagett, Wet City Beer Aperol Spritz",
+    category: "Cocktail",
+    baseSpirit: "Liqueur/Wine",
+    glassware: "Beer Bottle / Pint Glass",
+    alcoholLevel: "Low (~5% ABV)",
+    alcoholScore: 1,
+    tasteProfile: "Crisp Lager, Bittersweet Orange Aperitivo & Bright Lemon",
+    bestMoment: "Best for a sunny afternoon, casual patio hangout, or low-ABV first round with friends, when you want something effortless and refreshing. Serve ice-cold straight from the bottle while the carbonation is brisk.",
+    difficulty: 1,
+    popularity: 8.9,
+    proTip: "Created in 2016 by Reed Cahill at Wet City Brewing in Baltimore as a low-brow, built-in-the-bottle riff on the Aperol Spritz using Miller High Life.\n\nVariants:\n• Campari Spaghett (Bitter Spaghett): Swap Aperol for 1 oz Campari (or split 0.5 oz Aperol / 0.5 oz Campari) and pair with a crisp European pilsner like Stella Artois for a drier, punchier bitter edge.\n• Pour slowly down the neck or use a small funnel so the citrus and aperitivo do not cause the beer to foam over.",
+    ingredients: [
+      { amountOz: "11 oz", amountMl: "325 ml", item: "Ice-Cold Light Lager / Pilsner (Stella Artois or Miller High Life)", substitute: "Any crisp lager (Erdinger / Paulaner)", inventoryId: "stella-artois", ingredientGroup: "beer" },
+      { amountOz: "1 oz", amountMl: "30 ml", item: "Aperol", substitute: "Campari (for a drier, more bitter Spaghett)", inventoryId: "aperol", ingredientGroup: "aperol" },
+      { amountOz: "0.5 oz", amountMl: "15 ml", item: "Fresh Lemon Juice", substitute: "Generous squeeze from a fresh lemon wedge", inventoryId: "fresh-lemons" },
+      { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Lemon Wedge", substitute: "Lemon wheel", inventoryId: "fresh-lemons" }
+    ],
+    instructions: [
+      "Open an ice-cold 12 oz (330–355 ml) bottle of crisp light lager and sip or pour off about 1 to 1.5 oz (30–45 ml) to leave headspace in the neck.",
+      "Slowly pour in 1 oz (30 ml) of Aperol and 0.5 oz (15 ml) of fresh lemon juice directly into the bottle.",
+      "Let any initial fizz settle, then gently swirl or tilt the bottle to combine.",
+      "Tuck a fresh lemon wedge into the neck of the bottle and enjoy straight from the bottle—or pour into a chilled pint glass if preferred."
+    ],
+    tags: ["aperol", "campari", "beer", "lager", "lemon", "spritz", "low-abv", "refreshing", "in-stock"]
   }
 ];
 
