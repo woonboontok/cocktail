@@ -3392,6 +3392,88 @@ input:checked + .switch-slider:before {
   padding: 0.12rem 0.45rem;
 }
 
+.neat-card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.neat-card-glass-box {
+  flex: 0 0 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.4rem 0.3rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+}
+
+.neat-glass-svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.neat-glass-liquid {
+  fill: color-mix(in srgb, var(--accent-gold) 32%, transparent);
+}
+
+.neat-glass-outline {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.neat-glass-detail {
+  fill: none;
+  stroke: var(--accent-copper);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.neat-glass-name {
+  font-size: 0.62rem;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.neat-card-title-col {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.neat-water-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0.26rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.neat-water-pill.is-required {
+  background: color-mix(in srgb, #38bdf8 18%, transparent);
+  color: #7dd3fc;
+  border: 1px solid color-mix(in srgb, #38bdf8 45%, transparent);
+}
+
+.neat-water-pill.is-optional {
+  background: color-mix(in srgb, #38bdf8 10%, transparent);
+  color: var(--text-secondary);
+  border: 1px dashed color-mix(in srgb, #38bdf8 40%, transparent);
+}
+
 .neat-card-title {
   margin: 0;
   font-size: 1.02rem;

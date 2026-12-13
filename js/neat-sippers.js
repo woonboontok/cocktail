@@ -1,5 +1,60 @@
 /* Curated guide to spirits, liqueurs, and fortified wines that should or could be enjoyed neat. */
 (function (root) {
+  const NEAT_GLASS_SVGS = {
+    glencairn: `<path class="neat-glass-liquid" d="M23 33c0 7 4 11 9 11s9-4 9-11c0-3-1-5-2-7H25c-1 2-2 4-2 7Z"/><path class="neat-glass-outline" d="M24 14h16l-2 10c2 3 3 6 3 9 0 7-4 11-9 11s-9-4-9-11c0-3 1-6 3-9l-2-10ZM26 44l-2 8h16l-2-8M21 52h22"/><path class="neat-glass-detail" d="M25 27h14"/>`,
+    "glencairn-stem": `<path class="neat-glass-liquid" d="M23 26c0 7 4 10 9 10s9-3 9-10c0-2-1-4-2-5H25c-1 1-2 3-2 5Z"/><path class="neat-glass-outline" d="M25 10h14l-2 9c2 2 4 4 4 7 0 6-4 10-9 10s-9-4-9-10c0-3 2-5 4-7l-2-9ZM32 36v14M22 52h20"/><path class="neat-glass-detail" d="M25 22h14"/>`,
+    snifter: `<path class="neat-glass-liquid" d="M18 28c0 8 6 13 14 13s14-5 14-13c0-2-1-4-2-5H20c-1 1-2 3-2 5Z"/><path class="neat-glass-outline" d="M22 14h20c3 4 4 8 4 14 0 8-6 13-14 13s-14-5-14-13c0-6 1-10 4-14ZM32 41v9M22 52h20"/><path class="neat-glass-detail" d="M20 24h24"/>`,
+    copita: `<path class="neat-glass-liquid" d="M24 25c0 6 3.5 9 8 9s8-3 8-9c0-2-0.8-3.5-1.5-4.5h-13C24.8 21.5 24 23 24 25Z"/><path class="neat-glass-outline" d="M25 12h14l-1.5 7c1.8 2 2.5 4 2.5 6 0 6-3.5 9-8 9s-8-3-8-9c0-2 0.7-4 2.5-6L25 12ZM32 34v16M23 52h18"/><path class="neat-glass-detail" d="M25 21h14"/>`,
+    wine: `<path class="neat-glass-liquid" d="M20 22c0 8 5 13 12 13s12-5 12-13H20Z"/><path class="neat-glass-outline" d="M19 11h26c0 14-5 24-13 24S19 25 19 11ZM32 35v15M22 52h20"/><path class="neat-glass-detail" d="M20 21h24"/>`,
+    cordial: `<path class="neat-glass-liquid" d="M23 21c0 6 4 10 9 10s9-4 9-10H23Z"/><path class="neat-glass-outline" d="M22 13h20c0 10-4 18-10 18s-10-8-10-18ZM32 31v19M23 52h18"/><path class="neat-glass-detail" d="M23 20h18"/>`,
+    shot: `<path class="neat-glass-liquid" d="M23 27h18l-2 17H25Z"/><path class="neat-glass-outline" d="M20 18h24l-3 32H23Z"/><path class="neat-glass-detail" d="M22 26h20"/>`,
+    bowl: `<path class="neat-glass-liquid" d="M15 29h34c-2 9-8 14-17 14s-15-5-17-14Z"/><path class="neat-glass-outline" d="M12 24h40c-2 13-9 20-20 20S14 37 12 24ZM22 44l-2 6h24l-2-6"/><path class="neat-glass-detail" d="M15 29h34"/>`
+  };
+
+  function getGlasswareSpec(entry, item) {
+    const id = item.id;
+    if (["jw-black-label", "rittenhouse-rye", "jd-bonded-rye", "jim-beam-black", "jameson-irish-whiskey"].includes(id)) {
+      return { shape: "glencairn", label: "Glencairn / Stemmed Glencairn" };
+    }
+    if (["four-pillars-navy-strength-gin", "monkey-47-dry-gin", "the-botanist-gin", "pisco", "giffard-cachaca-thoquino"].includes(id)) {
+      return { shape: "glencairn-stem", label: "Glencairn with Stem" };
+    }
+    if (["otard-xo-gold-cognac", "hennessy-vsop-cognac", "mount-gay-black-barrel", "drambuie", "grand-marnier"].includes(id)) {
+      return { shape: "snifter", label: "Tulip Snifter" };
+    }
+    if (["codigo-1530-reposado-cristalino", "teremana-tequila-anejo", "topanito-mezcal-artesanal-espadin", "teremana-tequila"].includes(id)) {
+      return { shape: "copita", label: "Copita / Stemmed Glencairn" };
+    }
+    if (["choya-rokkonshojo-sake", "lillet-blanc", "martini-rosso", "martini-extra-dry"].includes(id)) {
+      return { shape: "wine", label: "Chilled Wine Glass" };
+    }
+    if (["makgeolli"].includes(id)) {
+      return { shape: "bowl", label: "Ceramic Bowl" };
+    }
+    if (["kawashima-sake", "tsipouro-tyrnavou", "baijiu", "soju", "jagermeister"].includes(id)) {
+      return { shape: "shot", label: "Ochoko / Tasting Cup" };
+    }
+    return { shape: "cordial", label: "Cordial / Digestif Glass" };
+  }
+
+  function getWaterDripSpec(item) {
+    switch (item.id) {
+      case "rittenhouse-rye":
+      case "jd-bonded-rye":
+        return { required: true, label: "Add 2–4 drops spring water (Barsoul drip bottle)" };
+      case "jw-black-label":
+        return { required: true, label: "Add 2–3 drops spring water (Barsoul drip bottle)" };
+      case "four-pillars-navy-strength-gin":
+        return { required: true, label: "Add 3–5 drops spring water (Barsoul drip bottle)" };
+      case "jim-beam-black":
+      case "jameson-irish-whiskey":
+      case "topanito-mezcal-artesanal-espadin":
+        return { required: false, label: "Optional: 1–2 drops spring water (Barsoul drip bottle)" };
+      default:
+        return null;
+    }
+  }
+
   const NEAT_SIPPER_ENTRIES = [
     // --- SHOULD BE ENJOYED NEAT ---
     {
@@ -301,7 +356,7 @@
     function getNeatInstructions(entry, item) {
       const abv = Number(item.abv || 0);
       if (item.id === "topanito-mezcal-artesanal-espadin" || item.id === "codigo-1530-reposado-cristalino" || item.id === "teremana-tequila-anejo" || item.id === "teremana-tequila") {
-        return "Pour 30–45 ml into a copita or small rocks glass. Nose gently above the rim (don't inhale deeply), take tiny 'besito' sips, and let the agave coat your palate before swallowing. Keep a glass of still water nearby.";
+        return "Pour 30–45 ml into a copita or stemmed Glencairn. Nose gently above the rim (don't inhale deeply), take tiny 'besito' sips, and let the agave coat your palate before swallowing. Use 1–2 drops of spring water from your Barsoul drip bottle only if 52% ABV feels hot.";
       }
       if (item.id === "choya-rokkonshojo-sake" || item.id === "kawashima-sake") {
         return "Pour 60–90 ml into a chilled white-wine glass or ochoko cup. Swirl lightly to lift rice and floral aromas, then sip slowly alongside light savoury bites.";
@@ -310,10 +365,14 @@
         return "Gently invert or swirl the bottle to suspend the rice sediment, chill well, pour into a ceramic bowl or wide tumbler, and drink fresh.";
       }
       if (item.id === "four-pillars-navy-strength-gin") {
-        return "Pour 30 ml into a tasting glass, nose lightly, and take a tiny first sip. Add 3–4 drops of cold still water to tame the 58.8% ABV and unlock finger lime, ginger, and turmeric.";
+        return "Pour 30 ml into a stemmed Glencairn, nose lightly, and take a tiny first sip. Add 3–5 drops of spring water from your Barsoul drip bottle to tame the 58.8% ABV and unlock finger lime, ginger, and turmeric.";
+      }
+      if (item.id === "jw-black-label" || item.id === "rittenhouse-rye" || item.id === "jd-bonded-rye" || item.id === "jim-beam-black" || item.id === "jameson-irish-whiskey") {
+        const drops = abv >= 50 ? "2–4 drops" : "1–3 drops";
+        return `Pour 30–45 ml into a Glencairn (or stemmed Glencairn). Nose with lips slightly parted, taste a small first sip neat, then add ${drops} of spring water from your Barsoul drip bottle to open the oak, spice, and fruit aromatics.`;
       }
       if (abv >= 50) {
-        return "Pour 30–45 ml neat. Nose with your lips slightly parted so alcohol vapour doesn't numb your senses. Sip in small drops, and optionally add 2–3 drops of room-temp spring water to open the aromatics.";
+        return "Pour 30–45 ml neat. Nose with your lips slightly parted so alcohol vapour doesn't numb your senses. Sip in small drops, and optionally add 2–3 drops of spring water from your Barsoul drip bottle to open the aromatics.";
       }
       if (entry.serve.toLowerCase().includes("chilled") || entry.serve.toLowerCase().includes("fridge") || entry.serve.toLowerCase().includes("freezer")) {
         return "Chill the bottle (and glass) beforehand—no ice needed. Pour 45–60 ml (or 30 ml for high-proof digestifs) and sip slowly while cold.";
@@ -321,7 +380,7 @@
       if (entry.group === "Liqueurs" || entry.group === "Fortified & Fermented") {
         return "Pour 30–45 ml into a small cordial, digestif, or snifter glass after a meal. Sip slowly in small tastes so the herbal, citrus, or roasted notes unfold without overwhelming sweetness.";
       }
-      return "Pour 30–45 ml into a tulip, Glencairn, or rocks glass at room temperature. Swirl gently, nose briefly, and take small sips—letting the spirit coat your palate for a few seconds before swallowing.";
+      return "Pour 30–45 ml into a tulip snifter or Glencairn at room temperature. Swirl gently, nose briefly, and take small sips—letting the spirit coat your palate for a few seconds before swallowing.";
     }
 
     function renderCard(entry, item) {
@@ -332,6 +391,12 @@
       const tierLabel = entry.tier === "should" ? "Should Sip Neat" : "Could Sip Neat";
       const tierCls = entry.tier === "should" ? "neat-tier-should" : "neat-tier-could";
       const howTo = entry.howTo || getNeatInstructions(entry, item);
+      const glassSpec = getGlasswareSpec(entry, item);
+      const glassSvg = `<svg class="neat-glass-svg" viewBox="0 0 64 64" role="img" aria-label="${escapeHTML(glassSpec.label)}">${NEAT_GLASS_SVGS[glassSpec.shape] || NEAT_GLASS_SVGS.glencairn}</svg>`;
+      const waterSpec = getWaterDripSpec(item);
+      const waterBadge = waterSpec
+        ? `<div class="neat-water-pill ${waterSpec.required ? "is-required" : "is-optional"}">💧 ${escapeHTML(waterSpec.label)}</div>`
+        : "";
 
       return `
         <article class="neat-card ${item.inStock ? "is-in-stock" : "is-out-of-stock"}">
@@ -339,13 +404,22 @@
             <span class="neat-tier-pill ${tierCls}">${tierLabel}</span>
             <span class="neat-status-badge ${status.cls}">${escapeHTML(status.label)}</span>
           </div>
-          <h3 class="neat-card-title">${escapeHTML(name)}</h3>
-          <div class="neat-card-meta">
-            <span>${escapeHTML(entry.group)}</span>
-            <span>•</span>
-            <span>${escapeHTML(abvText)}</span>
-            ${reserveBadge}
+          <div class="neat-card-header-row">
+            <div class="neat-card-glass-box" title="${escapeHTML(glassSpec.label)}">
+              ${glassSvg}
+              <span class="neat-glass-name">${escapeHTML(glassSpec.label)}</span>
+            </div>
+            <div class="neat-card-title-col">
+              <h3 class="neat-card-title">${escapeHTML(name)}</h3>
+              <div class="neat-card-meta">
+                <span>${escapeHTML(entry.group)}</span>
+                <span>•</span>
+                <span>${escapeHTML(abvText)}</span>
+                ${reserveBadge}
+              </div>
+            </div>
           </div>
+          ${waterBadge}
           <p class="neat-card-serve"><strong>Best serve:</strong> ${escapeHTML(entry.serve)}</p>
           <p class="neat-card-why">${escapeHTML(entry.whyNeat)}</p>
           <p class="neat-card-howto"><strong>How to enjoy:</strong> ${escapeHTML(howTo)}</p>
@@ -423,7 +497,7 @@
                 <span class="neat-step-num">1</span>
                 <div>
                   <strong>Pour Small &amp; Match the Glass</strong>
-                  <p>Start with 30–45 ml (1–1.5 oz). Use a tulip, Glencairn, or snifter for aged spirits; a copita for agave; and a chilled wine or cordial glass for sake, vermouth, or digestifs.</p>
+                  <p>Start with 30–45 ml (1–1.5 oz). Use your Glencairn or stemmed Glencairn for whisky and aromatic spirits, a snifter for Cognac/aged rum, a copita for agave, and chilled wine or cordial glasses for sake and digestifs.</p>
                 </div>
               </div>
               <div class="neat-guide-step">
@@ -443,8 +517,8 @@
               <div class="neat-guide-step">
                 <span class="neat-step-num">4</span>
                 <div>
-                  <strong>Water Drops &amp; Pacing</strong>
-                  <p>Keep a glass of still water on the side to cleanse your palate. For cask- or navy-strength spirits (50%+ ABV), 2–3 drops of room-temperature water can unlock hidden aromas.</p>
+                  <strong>Water Drops (Barsoul Drip Bottle)</strong>
+                  <p>Taste the spirit neat first, then use your Barsoul spring-water drip bottle to add 2–4 drops to whiskies or high-proof spirits (50%+ ABV) to tame alcohol heat and unlock hidden aromas.</p>
                 </div>
               </div>
             </div>
