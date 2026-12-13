@@ -69,6 +69,10 @@ When adding or changing a recipe ingredient, verify its `inventoryId`, ingredien
 
 The **Drink Journeys** section offers 1–5-course plans and an open-ended tasting path, tailored by occasion and newcomer or experienced-drinker guidance. Occasion profiles and journey stages live in `js/drink-journeys.js` and reference recipes by stable ID from `DEFAULT_DRINKS`. Keep each stage purposeful, quick occasions concise, and the open-ended route paced with a zero-proof reset and optional close. Party suggestions should support group-scaled punch or bowl serves, include a zero-proof option, and make any coordinated shot toast optional and measured. Truth or Dare game suggestions should be distinctive, easy to build, and use accessible ingredients; game rules must allow passing or swapping prompts, and drinks are optional, never a forfeit or reward. Comfort guidance should offer alcohol-free choices and avoid presenting alcohol as a response to distress. Never design a path to encourage passing out or blacking out. Wind-down and party suggestions may include balanced alcoholic drinks with standard serves, pacing, water, and food. Spirit-forward recommendations can emphasize bold flavor, but should never aim to maximize alcohol intake.
 
+## Neat sippers guide
+
+The **Neat Sippers** section (`js/neat-sippers.js`) identifies spirits, liqueurs, and fortified/fermented bottles that **should** or **could** be enjoyed neat. Entries in `NEAT_SIPPER_ENTRIES` reference stable `DEFAULT_INVENTORY` IDs, display live stock and `✦ Reserve` status, include glassware SVGs (including Glencairn, stemmed Glencairn, snifter, copita, wine, cordial, ochoko/cup, and bowl), provide a 4-step neat-tasting guide plus per-bottle instructions, and flag pours that benefit from spring-water drops (such as whiskies and navy-strength gin via a tasting drip bottle).
+
 ## Verify changes
 
 Run these checks from the repository root after editing inventory, recipes, or app code:
@@ -79,7 +83,7 @@ node -e '
 const fs = require("fs"), vm = require("vm");
 for (const file of [
   "js/data.js", "js/app-storage.js", "js/app-backup.js", "js/inventory-store.js",
-  "js/ui-utils.js", "js/recipe-utils.js", "js/drink-catalog.js", "js/drink-journeys.js", "js/inventory-admin.js",
+  "js/ui-utils.js", "js/recipe-utils.js", "js/drink-catalog.js", "js/drink-journeys.js", "js/neat-sippers.js", "js/inventory-admin.js",
   "js/drink-modal.js", "js/app-state.js", "js/modal.js", "js/app-events.js", "js/app.js"
 ]) new vm.Script(fs.readFileSync(file, "utf8"), { filename: file });
 console.log("JavaScript syntax valid");
@@ -106,5 +110,6 @@ Inventory, custom recipes, tried/constructed progress, measurement preference, t
 - `js/app.js` — app startup, orchestration, catalog rendering, and persistence coordination.
 - `js/app-storage.js`, `js/inventory-store.js`, `js/app-backup.js` — guarded persistence, inventory loading/migration, and backup format handling.
 - `js/drink-catalog.js`, `js/drink-journeys.js`, `js/drink-modal.js`, `js/inventory-admin.js` — catalog operations, guided tasting plans, recipe details, and inventory/admin workflows.
+- `js/neat-sippers.js` — curated neat-sipping guide, glassware SVGs, tasting instructions, and spring-water drip indicators.
 - `js/app-state.js`, `js/app-events.js`, `js/modal.js`, `js/ui-utils.js`, `js/recipe-utils.js` — shared UI state, event wiring, modal behavior, rendering helpers, and recipe calculations.
 - `scripts/validate-data.js` — data-integrity checks for inventory, groups, and recipes.

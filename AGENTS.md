@@ -14,6 +14,7 @@ This guide instructs AI coding assistants (Antigravity, Claude, ChatGPT/Codex, C
 - [`js/data.js`](file:///Users/tokwoonboon/workspace/cocktail/js/data.js): **Single Source of Truth** for inventory catalogs, ingredient groups, and recipe databases.
 - [`js/drink-catalog.js`](file:///Users/tokwoonboon/workspace/cocktail/js/drink-catalog.js): Pure drink filtering, search, and sorting operations, with inventory and state lookups passed in by the app.
 - [`js/drink-journeys.js`](file:///Users/tokwoonboon/workspace/cocktail/js/drink-journeys.js): Curated course-by-course tasting journeys for newcomers and experienced drinkers; uses drink IDs and live stock status from the app.
+- [`js/neat-sippers.js`](file:///Users/tokwoonboon/workspace/cocktail/js/neat-sippers.js): Curated neat-sipping guide (`Should Sip Neat` / `Could Sip Neat`), glassware SVGs, tasting instructions, and spring-water drip indicators; links to live inventory IDs.
 - [`js/inventory-admin.js`](file:///Users/tokwoonboon/workspace/cocktail/js/inventory-admin.js): Inventory glossary and admin rendering and workflows; receives shared app state and services through a context object.
 - [`js/drink-modal.js`](file:///Users/tokwoonboon/workspace/cocktail/js/drink-modal.js): Recipe detail rendering, preparation tools, ingredient options, and drink modal interactions; receives app state and services through a context object.
 - [`js/app-state.js`](file:///Users/tokwoonboon/workspace/cocktail/js/app-state.js): Shared transient navigation, filter, and unit preference state.
@@ -162,7 +163,8 @@ Every built-in drink must include a non-empty `bestMoment`. Write it to help som
 - Choose `glassware` to fit the finished drink's volume plus ice, foam, and garnish. Put the best default vessel first; list only practical alternatives. The modal shows approximate vessel capacities through `getGlasswareCapacity()` in `js/recipe-utils.js`. Typical planning ranges: Nick & Nora 120–180 ml; coupe 150–220 ml; rocks 180–300 ml (double rocks 300–400 ml); highball 250–350 ml; Collins 300–410 ml; flute 150–240 ml; wine/Copa 350–500 ml; hurricane/Tiki 400–600 ml; shot 30–60 ml; shooter 60–90 ml. Treat these as guides, not exact product specifications, since capacity varies by glass design. Keep the SVG card visual in `js/app.js` aligned with the primary vessel, including a paired-glass visual when a drink is served in multiple glasses.
 - Keep guided tasting plans in `js/drink-journeys.js` aligned with real IDs in `DEFAULT_DRINKS`. Let visitors choose an occasion (for example, unwind, quick drink, refreshing, solo, conversation, party, Truth or Dare game, celebration, comfort, or spirit-forward tasting) as well as course count and experience level. Each course needs a clear role, and the occasion should change the drink recommendations. Keep quick occasions intentionally short; include zero-proof choices for social gatherings and resets, and avoid framing alcohol as a remedy for distress or a way to become unconscious. Never design a path to encourage passing out or blacking out. Party plans can offer group-scaled punch/bowl recipes and one coordinated optional shot toast with standard measured portions and a zero-proof alternative. Game rules must make drinking optional, never a forfeit or reward, and allow players to pass or swap prompts; favor distinctive, low-difficulty recipes with accessible ingredients and no specialty equipment. Wind-down and party paths may include balanced alcoholic drinks, but should recommend standard serves, pacing, water, and food. Spirit-forward means flavor intensity with standard serves and pacing, never maximizing alcohol quantity. The Unlimited path should explain its arc instead of listing drinks without progression.
 - If the cocktail can now be made with in-stock bottles, include `"in-stock"` in the `tags` array.
-- Preparation tools are inferred dynamically via `getDrinkTools(drink)` in `js/drink-modal.js` (including automatically adding a **Bottle opener** for drinks featuring bottled carbonated mixers like Chang Soda Water, Chang Lime Soda, Fever-Tree Tonic Water, and ginger beers).
+- Preparation tools are inferred dynamically via `getDrinkTools(drink)` in `js/drink-modal.js` (including automatically adding a **Bottle opener** for drinks featuring bottled carbonated mixers or beers like Chang Soda Water, Chang Lime Soda, Fever-Tree Tonic Water, ginger beers, `beer-lager`, and `stella-artois`).
+- Keep `NEAT_SIPPER_ENTRIES` in `js/neat-sippers.js` aligned with valid `DEFAULT_INVENTORY` IDs.
 
 ---
 
@@ -174,29 +176,16 @@ Before completing any task, run these checks:
 # 1. Syntax check
 node -e "
 const fs = require('fs'), vm = require('vm');
-new vm.Script(fs.readFileSync('js/data.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/app.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/app-storage.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/app-backup.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/drink-catalog.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/inventory-admin.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/drink-modal.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/app-state.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/app-events.js', 'utf8'));
+[
+  'js/data.js', 'js/app.js', 'js/app-storage.js', 'js/app-backup.js',
+  'js/drink-catalog.js', 'js/drink-journeys.js', 'js/neat-sippers.js',
+  'js/inventory-admin.js', 'js/drink-modal.js', 'js/app-state.js', 'js/app-events.js'
+].forEach(f => new vm.Script(fs.readFileSync(f, 'utf8'), { filename: f }));
 console.log('JS syntax valid');
 "
 
-# 2. Data integrity check (IDs, duplicate keys, groups)
-node -e "
-const data = require('./js/data.js');
-const invIds = new Set(data.DEFAULT_INVENTORY.map(i => i.id));
-data.DEFAULT_DRINKS.forEach(d => {
-  d.ingredients.forEach(ing => {
-    if (ing.inventoryId && !invIds.has(ing.inventoryId)) console.warn('Missing invId:', ing.inventoryId, 'in', d.id);
-  });
-});
-console.log('Integrity check passed');
-"
+# 2. Data integrity check (IDs, duplicate keys, groups, neat-sippers)
+node scripts/validate-data.js
 
 # 3. Test local serving
 python3 -m http.server 8089 &

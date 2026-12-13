@@ -19,6 +19,7 @@ This skill guides AI coding assistants through managing the inventory and recipe
 | [`index.html`](../../index.html) | Semantic shell, modals, static navigation | Accessible modal dialogs, responsive nav toggle, SVG icons |
 | [`css/style.css`](../../css/style.css) | All styling, 7 dynamic time-of-day themes, CSS grid | Dynamic themes via `data-theme` on `<html>`. CSS vars: `--accent-gold`, `--accent-copper`, `--bg-primary`, `--bg-card`, `--text-primary`. |
 | [`js/data.js`](../../js/data.js) | **Single Source of Truth** for inventory & recipes | Must remain valid ES/CommonJS (consumable by Node.js validation scripts). **Never read more than the minimum lines needed.** |
+| [`js/neat-sippers.js`](../../js/neat-sippers.js) | Neat-sipping guide, glassware SVGs & water drip flags | `NEAT_SIPPER_ENTRIES` must reference valid `DEFAULT_INVENTORY` IDs. |
 | [`js/app.js`](../../js/app.js) | State machine, stock resolution, rendering engine | Caches core DOM nodes on `init()`, modular helpers hoisted to file scope |
 
 ### Core Data Contracts (`js/data.js`)
@@ -195,7 +196,7 @@ Reserve status is primarily about **rarity and replacement cost**. Mark `premium
 3. **Pill Filtering Pattern**: Use shared `setupFilterPills(selector, getter, setter)` helper.
 4. **Theme Awareness**: Use CSS variables only — never hardcode hex colors like `#fff` or `#f3f4f6`.
 5. **Quantity Updates**: Route through `setItemQuantityDirect(id, newQty)` for atomic sync.
-6. **Drink Preparation Tools**: `getDrinkTools(drink)` in `js/app.js` infers equipment. Update the bottle-opener check when new glass-bottled mixers are added.
+6. **Drink Preparation Tools**: `getDrinkTools(drink)` in `js/drink-modal.js` infers equipment. Update `bottledMixerIds` when new glass-bottled mixers or beers (such as `beer-lager` or `stella-artois`) are added.
 
 ---
 
@@ -207,30 +208,24 @@ Run after every change:
 # Syntax check (fast, always run)
 node -e "
 const fs = require('fs'), vm = require('vm');
-new vm.Script(fs.readFileSync('js/data.js', 'utf8'));
-new vm.Script(fs.readFileSync('js/app.js', 'utf8'));
+[
+  'js/data.js', 'js/app.js', 'js/neat-sippers.js', 'js/drink-modal.js',
+  'js/drink-journeys.js', 'js/inventory-admin.js'
+].forEach(f => new vm.Script(fs.readFileSync(f, 'utf8'), { filename: f }));
 console.log('JS syntax valid');
 "
 
-# Data integrity check (run when recipes or groups were edited)
+# Data integrity check (run when recipes, groups, or neat sippers were edited)
+node scripts/validate-data.js
 node -e "
 const data = require('./js/data.js');
+const neat = require('./js/neat-sippers.js');
 const invIds = new Set(data.DEFAULT_INVENTORY.map(i => i.id));
 let errors = 0;
-Object.entries(data.INGREDIENT_GROUPS).forEach(([grp, def]) => {
-  def.inventoryIds.forEach(id => {
-    if (!invIds.has(id)) { console.error('Unknown ID in group ' + grp + ':', id); errors++; }
-  });
+neat.NEAT_SIPPER_ENTRIES.forEach(e => {
+  if (!invIds.has(e.inventoryId)) { console.error('Unknown inventoryId in neat-sippers:', e.inventoryId); errors++; }
 });
-data.DEFAULT_DRINKS.forEach(d => {
-  d.ingredients.forEach(ing => {
-    if (ing.inventoryId && !invIds.has(ing.inventoryId)) {
-      console.error('Unknown inventoryId in drink ' + d.id + ':', ing.inventoryId);
-      errors++;
-    }
-  });
-});
-if (errors === 0) console.log('All inventory, groups, and drinks validated cleanly.');
+if (errors === 0) console.log('Neat sippers validated cleanly.');
 else process.exit(1);
 "
 ```
