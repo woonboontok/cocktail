@@ -58,7 +58,7 @@
         Object.keys(drinkStatuses).some(id => id.length > 120) ||
         !Object.values(drinkStatuses).every(status =>
           isPlainObject(status) && Object.entries(status).every(([key, value]) =>
-            ["tried", "constructed"].includes(key) && typeof value === "boolean"
+            ["tried", "constructed", "favorite"].includes(key) && typeof value === "boolean"
           )
         )) {
       return { ok: false, error: "Backup drink progress is invalid." };
@@ -66,7 +66,8 @@
 
     const validThemes = ["auto", "morning", "afternoon", "twilight", "evening", "night", "latenight", "graveyard"];
     if (!isPlainObject(preferences) || !["both", "oz", "ml"].includes(preferences.unitPreference) ||
-        !validThemes.includes(preferences.theme) || typeof preferences.filtersCollapsed !== "boolean") {
+        !validThemes.includes(preferences.theme) || typeof preferences.filtersCollapsed !== "boolean" ||
+        (preferences.guestName !== undefined && (typeof preferences.guestName !== "string" || preferences.guestName.length > 40))) {
       return { ok: false, error: "Backup preferences are invalid." };
     }
 
@@ -76,6 +77,7 @@
       cleanStatuses[id] = {};
       if (typeof status.tried === "boolean") cleanStatuses[id].tried = status.tried;
       if (typeof status.constructed === "boolean") cleanStatuses[id].constructed = status.constructed;
+      if (typeof status.favorite === "boolean") cleanStatuses[id].favorite = status.favorite;
     });
 
     return {
@@ -88,7 +90,8 @@
         preferences: {
           unitPreference: preferences.unitPreference,
           theme: preferences.theme,
-          filtersCollapsed: preferences.filtersCollapsed
+          filtersCollapsed: preferences.filtersCollapsed,
+          guestName: typeof preferences.guestName === "string" ? preferences.guestName.trim().slice(0, 40) : ""
         }
       }
     };

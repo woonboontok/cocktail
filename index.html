@@ -57,6 +57,10 @@
 
   <!-- ==================== HERO BANNER ==================== -->
   <section class="hero-banner">
+    <div class="hero-guest-bar" id="hero-guest-bar">
+      <span class="hero-guest-greeting" id="hero-guest-greeting">Welcome to Boon's Home Bar.</span>
+      <button type="button" class="hero-guide-link" id="btn-open-welcome">🍸 First-Time Bar Guide</button>
+    </div>
     <h2 class="hero-title">The Master <span>Cocktail & Mocktail</span> Guide</h2>
     <p class="hero-subtitle">
       Curated home bar recipes, authentic specs, dual measurements (oz/ml), substitution guides, and pro bartending secrets tailored to your home collection.
@@ -97,6 +101,10 @@
 
           <button class="pill-btn pill-my-bar" id="btn-my-bar-toggle" aria-pressed="false">
             ✓ In My Bar Only
+          </button>
+
+          <button type="button" class="pill-btn pill-surprise-me" id="btn-surprise-me" title="Pick a random drink you haven't tried yet">
+            🎲 Surprise Me
           </button>
 
           <button class="pill-btn filter-toggle-btn" id="btn-toggle-filters" aria-expanded="false" aria-controls="filter-groups-container" title="Toggle filters">
@@ -429,6 +437,60 @@
         <div class="modal-form-actions-admin">
           <button type="button" class="pill-btn" id="btn-cancel-admin-item">Cancel</button>
           <button type="submit" class="btn-primary">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== WELCOME / FIRST-TIME GUIDE MODAL ==================== -->
+  <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+    <div class="modal-content welcome-modal-content">
+      <button class="modal-close" id="btn-close-welcome-modal" aria-label="Close welcome guide">&times;</button>
+      <div class="welcome-header">
+        <span class="welcome-eyebrow">Welcome to Boon's Home Bar</span>
+        <h2 class="modal-drink-title" id="welcome-modal-title">Step right in — make yourself at home.</h2>
+        <p class="welcome-intro" id="welcome-intro-text">
+          Good day and welcome! I’m glad you stopped by Boon’s Home Bar. Whether you’re in the mood for a classic cocktail, a refreshing zero-proof pour, or a quiet neat sip, everything on the shelf is here for you to explore.
+        </p>
+      </div>
+
+      <div class="welcome-orientation-grid" aria-label="Bar orientation guide">
+        <div class="welcome-guide-item">
+          <span class="welcome-guide-icon" aria-hidden="true">🍸</span>
+          <div>
+            <h3>Browse, Filter &amp; Surprise Me</h3>
+            <p>Switch between Cocktails, Mocktails, and Shots, filter by <strong>✓ In My Bar Only</strong> or <strong>★ Favorites</strong>, or click <strong>🎲 Surprise Me</strong> for an untried pick.</p>
+          </div>
+        </div>
+        <div class="welcome-guide-item">
+          <span class="welcome-guide-icon" aria-hidden="true">🧭</span>
+          <div>
+            <h3>Drink Journeys</h3>
+            <p>Not sure where to start? Open <strong>Drink Journeys</strong> for a guided multi-course tasting flight matched to your mood and experience.</p>
+          </div>
+        </div>
+        <div class="welcome-guide-item">
+          <span class="welcome-guide-icon" aria-hidden="true">🥃</span>
+          <div>
+            <h3>Neat Sippers</h3>
+            <p>Visit <strong>Neat Sippers</strong> to see which spirits and digestifs shine undiluted, with glassware and spring-water drip guidance.</p>
+          </div>
+        </div>
+        <div class="welcome-guide-item">
+          <span class="welcome-guide-icon" aria-hidden="true">★</span>
+          <div>
+            <h3>Save Your Favorites &amp; Progress</h3>
+            <p>Star your favorite drinks and mark what you’ve <strong>Tried</strong> or <strong>Constructed</strong> so we remember your tastes next time.</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="welcome-form" class="welcome-name-form">
+        <label for="guest-name-input" class="welcome-name-label">Before we pour your first drink, may I ask your name so I can greet you properly when you return?</label>
+        <div class="welcome-name-row">
+          <input type="text" id="guest-name-input" class="form-control" maxlength="40" placeholder="Enter your name (optional)..." autocomplete="given-name">
+          <button type="submit" class="btn-primary">Step Into the Bar</button>
+          <button type="button" class="pill-btn" id="btn-skip-welcome">Just browsing</button>
         </div>
       </form>
     </div>

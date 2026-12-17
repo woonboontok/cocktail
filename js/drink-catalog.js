@@ -106,6 +106,9 @@
     if (state.drinkStatusFilters.constructed !== null) {
       drinks = drinks.filter(d => Boolean(getDrinkStatus(d.id).constructed) === state.drinkStatusFilters.constructed);
     }
+    if (state.drinkStatusFilters.favorite !== null) {
+      drinks = drinks.filter(d => Boolean(getDrinkStatus(d.id).favorite) === state.drinkStatusFilters.favorite);
+    }
     if (state.selectedSpirit !== "all") {
       drinks = drinks.filter(d => matchesSpirit(d, state.selectedSpirit, normalizeSearchText));
     }

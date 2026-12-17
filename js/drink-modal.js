@@ -265,7 +265,7 @@
         </div>
         <h2 class="modal-drink-title" id="modal-drink-title">${escapeHTML(drink.name)}</h2>
         ${drink.otherNames ? `<div class="modal-drink-aliases">Also known as: ${escapeHTML(drink.otherNames)}</div>` : ""}
-      <div class="drink-actions"><button type="button" class="status-action ${status.tried ? "active" : ""}" data-status="tried" aria-pressed="${Boolean(status.tried)}">${status.tried ? "✓ Tried it" : "Mark as tried"}</button><button type="button" class="status-action ${status.constructed ? "active" : ""}" data-status="constructed" aria-pressed="${Boolean(status.constructed)}">${status.constructed ? "⚗ Constructed" : "Mark as constructed"}</button></div>
+      <div class="drink-actions"><button type="button" class="status-action ${status.favorite ? "active" : ""}" data-status="favorite" aria-pressed="${Boolean(status.favorite)}">${status.favorite ? "★ Favorited" : "☆ Favorite"}</button><button type="button" class="status-action ${status.tried ? "active" : ""}" data-status="tried" aria-pressed="${Boolean(status.tried)}">${status.tried ? "✓ Tried it" : "Mark as tried"}</button><button type="button" class="status-action ${status.constructed ? "active" : ""}" data-status="constructed" aria-pressed="${Boolean(status.constructed)}">${status.constructed ? "⚗ Constructed" : "Mark as constructed"}</button></div>
       </div>
 
       <div class="modal-body">

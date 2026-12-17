@@ -18,6 +18,8 @@
   const STORAGE_KEY_DRINK_STATUS = "speakeasy_drink_status_v1";
   const STORAGE_KEY_THEME = "speakeasy_theme_pref_v1";
   const STORAGE_KEY_FILTERS_COLLAPSED = "speakeasy_filters_collapsed_v1";
+  const STORAGE_KEY_GUEST_NAME = "speakeasy_guest_name_v1";
+  const STORAGE_KEY_WELCOME_SEEN = "speakeasy_welcome_seen_v1";
   const THEME_COOKIE = "speakeasy_theme";
   const VALID_THEMES = new Set(["auto", "morning", "afternoon", "twilight", "evening", "night", "latenight", "graveyard"]);
   const RESERVED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
@@ -129,7 +131,7 @@
       if (drinkId.length > 120 || RESERVED_KEYS.has(drinkId)) return;
       if (!status || typeof status !== "object" || Array.isArray(status)) return;
       const normalized = {};
-      ["tried", "constructed"].forEach(key => {
+      ["tried", "constructed", "favorite"].forEach(key => {
         if (typeof status[key] === "boolean") normalized[key] = status[key];
       });
       if (Object.keys(normalized).length) clean[drinkId] = normalized;
@@ -139,7 +141,7 @@
 
   function toggleDrinkStatus(drinkId, status) {
     if (typeof drinkId !== "string" || !drinkId || RESERVED_KEYS.has(drinkId)) return;
-    if (status !== "tried" && status !== "constructed") return;
+    if (status !== "tried" && status !== "constructed" && status !== "favorite") return;
     const current = Object.prototype.hasOwnProperty.call(drinkStatuses, drinkId) ? drinkStatuses[drinkId] : {};
     current[status] = !current[status];
     drinkStatuses[drinkId] = current;
@@ -169,7 +171,8 @@
       preferences: {
         unitPreference: appState.unitPreference,
         theme: getThemePreference(),
-        filtersCollapsed: appState.filtersCollapsed
+        filtersCollapsed: appState.filtersCollapsed,
+        guestName: getGuestName()
       }
     });
   }
@@ -201,6 +204,10 @@
       appStorage.setItem(STORAGE_KEY_UNIT, appState.unitPreference);
       appStorage.setItem(STORAGE_KEY_THEME, parsed.data.preferences.theme);
       appStorage.setItem(STORAGE_KEY_FILTERS_COLLAPSED, appState.filtersCollapsed);
+      if (typeof parsed.data.preferences.guestName === "string") {
+        appStorage.setItem(STORAGE_KEY_GUEST_NAME, parsed.data.preferences.guestName);
+        renderGuestGreeting();
+      }
       try {
         const secureFlag = window.location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `${THEME_COOKIE}=${encodeURIComponent(parsed.data.preferences.theme)}; max-age=31536000; path=/; SameSite=Lax${secureFlag}`;
@@ -500,6 +507,7 @@
     const progressDrinks = progressCategory ? all.filter(d => d.category === progressCategory) : all;
     const constructed = progressDrinks.filter(d => getDrinkStatus(d.id).constructed).length;
     const tried = progressDrinks.filter(d => getDrinkStatus(d.id).tried).length;
+    const favorited = progressDrinks.filter(d => getDrinkStatus(d.id).favorite).length;
 
     const inStockBottles = inventory.filter(i => i.inStock && (i.quantity === undefined || i.quantity > 0)).length;
     const totalBottles = inventory.length;
@@ -526,6 +534,9 @@
           <button type="button" class="stat-filter-btn ${appState.drinkStatusFilters.tried === true ? "active" : ""}" data-status-filter="tried" data-filter-value="true" aria-pressed="${appState.drinkStatusFilters.tried === true}" aria-label="Show tried drinks" title="Show tried drinks">${tried}</button>
           /
           <button type="button" class="stat-filter-btn ${appState.drinkStatusFilters.tried === false ? "active" : ""}" data-status-filter="tried" data-filter-value="false" aria-pressed="${appState.drinkStatusFilters.tried === false}" aria-label="Show drinks not yet tried" title="Show drinks not yet tried">${notTried}</button>
+        </div>
+        <div class="stat-pill">★ Favorites:
+          <button type="button" class="stat-filter-btn ${appState.drinkStatusFilters.favorite === true ? "active" : ""}" data-status-filter="favorite" data-filter-value="true" aria-pressed="${appState.drinkStatusFilters.favorite === true}" aria-label="Show favorite drinks" title="Show favorite drinks">${favorited}</button>
         </div>
       `;
     }
@@ -660,10 +671,10 @@
       }).join("");
 
       return `
-        <div class="drink-card card-${categoryClass}" data-id="${escapeHTML(drink.id)}" role="button" tabindex="0" aria-label="View ${escapeHTML(drink.name)} recipe">
+        <div class="drink-card card-${categoryClass}${status.favorite ? " is-favorite" : ""}" data-id="${escapeHTML(drink.id)}" role="button" tabindex="0" aria-label="View ${escapeHTML(drink.name)} recipe">
           <div class="card-top-bar">
             <span class="drink-category-badge badge-${categoryClass}">${escapeHTML(drink.category)}</span>
-            <div class="card-statuses">${status.tried ? `<span class="drink-status tried">✓ Tried</span>` : ""}${status.constructed ? `<span class="drink-status constructed">⚗ Made</span>` : ""}${stockBadge}${freshProduceBadge}</div>
+            <div class="card-statuses"><button type="button" class="card-favorite-btn ${status.favorite ? "active" : ""}" data-favorite-id="${escapeHTML(drink.id)}" aria-pressed="${Boolean(status.favorite)}" aria-label="${status.favorite ? `Remove ${escapeHTML(drink.name)} from favorites` : `Add ${escapeHTML(drink.name)} to favorites`}" title="${status.favorite ? "Remove from favorites" : "Add to favorites"}">${status.favorite ? "★" : "☆"}</button>${status.tried ? `<span class="drink-status tried">✓ Tried</span>` : ""}${status.constructed ? `<span class="drink-status constructed">⚗ Made</span>` : ""}${stockBadge}${freshProduceBadge}</div>
           </div>
 
           <div class="drink-card-visual ${visual.accentClass}">${visual.icon}</div>
@@ -718,8 +729,17 @@
         const id = card.getAttribute("data-id");
         openDrinkModal(id);
       };
-      card.addEventListener("click", openCard);
+      card.addEventListener("click", event => {
+        const favBtn = event.target.closest(".card-favorite-btn");
+        if (favBtn) {
+          event.stopPropagation();
+          toggleDrinkStatus(favBtn.getAttribute("data-favorite-id"), "favorite");
+          return;
+        }
+        openCard();
+      });
       card.addEventListener("keydown", event => {
+        if (event.target.closest(".card-favorite-btn")) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           openCard();
@@ -862,6 +882,7 @@
     if (appState.filterOnlyMyBar) activeCount++;
     if (appState.drinkStatusFilters.tried !== null) activeCount++;
     if (appState.drinkStatusFilters.constructed !== null) activeCount++;
+    if (appState.drinkStatusFilters.favorite !== null) activeCount++;
 
     if (badge) {
       if (activeCount > 0) {
@@ -908,7 +929,7 @@
     appState.selectedTaste = "all";
     appState.selectedGlass = "all";
     appState.filterOnlyMyBar = false;
-    appState.drinkStatusFilters = { tried: null, constructed: null };
+    appState.drinkStatusFilters = { tried: null, constructed: null, favorite: null };
     appState.sortBy = "popularity-desc";
     const myBarToggleBtn = document.getElementById("btn-my-bar-toggle");
     if (myBarToggleBtn) {
@@ -932,13 +953,44 @@
     updateFilterCollapseState();
   }
 
+  // ==================== SURPRISE ME PICKER ====================
+  function pickSurpriseDrink() {
+    const filtered = getFilteredAndSortedDrinks();
+    const pool = filtered.length ? filtered : getAllDrinks();
+    if (!pool.length) return null;
+
+    const untriedReady = pool.filter(d => !getDrinkStatus(d.id).tried && getDrinkStockStatus(d).canMake);
+    const untriedAny = pool.filter(d => !getDrinkStatus(d.id).tried);
+    const readyAny = pool.filter(d => getDrinkStockStatus(d).canMake);
+
+    const candidates = untriedReady.length
+      ? untriedReady
+      : untriedAny.length
+        ? untriedAny
+        : readyAny.length
+          ? readyAny
+          : pool;
+
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    if (!picked) return null;
+
+    const status = getDrinkStatus(picked.id);
+    const note = status.tried
+      ? `Picked ${picked.name} from your catalog.`
+      : `Surprise pick (not yet tried): ${picked.name}.`;
+    announceStatus(note);
+    openDrinkModal(picked.id);
+    return picked;
+  }
+
   // ==================== APP EVENT MODULE ====================
   const appEvents = window.BoonBarAppEvents.create({
     state: appState,
     actions: {
       resetFilters, renderApp, setupBackToTop, renderDrinkCards,
       updateFilterCollapseState, renderTabButtons, applyTheme,
-      openAddRecipeModal, closeAddRecipeModal, handleSaveCustomRecipe, announceStatus
+      openAddRecipeModal, closeAddRecipeModal, handleSaveCustomRecipe, announceStatus,
+      pickSurpriseDrink
     },
     drinkModal, inventoryAdmin,
     storage: appStorage,
@@ -947,6 +999,105 @@
     },
     modalUtils: { keepFocusInOpenModal }
   });
+
+  // ==================== WELCOME GUIDE & GUEST GREETING ====================
+  function getGuestName() {
+    return (appStorage.getItem(STORAGE_KEY_GUEST_NAME) || "").trim().slice(0, 40);
+  }
+
+  function getTimeOfDayGreeting() {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 17) return "Good afternoon";
+    return "Good evening";
+  }
+
+  function renderGuestGreeting() {
+    const greetingEl = document.getElementById("hero-guest-greeting");
+    const guideBtn = document.getElementById("btn-open-welcome");
+    const guestName = getGuestName();
+    const salutation = getTimeOfDayGreeting();
+    if (greetingEl) {
+      greetingEl.textContent = guestName
+        ? `${salutation}, ${guestName} — welcome back to Boon's Home Bar.`
+        : `${salutation} — welcome to Boon's Home Bar.`;
+    }
+    if (guideBtn) {
+      guideBtn.textContent = guestName ? "🍸 Bar Guide · Change Name" : "🍸 First-Time Bar Guide";
+    }
+  }
+
+  function openWelcomeModal() {
+    const modal = document.getElementById("welcome-modal");
+    const input = document.getElementById("guest-name-input");
+    const intro = document.getElementById("welcome-intro-text");
+    if (!modal) return;
+    const guestName = getGuestName();
+    const salutation = getTimeOfDayGreeting();
+    if (intro) {
+      intro.textContent = guestName
+        ? `${salutation}, ${guestName}! Great to see you back at Boon’s Home Bar. Here is a quick refresher on how everything on the shelf works.`
+        : `${salutation} and welcome! I’m glad you stopped by Boon’s Home Bar. Whether you’re in the mood for a classic cocktail, a refreshing zero-proof pour, or a quiet neat sip, everything on the shelf is here for you to explore.`;
+    }
+    if (input) input.value = guestName;
+    showModal(modal, input || document.getElementById("btn-close-welcome-modal"));
+  }
+
+  function closeWelcomeModal() {
+    const modal = document.getElementById("welcome-modal");
+    if (!modal) return;
+    appStorage.setItem(STORAGE_KEY_WELCOME_SEEN, "true");
+    hideModal(modal);
+  }
+
+  function setupWelcomeGuide() {
+    const modal = document.getElementById("welcome-modal");
+    const form = document.getElementById("welcome-form");
+    const input = document.getElementById("guest-name-input");
+    const skipBtn = document.getElementById("btn-skip-welcome");
+    const closeBtn = document.getElementById("btn-close-welcome-modal");
+    const openBtn = document.getElementById("btn-open-welcome");
+
+    renderGuestGreeting();
+
+    if (openBtn) {
+      openBtn.addEventListener("click", openWelcomeModal);
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeWelcomeModal);
+    }
+    if (skipBtn) {
+      skipBtn.addEventListener("click", () => {
+        closeWelcomeModal();
+        announceStatus("Welcome to Boon's Home Bar. Enjoy browsing the menu.");
+      });
+    }
+    if (modal) {
+      modal.addEventListener("click", event => {
+        if (event.target === modal) closeWelcomeModal();
+      });
+    }
+    if (form) {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const name = (input?.value || "").trim().slice(0, 40);
+        if (name) {
+          appStorage.setItem(STORAGE_KEY_GUEST_NAME, name);
+          announceStatus(`${getTimeOfDayGreeting()}, ${name} — welcome to Boon's Home Bar.`);
+        } else {
+          appStorage.removeItem(STORAGE_KEY_GUEST_NAME);
+          announceStatus("Welcome to Boon's Home Bar. Enjoy browsing the menu.");
+        }
+        renderGuestGreeting();
+        closeWelcomeModal();
+      });
+    }
+
+    const hasSeenWelcome = appStorage.getItem(STORAGE_KEY_WELCOME_SEEN) === "true";
+    if (!hasSeenWelcome && !getGuestName()) {
+      openWelcomeModal();
+    }
+  }
 
   // ==================== INITIALIZATION ====================
   function init() {
@@ -965,6 +1116,7 @@
     renderDiscoveryFilters();
     appEvents.setupEventListeners();
     renderApp();
+    setupWelcomeGuide();
     setInterval(() => { if (getThemePreference() === "auto") applyTheme(); }, 60000);
   }
 

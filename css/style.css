@@ -1876,6 +1876,169 @@ a:hover {
   cursor: pointer;
 }
 .status-action:hover, .status-action.active { background: var(--accent-gold-dim); color: var(--accent-gold); }
+
+.card-favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+}
+
+.card-favorite-btn:hover,
+.card-favorite-btn.active {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-dim);
+}
+
+.card-favorite-btn:active {
+  transform: scale(0.92);
+}
+
+.drink-card.is-favorite {
+  border-color: var(--accent-gold);
+}
+
+.pill-surprise-me {
+  border-color: var(--accent-copper);
+  color: var(--accent-gold);
+}
+
+.pill-surprise-me:hover {
+  background: var(--accent-gold-dim);
+  border-color: var(--accent-gold);
+}
+
+.hero-guest-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-card);
+}
+
+.hero-guest-greeting {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.hero-guide-link {
+  border: 0;
+  background: transparent;
+  color: var(--accent-gold);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-guide-link:hover {
+  color: var(--accent-copper);
+}
+
+.welcome-modal-content {
+  max-width: 680px;
+  padding: 1.75rem;
+}
+
+.welcome-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.35rem;
+}
+
+.welcome-intro {
+  margin: 0.55rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.welcome-orientation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+}
+
+.welcome-guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.welcome-guide-icon {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.welcome-guide-item h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.welcome-guide-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.welcome-name-form {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.welcome-name-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.welcome-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.welcome-name-row .form-control {
+  flex: 1 1 220px;
+}
+
+@media (max-width: 640px) {
+  .welcome-orientation-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .spec-note { display: block; margin-top: 0.2rem; color: var(--text-muted); font-size: 0.76rem; }
 
 [data-theme="morning"] .logo-text h1,

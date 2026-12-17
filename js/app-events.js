@@ -7,7 +7,8 @@
     const {
       resetFilters, renderApp, setupBackToTop, renderDrinkCards,
       updateFilterCollapseState, renderTabButtons, applyTheme,
-      openAddRecipeModal, closeAddRecipeModal, handleSaveCustomRecipe, announceStatus
+      openAddRecipeModal, closeAddRecipeModal, handleSaveCustomRecipe, announceStatus,
+      pickSurpriseDrink
     } = actions;
     const {
       STORAGE_KEY_FILTERS_COLLAPSED, STORAGE_KEY_UNIT, STORAGE_KEY_THEME, THEME_COOKIE
@@ -53,11 +54,11 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
-        // Handle tried/constructed status filter buttons
+        // Handle tried/constructed/favorite status filter buttons
         const button = event.target.closest("button[data-status-filter]");
         if (!button) return;
         const status = button.getAttribute("data-status-filter");
-        if (status !== "tried" && status !== "constructed") return;
+        if (status !== "tried" && status !== "constructed" && status !== "favorite") return;
         const value = button.getAttribute("data-filter-value") === "true";
         state.drinkStatusFilters[status] = state.drinkStatusFilters[status] === value ? null : value;
         renderApp();
@@ -166,6 +167,14 @@
         myBarToggleBtn.setAttribute("aria-pressed", String(state.filterOnlyMyBar));
         renderDrinkCards();
         updateFilterCollapseState();
+      });
+    }
+
+    // Surprise Me drink picker
+    const surpriseMeBtn = document.getElementById("btn-surprise-me");
+    if (surpriseMeBtn && pickSurpriseDrink) {
+      surpriseMeBtn.addEventListener("click", () => {
+        pickSurpriseDrink();
       });
     }
 

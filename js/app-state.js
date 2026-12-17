@@ -13,7 +13,7 @@
       selectedTaste: "all",
       selectedGlass: "all",
       filterOnlyMyBar: false,
-      drinkStatusFilters: { tried: null, constructed: null },
+      drinkStatusFilters: { tried: null, constructed: null, favorite: null },
       inventoryRecipeFilterIds: null,
       sortBy: "popularity-desc"
     };
