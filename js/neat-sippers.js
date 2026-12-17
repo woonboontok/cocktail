@@ -340,10 +340,17 @@
     let tierFilter = "all";
     let stockFilter = "in-stock";
     let groupFilter = "all";
+    let triedFilter = "all";
 
     const escapeHTML = deps.escapeHTML;
     const getInventory = deps.getInventory;
+    const getDrinkStatus = deps.getDrinkStatus || (() => ({}));
+    const toggleDrinkStatus = deps.toggleDrinkStatus || (() => {});
     const getDisplayName = deps.getDisplayName || (item => item.name);
+
+    function isNeatTried(itemId) {
+      return Boolean(getDrinkStatus(`neat:${itemId}`).tried);
+    }
 
     function getStatusBadge(item) {
       if (!item) return { label: "Not in catalog", cls: "neat-badge-missing" };
@@ -405,9 +412,10 @@
       const waterBadge = waterSpec
         ? `<div class="neat-water-pill ${waterSpec.required ? "is-required" : "is-optional"}">💧 ${escapeHTML(waterSpec.label)}</div>`
         : "";
+      const tried = isNeatTried(item.id);
 
       return `
-        <article class="neat-card ${item.inStock ? "is-in-stock" : "is-out-of-stock"}">
+        <article class="neat-card ${item.inStock ? "is-in-stock" : "is-out-of-stock"}${tried ? " is-tried" : ""}">
           <div class="neat-card-top">
             <span class="neat-tier-pill ${tierCls}">${tierLabel}</span>
             <span class="neat-status-badge ${status.cls}">${escapeHTML(status.label)}</span>
@@ -431,6 +439,11 @@
           <p class="neat-card-serve"><strong>Best serve:</strong> ${escapeHTML(entry.serve)}</p>
           <p class="neat-card-why">${escapeHTML(entry.whyNeat)}</p>
           <p class="neat-card-howto"><strong>How to enjoy:</strong> ${escapeHTML(howTo)}</p>
+          <div class="neat-card-actions">
+            <button type="button" class="status-action neat-tried-btn ${tried ? "active" : ""}" data-neat-tried="${escapeHTML(item.id)}" aria-pressed="${tried}">
+              ${tried ? "✓ Tried neat" : "Mark as tried"}
+            </button>
+          </div>
         </article>
       `;
     }
@@ -462,11 +475,14 @@
       const inStockCount = hydrated.filter(({ item }) => item.inStock).length;
       const shouldInStock = hydrated.filter(({ entry, item }) => entry.tier === "should" && item.inStock).length;
       const couldInStock = hydrated.filter(({ entry, item }) => entry.tier === "could" && item.inStock).length;
+      const triedCount = hydrated.filter(({ item }) => isNeatTried(item.id)).length;
 
       const filtered = hydrated.filter(({ entry, item }) => {
         if (tierFilter !== "all" && entry.tier !== tierFilter) return false;
         if (groupFilter !== "all" && entry.group !== groupFilter) return false;
         if (!matchesStock(item)) return false;
+        if (triedFilter === "tried" && !isNeatTried(item.id)) return false;
+        if (triedFilter === "untried" && isNeatTried(item.id)) return false;
         return true;
       });
 
@@ -492,6 +508,7 @@
               <div class="neat-kpi"><strong>${shouldInStock}</strong><span>Should Sip Neat (In Stock)</span></div>
               <div class="neat-kpi"><strong>${couldInStock}</strong><span>Could Sip Neat (In Stock)</span></div>
               <div class="neat-kpi"><strong>${inStockCount}</strong><span>Total Ready to Pour</span></div>
+              <div class="neat-kpi"><strong>${triedCount} / ${hydrated.length}</strong><span>Tried Neat</span></div>
             </div>
           </header>
 
@@ -560,6 +577,15 @@
                 <button type="button" class="neat-pill ${groupFilter === "Fortified & Fermented" ? "active" : ""}" data-neat-group="Fortified & Fermented">Fortified &amp; Fermented</button>
               </div>
             </div>
+
+            <div class="neat-filter-group">
+              <span class="neat-filter-label">Progress</span>
+              <div class="neat-pills">
+                <button type="button" class="neat-pill ${triedFilter === "all" ? "active" : ""}" data-neat-progress="all">All</button>
+                <button type="button" class="neat-pill ${triedFilter === "tried" ? "active" : ""}" data-neat-progress="tried">Tried</button>
+                <button type="button" class="neat-pill ${triedFilter === "untried" ? "active" : ""}" data-neat-progress="untried">Not Tried</button>
+              </div>
+            </div>
           </div>
 
           ${emptyHtml}
@@ -593,6 +619,20 @@
           groupFilter = groupBtn.getAttribute("data-neat-group");
           render();
           container.querySelector(`[data-neat-group="${groupFilter}"]`)?.focus();
+          return;
+        }
+        const progressBtn = event.target.closest("[data-neat-progress]");
+        if (progressBtn) {
+          triedFilter = progressBtn.getAttribute("data-neat-progress");
+          render();
+          container.querySelector(`[data-neat-progress="${triedFilter}"]`)?.focus();
+          return;
+        }
+        const triedBtn = event.target.closest("[data-neat-tried]");
+        if (triedBtn) {
+          const id = triedBtn.getAttribute("data-neat-tried");
+          toggleDrinkStatus(`neat:${id}`, "tried");
+          container.querySelector(`[data-neat-tried="${id}"]`)?.focus();
         }
       });
     }

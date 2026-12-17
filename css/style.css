@@ -1429,6 +1429,14 @@ a:hover {
 .journey-tasting-note { margin-top: 0.5rem; }
 .journey-alcoholic-alternative { margin: 0.45rem 0 0; color: var(--text-secondary); font-size: 0.78rem; }
 
+.journey-neat-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
 .journey-continuation {
   margin-top: 1rem;
   padding: 1rem 1.2rem;
@@ -3508,6 +3516,23 @@ input:checked + .switch-slider:before {
   padding-top: 0.45rem;
   border-top: 1px dashed var(--border-subtle);
   font-size: 0.81rem;
+}
+
+.neat-card-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.neat-tried-btn {
+  padding: 0.42rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.neat-card.is-tried {
+  border-color: var(--accent-gold);
 }
 
 .neat-guide {

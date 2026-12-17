@@ -107,7 +107,7 @@
       drinks: {
         beginner: [
           { drinkId: "aperol-spritz", note: "Three ingredients built straight in the glass: bittersweet orange, Prosecco, and soda for an effortless opener." },
-          { drinkId: "jameson-ginger-lime", note: "An easygoing Irish highball where smooth whiskey, crisp ginger ale, and a squeeze of lime come together in seconds." },
+          { drinkId: "navy-strength-ginger-mule", note: "Four ingredients built over ice: Four Pillars Navy Strength Gin's finger lime and ginger botanicals cut right through fiery ginger beer." },
           { drinkId: "gimlet", note: "Sharp lime and botanical gin in a focused, three-ingredient pour that rewards a short, unhurried pause." },
           { drinkId: "godmother", note: "A rarely ordered two-ingredient classic: clean vodka softens sweet amaretto into a quick, warming sip over ice." },
           { drinkId: "nutty-irishman", note: "Built straight over ice with Irish cream and Frangelico for a fast, roasted-hazelnut dessert pour." },
@@ -131,7 +131,7 @@
       drinks: {
         beginner: [
           { drinkId: "stengah", note: "A rare colonial-era highball: light Scotch and chilled soda water over plenty of ice for a crisp, dry start." },
-          { drinkId: "tom-collins", note: "Fresh lemon, botanical gin, and soda water turn the Tom Collins into a tall, sparkling lemonade." },
+          { drinkId: "mountain-mule", note: "93-proof unaged moonshine meets tart lime and fiery ginger beer for a snappy, grain-forward highball." },
           { drinkId: "paloma", note: "Tart grapefruit soda, fresh lime, and a pinch of salt make tequila bright, snappy, and endlessly refreshing." },
           { drinkId: "pineapple-cooler", note: "Juicy pineapple, spiced rum, mint, and ginger fizz slow the pace while keeping every sip tropical and light." },
           { drinkId: "peach-sake-fizz", note: "A delicate, rare spritz combining ripe peach, silky sake, and citrus bubbles for a soft, airy landing." },
@@ -140,7 +140,7 @@
         ],
         advanced: [
           { drinkId: "melon-spritz", note: "A bright, uncommon aperitivo: honeydew Midori lifted by crisp Prosecco and fresh lime." },
-          { drinkId: "floradora", note: "A 1900s gem pairing gin, raspberry, and lime with fiery ginger beer for a snappy, complex refresher." },
+          { drinkId: "gin-gin-mule", note: "Audrey Saunders's modern classic: Four Pillars Navy Strength Gin, muddled spearmint, fresh lime, and spicy ginger beer." },
           { drinkId: "paloma-mezcal", note: "Woodsmoke mezcal cuts through tart pink grapefruit and salt, adding savory depth to a tall fizz." },
           { drinkId: "brazilian-mule", note: "Grassy cachaça steps in for vodka, giving this ginger-and-lime mule an aromatic sugarcane lift." },
           { drinkId: "pisco-punch", note: "San Francisco's 19th-century classic: floral grape pisco, pineapple, and citrus meet in a silky, cooling pour." },
@@ -156,7 +156,7 @@
         beginner: [
           { drinkId: "french-blonde", note: "Elderflower, grapefruit, and gin open softly, letting floral and citrus aromatics greet you first." },
           { drinkId: "bees-knees", note: "Wildflower honey rounds out tart lemon and juniper gin—sip slowly to taste how honey coats the palate." },
-          { drinkId: "mount-gay-rum-sour", note: "A rare, focused rum sour: aged Barbados rum brings vanilla and oak alongside bright lime." },
+          { drinkId: "white-dog-sour", note: "A Prohibition-style sour showcasing 93-proof unaged moonshine—silky egg-white foam tames the heat and highlights sweet corn." },
           { drinkId: "godfather", note: "Peated Scotch and sweet amaretto evolve gently as the ice melts, shifting from smoke to toasted marzipan." },
           { drinkId: "frangelico-brandy-alexander", note: "Hazelnut liqueur meets brandy and cream for a quiet, nutty, dessert-like close." },
           { drinkId: "virgin-apple-martini", note: "Crisp green apple and lemon offer a clean, alcohol-free intermission without heavy sweetness." },
@@ -165,7 +165,7 @@
         advanced: [
           { drinkId: "sakura-martini", note: "A rare, poetic pour: gin, elderflower, and sake create a delicate, floral-umami study in restraint." },
           { drinkId: "white-lady", note: "Botanical gin, Cointreau, and lemon shaken with egg white reward attention to silky texture and bright peel oils." },
-          { drinkId: "casa-blanca-1945", note: "A 1945 vintage classic: aged rum, maraschino, Cointreau, and lime balance dry cherry-pit complexity with citrus." },
+          { drinkId: "army-and-navy", note: "David Embury's 1948 classic: Four Pillars Navy Strength Gin's finger lime and spice cut cleanly through nutty almond orgeat." },
           { drinkId: "sazerac", note: "No ice in the glass—just an absinthe rinse, rye, and Peychaud's bitters opening drop by drop as it warms." },
           { drinkId: "blood-and-sand", note: "From 1922: smoky Scotch, Cherry Heering, sweet vermouth, and orange juice blend into a remarkably unified sip." },
           { drinkId: "arnold-palmer", note: "Tannic black tea and tart lemonade give a grounded, zero-proof reset between complex pours." },
@@ -188,7 +188,7 @@
         ],
         advanced: [
           { drinkId: "french-75", note: "Botanical gin, lemon, and sparkling wine bring lively effervescence to kick off a spirited evening." },
-          { drinkId: "southside", note: "Think of it as a gin mojito served up—crisp spearmint and lime keep the palate sharp between stories." },
+          { drinkId: "eastside", note: "Cooling cucumber, fresh spearmint, and Four Pillars Navy Strength Gin keep the palate crisp and aromatic between stories." },
           { drinkId: "aviation", note: "Floral crème de violette, maraschino, and lemon give everyone at the table something intriguing to unpack." },
           { drinkId: "manhattan", note: "Stirred rye, sweet vermouth, and bitters sit comfortably in the hand for a slow, lingering round." },
           { drinkId: "espresso-martini", note: "Fresh espresso crema and coffee liqueur bring a welcome second wind late in the conversation." },
@@ -230,7 +230,7 @@
           { drinkId: "soju-tonic", note: "Clean soju, tonic water, and citrus keep everyone's glass light, bubbly, and easy to pace." },
           { drinkId: "barbados-rum-punch", note: "Built on the classic 'one of sour, two of sweet, three of strong, four of weak' ratio—easy to scale into a party jug." },
           { drinkId: "batida-de-limao", note: "A Brazilian crowd-pleaser: cachaça, lime, and condensed milk blended or shaken into a creamy, zesty sipper." },
-          { drinkId: "midori-splice", note: "A rare, bright-green tropical mix of melon liqueur, coconut rum, and pineapple for a playful late-party pour." },
+          { drinkId: "blackberry-moonshine-sour", note: "Jammy wild blackberry liqueur rounds out 93-proof unaged moonshine and fresh lemon into an easy crowd-pleaser." },
           { drinkId: "safe-sex-on-the-beach", note: "Peach nectar, orange, and cranberry keep the zero-proof pitcher colourful, fruity, and welcoming for everyone." },
           { drinkId: "maksa", note: "Korean makgeolli topped with lemon-lime soda creates a tangy, lightly creamy, low-ABV table pour to wind down." }
         ],
@@ -325,14 +325,14 @@
           { drinkId: "monkey-gland-botanist", note: "A rare 1920s Paris classic: botanical gin, fresh orange, grenadine, and an absinthe kiss open the palate with poise." },
           { drinkId: "hemingway-daiquiri", note: "Dry white rum, tart pink grapefruit, maraschino, and lime—no heavy syrup, just crisp spirit and citrus." },
           { drinkId: "sidecar", note: "Warm cognac, candied orange Cointreau, and lemon form one of the great spirit-led sour benchmarks." },
-          { drinkId: "rob-roy", note: "Scotch takes the Manhattan chair alongside sweet vermouth and bitters, highlighting malt smoke and spice." },
+          { drinkId: "white-dog-old-fashioned", note: "93-proof unaged moonshine stirred with 2:1 Demerara syrup and bitters—a pure study in sweet-corn distillate without barrel oak." },
           { drinkId: "between-the-sheets", note: "Cognac and rum share the stage with Cointreau and lemon for a rich, warming, oak-driven landing." },
           { drinkId: "coconut-lime-mocktail", note: "Hydrating coconut and sharp lime give your palate a clean, zero-proof rest between bold spirits." },
           { drinkId: "oaxaca-old-fashioned", note: "Reposado tequila and smoky mezcal stirred with agave and bitters deliver an expressive, slow-sipping agave finish." }
         ],
         advanced: [
           { drinkId: "obituary-cocktail", note: "A rare New Orleans cult classic: gin, dry vermouth, and absinthe stirred icy cold for pure, unapologetic botanicals." },
-          { drinkId: "corpse-reviver-no-2", note: "Equal parts gin, Lillet Blanc, Cointreau, and lemon with an absinthe rinse—razor-sharp and aromatic." },
+          { drinkId: "pegu-club", note: "1920s Rangoon classic: Four Pillars Navy Strength Gin keeps its juniper, finger lime, and orange peel vivid against Cointreau and lime." },
           { drinkId: "montenegroni", note: "A rare, velvety Negroni riff where floral Amaro Montenegro softens the bitter edge and spotlights the gin." },
           { drinkId: "vesper", note: "Gin, vodka, and Lillet Blanc shaken icy cold—silky, quinine-laced, and built for tiny, attentive sips." },
           { drinkId: "naked-and-famous", note: "Equal parts smoky mezcal, Aperol, Chartreuse, and lime—intense, herbal, and remarkably balanced." },
@@ -340,11 +340,44 @@
           { drinkId: "black-widower-cocktail", note: "A rare, darkly aromatic botanical closer where gin, anise, and citrus linger long after the last sip." }
         ]
       }
+    },
+    neat: {
+      label: "Neat sippers · pure pour",
+      description: "A slow, undiluted tasting flight across your shelf—from delicate sakes and botanicals to high-proof spirits and after-dinner digestifs. Pour small 20–30 ml tastes, keep water and your Barsoul drip bottle nearby, and pace yourself.",
+      drinks: {
+        beginner: [
+          { neatId: "choya-rokkonshojo-sake", note: "Start light and chilled at 15% ABV: Junmai Ginjo sake wakes the palate with delicate floral aroma and clean rice umami." },
+          { neatId: "monkey-47-dry-gin", note: "47 botanicals—including lingonberry and spruce—show how a complex gin drinks cleanly neat before moving to darker spirits." },
+          { neatId: "jameson-irish-whiskey", note: "Triple-distilled Irish whiskey is soft, honeyed, and approachable—an ideal centerpiece for learning to nose and sip neat." },
+          { neatId: "jim-beam-black", note: "Extra-aged bourbon brings deeper caramel, vanilla, and toasted oak; add 1–2 drops of spring water if you want to soften the warmth." },
+          { neatId: "disaronno-amaretto", note: "Sweet almond and apricot-kernel warmth give a gentle, dessert-like neat landing." },
+          { drinkId: "cucumber-mint-cooler", note: "Give your palate a crisp, alcohol-free breather with cool cucumber, mint, and soda before deciding on a final digestif." },
+          { neatId: "drambuie", note: "Aged Scotch infused with heather honey and warm spices makes a soothing, traditional after-dinner neat sip." }
+        ],
+        advanced: [
+          { neatId: "pisco", note: "Begin with unaged Quebranta grape pisco at 41.3% ABV—pure floral and dried-fruit aromatics with zero oak interference." },
+          { neatId: "four-pillars-navy-strength-gin", note: "At 58.8% ABV, native finger lime, ginger, and turmeric jump out of the glass; add 3–5 drops of spring water from your Barsoul drip bottle to unlock the aromatics." },
+          { neatId: "moonshine-original", note: "93-proof unaged grain spirit offers a rare benchmark: pure sweet-corn distillate without barrel oak. Taste it neat, then add 1–2 drops of water." },
+          { neatId: "otard-xo-gold-cognac", note: "Long-aged XO Cognac rewards slow nosing and tiny sips—layered dried fig, candied orange peel, and toasted oak unfold over minutes." },
+          { neatId: "mount-gay-black-barrel", note: "Double-cask Barbados rum finished in charred bourbon barrels delivers rich toffee, warm spice, and velvety oak depth." },
+          { drinkId: "rosemary-grapefruit-spritzer", note: "Bitter pink grapefruit and woody rosemary reset the palate cleanly with zero alcohol." },
+          { neatId: "amaro-nonino", note: "Grappa-based alpine amaro with saffron, bitter orange, and honeyed herbs—one of Italy's finest contemplative neat digestifs." }
+        ]
+      }
     }
   };
 
   function create(context) {
-    const { getAllDrinks, getDrinkStockStatus, escapeHTML, openDrinkModal } = context;
+    const {
+      getAllDrinks,
+      getInventory = () => [],
+      getDrinkStockStatus,
+      getDrinkStatus = () => ({}),
+      toggleDrinkStatus = () => {},
+      escapeHTML,
+      openDrinkModal,
+      openNeatSippers = () => {}
+    } = context;
     let courseCount = "3";
     let audience = "beginner";
     let purpose = "unwind";
@@ -353,6 +386,9 @@
     function render() {
       if (!container) return;
       const drinksById = new Map(getAllDrinks().map(drink => [drink.id, drink]));
+      const inventoryById = new Map((getInventory() || []).map(item => [item.id, item]));
+      const neatEntries = root.BoonBarNeatSippers?.NEAT_SIPPER_ENTRIES || [];
+      const neatById = new Map(neatEntries.map(entry => [entry.inventoryId, entry]));
       const selectedCourses = COURSE_PLANS[courseCount].map(index => JOURNEY_COURSES[index]);
       const planTitle = courseCount === "open" ? "Unlimited · open-ended tasting" : `${courseCount}-course journey`;
       const audienceLabel = audience === "beginner" ? "New to cocktails" : "Experienced drinker";
@@ -381,9 +417,49 @@
         const suggestion = typeof pick === "string"
           ? { drinkId: pick, note: `${course.title} for ${purposeProfile.label.toLowerCase()}.` }
           : pick;
+        const courseName = course.key.replace(/-/g, " ");
+
+        if (suggestion.neatId) {
+          const item = inventoryById.get(suggestion.neatId);
+          if (!item) return "";
+          const neatEntry = neatById.get(suggestion.neatId);
+          const inStock = Boolean(item.inStock);
+          const stockClass = inStock ? "journey-stock-ready" : "journey-stock-missing";
+          const stockLabel = inStock ? "Ready on your shelf" : "Out of stock";
+          const abvLabel = item.abv ? `${item.abv}% ABV` : (item.proof || "Neat pour");
+          const serveLabel = neatEntry?.serve || "Neat in a tasting glass";
+          const whyNeat = neatEntry?.whyNeat || "Crafted to be sipped slowly undiluted.";
+          const tried = Boolean(getDrinkStatus(`neat:${item.id}`).tried);
+          return `
+            <article class="journey-course-card">
+              <div class="journey-course-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
+              <div class="journey-course-purpose">
+                <span class="journey-course-kicker">Course ${index + 1} · ${escapeHTML(courseName)}</span>
+                <h3>${escapeHTML(course.title)}</h3>
+                <p>${escapeHTML(course.purpose)}</p>
+              </div>
+              <div class="journey-course-pick">
+                <div class="journey-pick-heading">Suggested for ${escapeHTML(audienceLabel)}</div>
+                <button type="button" class="journey-drink-button" data-journey-open-neat="${escapeHTML(item.id)}">
+                  <span class="journey-drink-name">${escapeHTML(item.name)}</span>
+                  <span class="journey-stock ${stockClass}">${escapeHTML(stockLabel)}</span>
+                  <span class="journey-taste">${escapeHTML(whyNeat)}</span>
+                  <span class="journey-drink-meta">${escapeHTML(serveLabel)} · ${escapeHTML(abvLabel)}</span>
+                </button>
+                <p class="journey-tasting-note">${escapeHTML(suggestion.note)}</p>
+                <div class="journey-neat-actions">
+                  <button type="button" class="status-action neat-tried-btn ${tried ? "active" : ""}" data-journey-neat-tried="${escapeHTML(item.id)}" aria-pressed="${tried}">
+                    ${tried ? "✓ Tried neat" : "Mark as tried"}
+                  </button>
+                  <button type="button" class="journey-inline-drink" data-journey-open-neat="${escapeHTML(item.id)}">Open Neat Sippers</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
         const drink = drinksById.get(suggestion.drinkId);
         if (!drink) return "";
-        const courseName = course.key.replace(/-/g, " ");
         const alternativeId = drink.category === "Mocktail" ? MOCKTAIL_ALCOHOLIC_ALTERNATIVES[drink.id] : null;
         const alternative = alternativeId ? drinksById.get(alternativeId) : null;
         const stock = getDrinkStockStatus(drink);
@@ -499,6 +575,18 @@
           purpose = purposeButton.getAttribute("data-journey-purpose");
           render();
           container.querySelector(`[data-journey-purpose="${purpose}"]`)?.focus();
+          return;
+        }
+        const neatTriedButton = event.target.closest("[data-journey-neat-tried]");
+        if (neatTriedButton) {
+          const id = neatTriedButton.getAttribute("data-journey-neat-tried");
+          toggleDrinkStatus(`neat:${id}`, "tried");
+          container.querySelector(`[data-journey-neat-tried="${id}"]`)?.focus();
+          return;
+        }
+        const openNeatButton = event.target.closest("[data-journey-open-neat]");
+        if (openNeatButton) {
+          openNeatSippers();
           return;
         }
         const drinkButton = event.target.closest("[data-journey-drink]");

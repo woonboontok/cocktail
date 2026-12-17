@@ -406,13 +406,22 @@
 
   const drinkJourneys = window.BoonBarDrinkJourneys.create({
     getAllDrinks,
+    getInventory: () => inventory,
     getDrinkStockStatus,
+    getDrinkStatus,
+    toggleDrinkStatus,
     escapeHTML,
-    openDrinkModal
+    openDrinkModal,
+    openNeatSippers: () => {
+      appState.currentTab = "neat";
+      renderApp();
+    }
   });
 
   const neatSippers = window.BoonBarNeatSippers.create({
     getInventory: () => inventory,
+    getDrinkStatus,
+    toggleDrinkStatus,
     escapeHTML
   });
 
