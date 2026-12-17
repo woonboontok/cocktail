@@ -14,8 +14,8 @@ const INVENTORY_CATEGORIES = {
   fresh_garnishes: "Fresh Produce, Dairy & Garnishes"
 };
 
-const INVENTORY_LAST_UPDATED = "12 December 2026";
-const INVENTORY_SYNC_VERSION = "20261212_3";
+const INVENTORY_LAST_UPDATED = "17 December 2026";
+const INVENTORY_SYNC_VERSION = "20261217_5";
 
 const INVENTORY_UPDATE_REMOVE_IDS = ["irish-whiskey", "absinthe", "laphroaig-10-year", "cachaca", "gio-prosecco", "zonin-prosecco-brut", "bottega-spumante-venezia"];
 
@@ -59,7 +59,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "lemon-lime-soda": { inStock: true, name: "Schweppes Manao Soda Mini - Lemon Lime", notes: "Lemon-lime-flavoured carbonated soda for cocktails and highballs." },
   "tanqueray-gin": { inStock: true, quantity: 1, unit: "bottle", abv: 43.1, notes: "Tanqueray London Dry Gin, 43.1% ABV, 1 bottle in stock." },
   "pisco": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 41.3, notes: "In stock: BarSol Pisco Primero Quebranta, 41.3% ABV, 700ml. Distilled from 100% Quebranta grapes in Ica Valley, Peru. Essential for Pisco Sour and Pisco Punch." },
-  "monkey-47-dry-gin": { inStock: true, incoming: true, quantity: 1, unit: "bottle", notes: "In stock: 1 x 500ml bottle at 47% ABV (plus 1 new bottle incoming). Complex Black Forest gin with citrus, spice, and herbal notes; especially expressive in a Bee's Knees, Gin & Tonic, or Negroni." },
+  "monkey-47-dry-gin": { inStock: true, incoming: false, quantity: 2, unit: "bottle", notes: "In stock: 2 x 500ml bottles at 47% ABV. Complex Black Forest gin with citrus, spice, and herbal notes; especially expressive in a Bee's Knees, Gin & Tonic, or Negroni." },
   "teremana-tequila": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Teremana Tequila Blanco, 40% ABV, 1000ml. In stock." },
   "teremana-tequila-anejo": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Teremana Tequila Añejo, 40% ABV, 1000ml. In stock." },
   "codigo-1530-reposado-cristalino": { inStock: true, incoming: false, quantity: 1, unit: "bottle" },
@@ -72,7 +72,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "midori": { inStock: true, quantity: 1, unit: "bottle" },
   "energy-drink": { inStock: true, quantity: 4, unit: "can" },
   "jameson-irish-whiskey": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles (including received spare Jameson Irish Whiskey 700ml, 40% ABV)." },
-  "disaronno-amaretto": { inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 28, notes: "In stock: 1 bottle. Incoming spare: Disaronno Originale Amaretto 700ml." },
+  "disaronno-amaretto": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 28, notes: "In stock: 2 x 700ml bottles at 28% ABV. Iconic Italian almond-flavored amaretto liqueur." },
   "grand-marnier": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Existing 350ml bottle in stock." },
   "grand-marnier-700ml": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Received spare Grand Marnier 700ml bottle." },
   "myers-dark-rum": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "2 bottles in stock, including received spare: Myers's Original Dark Rum 750ml." },
@@ -93,7 +93,7 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "fresh-mint": { inStock: true, incoming: false, quantity: 1, unit: "bunch", refrigerate: "must", notes: "Fresh mint leaves. In stock: 1 bunch. Keep refrigerated." },
   "beer-lager": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 5.3, notes: "German wheat & lager beers in stock: Erdinger Weissbier and Paulaner (Hefe-Weißbier / Münchner Hell)." },
   "stella-artois": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 5, refrigerate: "preferred", notes: "In stock: Stella Artois Belgian Pilsner, 5.0% ABV. Crisp, clean pilsner for The Spaghett, Somaek, Sake Bomb, and Tequila Chelada." },
-  "four-pillars-navy-strength-gin": { inStock: false, incoming: true, quantity: 1, unit: "bottle", abv: 58.8, notes: "Incoming: Four Pillars Navy Strength Gin 700ml (58.8% ABV, $85.24). Australian craft gin distilled with native finger lime, fresh ginger, turmeric, whole oranges, and Tasmanian pepperberry." },
+  "four-pillars-navy-strength-gin": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 58.8, notes: "In stock: Four Pillars Navy Strength Gin 700ml (58.8% ABV, $85.24). Australian craft gin distilled with native finger lime, fresh ginger, turmeric, whole oranges, and Tasmanian pepperberry." },
   "makgeolli": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 6, notes: "Makgeolli (Korean unfiltered sparkling rice wine), ~6% ABV. Keep refrigerated." },
   "drambuie": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Drambuie Honeyed Scotch Liqueur, 40% ABV, 700ml. In stock." },
   "amaro-nonino": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 35, notes: "Amaro Nonino Herbal Infusion (Quintessentia), 35% ABV, 700ml. In stock." },
@@ -110,7 +110,8 @@ const INVENTORY_UPDATE_OVERRIDES = {
   "tsipouro-tyrnavou": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Tsipouro Tyrnavou, 200ml, 40% ABV." },
   "lawrenny-espresso-martini": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Shake over ice and serve chilled." },
   "rittenhouse-rye": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 50, notes: "In stock: Rittenhouse Straight Rye Whisky 750ml, 50% ABV (100 Proof). Opened for a Manhattan." },
-  "absolut-blue": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles. Absolut Vodka Original Blue 700ml each (40% ABV)." }
+  "absolut-blue": { inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 40, notes: "In stock: 2 bottles. Absolut Vodka Original Blue 700ml each (40% ABV)." },
+  "moonshine-original": { inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 46.5, notes: "In stock: Moonshine Original Unaged Grain Spirit 93 Proof (46.5% ABV, 700ml). Unaged white corn/grain spirit with fresh sweet-corn aroma, bold warm palate, and smooth grain finish." }
 };
 
 const INGREDIENT_GROUPS = {
@@ -219,6 +220,10 @@ const INGREDIENT_GROUPS = {
   "irish-whiskey": {
     label: "Irish Whiskey",
     inventoryIds: ["jameson-irish-whiskey"]
+  },
+  "moonshine": {
+    label: "Moonshine / Unaged Grain Spirit",
+    inventoryIds: ["moonshine-original"]
   },
   "tequila": {
     label: "Tequila",
@@ -445,6 +450,7 @@ const DEFAULT_INVENTORY = [
   { id: "jack-daniels-black-label", name: "Jack Daniel's Black Label Extra Aged Tennessee Whiskey 700ml", category: "spirits", subCategory: "Whiskey › Tennessee", spiritFamily: "Whiskey", spiritStyle: "Tennessee Whiskey", inStock: true, incoming: false, quantity: 1.5, unit: "bottle", abv: 40, notes: "One full 700ml bottle plus one existing bottle about half full (1.5 bottle-equivalents total). Classic charcoal-mellowed Tennessee whiskey with mellow oak, vanilla, and caramel notes." },
   { id: "jim-beam-black", name: "Jim Beam Black Aged Bourbon", category: "spirits", subCategory: "Whiskey › Bourbon", spiritFamily: "Whiskey", spiritStyle: "Bourbon", inStock: true, abv: 43, notes: "Extra-aged Kentucky straight bourbon. Rich caramel and vanilla." },
   { id: "jw-black-label", name: "Johnnie Walker Black Label Scotch Whisky", category: "spirits", subCategory: "Whiskey › Scotch", spiritFamily: "Whiskey", spiritStyle: "Scotch", inStock: true, abv: 40, notes: "12-year blended Scotch whisky with balanced fruit and gentle peat smoke." },
+  { id: "moonshine-original", name: "Moonshine Original Unaged Grain Spirit 93 Proof (700ml)", category: "spirits", subCategory: "Whiskey › Unaged Moonshine", spiritFamily: "Whiskey", spiritStyle: "Unaged Grain Spirit", inStock: true, incoming: false, quantity: 1, unit: "bottle", proof: "93 Proof (46.5% ABV)", abv: 46.5, premium: false, refrigerate: false, notes: "In stock: Moonshine Original Unaged Grain Spirit 93 Proof (46.5% ABV, 700ml). Unaged white corn/grain spirit with fresh sweet-corn aroma, bold warm palate, and smooth grain finish." },
   { id: "hennessy-vsop-cognac", name: "Hennessy VSOP Cognac", category: "spirits", subCategory: "Brandy › Cognac", spiritFamily: "Brandy", spiritStyle: "Cognac", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "Rich VSOP cognac with orchard fruit, vanilla, and toasted oak." },
   { id: "premier-french-brandy-napoleon-special-reserve", name: "Premier French Brandy Napoléon Special Reserve", category: "spirits", subCategory: "Brandy › French Brandy", spiritFamily: "Brandy", spiritStyle: "French Brandy", inStock: true, abv: 40, notes: "Classic French brandy with warm spice, dried fruit, and vanilla." },
   { id: "otard-xo-gold-cognac", name: "Otard XO Gold Cognac", category: "spirits", subCategory: "Brandy › Cognac", spiritFamily: "Brandy", spiritStyle: "Cognac", inStock: true, abv: 40, premium: true, notes: "Luxurious XO cognac with orange peel, caramel, and oak depth." },
@@ -453,8 +459,8 @@ const DEFAULT_INVENTORY = [
   { id: "mount-gay-black-barrel", name: "Mount Gay Barbados Rum Black Barrel Double Cask Blend", category: "spirits", subCategory: "Rum › Aged Barbados", spiritFamily: "Rum", spiritStyle: "Aged Barbados", inStock: true, quantity: 1, unit: "bottle", abv: 43, premium: true, notes: "Aged Barbados rum finished in charred bourbon casks; a polished alternative for dark rum cocktails." },
   { id: "goslings-black-seal-151", name: "Goslings Black Seal 151 Overproof Rum", category: "spirits", subCategory: "Rum › Overproof 151", spiritFamily: "Rum", spiritStyle: "Overproof 151", inStock: true, quantity: 1, unit: "bottle", proof: "75.5% ABV", abv: 75.5, notes: "High-proof Bermuda dark rum for Zombie floats and other overproof-rum recipes." },
   { id: "tanqueray-gin", name: "Tanqueray London Dry Gin", category: "spirits", subCategory: "Gin › London Dry", spiritFamily: "Gin", spiritStyle: "London Dry", inStock: true, abv: 43.1, notes: "Crisp, juniper-led London Dry gin (43.1% ABV) for Negroni, Dry Martini, and French 75." },
-  { id: "monkey-47-dry-gin", name: "Monkey 47 Schwarzwald Dry Gin (500ml)", category: "spirits", subCategory: "Gin › Dry Gin", spiritFamily: "Gin", spiritStyle: "Dry Gin", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 47, premium: true, notes: "In stock: 500ml bottle at 47% ABV. Complex Black Forest gin with citrus, spice, and herbal notes; especially expressive in a Bee's Knees, Gin & Tonic, or Negroni." },
-  { id: "four-pillars-navy-strength-gin", name: "Four Pillars Navy Strength Gin (700ml)", category: "spirits", subCategory: "Gin › Navy Strength", spiritFamily: "Gin", spiritStyle: "Navy Strength", inStock: false, incoming: true, quantity: 1, unit: "bottle", abv: 58.8, premium: true, refrigerate: false, notes: "Incoming: Four Pillars Navy Strength Gin 700ml (58.8% ABV, $85.24). Bold Australian craft gin with native finger lime, fresh ginger, turmeric, whole oranges, and Tasmanian pepperberry. Exceptional in Gimlets, Negronis, Gin & Tonics, and Southsides." },
+  { id: "monkey-47-dry-gin", name: "Monkey 47 Schwarzwald Dry Gin (500ml)", category: "spirits", subCategory: "Gin › Dry Gin", spiritFamily: "Gin", spiritStyle: "Dry Gin", inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 47, premium: true, notes: "In stock: 2 x 500ml bottles at 47% ABV. Complex Black Forest gin with citrus, spice, and herbal notes; especially expressive in a Bee's Knees, Gin & Tonic, or Negroni." },
+  { id: "four-pillars-navy-strength-gin", name: "Four Pillars Navy Strength Gin (700ml)", category: "spirits", subCategory: "Gin › Navy Strength", spiritFamily: "Gin", spiritStyle: "Navy Strength", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 58.8, premium: true, refrigerate: false, notes: "In stock: Four Pillars Navy Strength Gin 700ml (58.8% ABV, $85.24). Bold Australian craft gin with native finger lime, fresh ginger, turmeric, whole oranges, and Tasmanian pepperberry. Exceptional in Gimlets, Negronis, Gin & Tonics, and Southsides." },
   { id: "teremana-tequila", name: "Teremana Tequila Blanco 1000ml", category: "spirits", subCategory: "Agave › Tequila Blanco", spiritFamily: "Agave", spiritStyle: "Blanco Tequila", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1000ml Teremana Tequila Blanco at 40% ABV; crisp agave, citrus peel, and a clean finish ideal for margaritas, Palomas, and tequila-forward cocktails." },
   { id: "teremana-tequila-anejo", name: "Teremana Tequila Añejo 1000ml", category: "spirits", subCategory: "Agave › Tequila Añejo", spiritFamily: "Agave", spiritStyle: "Añejo Tequila", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: 1000ml Teremana Tequila Añejo at 40% ABV. Rich agave, toasted oak, and vanilla finish; ideal for sipping, Añejo Old Fashioned, and Anejo Margaritas." },
   { id: "codigo-1530-reposado-cristalino", name: "Codigo 1530 Reposado Cristalino Tequila (750ml)", category: "spirits", subCategory: "Agave › Tequila Reposado Cristalino", spiritFamily: "Agave", spiritStyle: "Reposado Cristalino", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, premium: true, notes: "In stock: 750ml bottle at 40% ABV. Oak-aged reposado tequila charcoal-filtered to a clear spirit; its agave, vanilla, and oak notes suit Margaritas, Palomas, and spirit-forward tequila cocktails." },
@@ -477,7 +483,7 @@ const DEFAULT_INVENTORY = [
   { id: "giffard-cachaca-thoquino", name: "Giffard Cachaça Thoquino 700ml", category: "spirits", subCategory: "Rum › Cachaça", spiritFamily: "Rum", spiritStyle: "Cachaça", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 40, notes: "In stock: Giffard Cachaça Thoquino, 40% ABV, 700ml. Award-winning Brazilian sugarcane agricole spirit with fresh-cut grass, floral citrus peel, and clean sweetness. The definitive premium base for Caipirinha, Batida, and Brazilian Mule." },
 
   // --- LIQUEURS (User In Stock) ---
-  { id: "disaronno-amaretto", name: "Disaronno Originale Amaretto Liqueur 700ml", category: "liqueurs", subCategory: "Nut & Spice", inStock: true, incoming: true, quantity: 1, unit: "bottle", abv: 28, notes: "In stock: 1 bottle. Incoming spare: Disaronno Originale Amaretto 700ml (28% ABV)." },
+  { id: "disaronno-amaretto", name: "Disaronno Originale Amaretto Liqueur 700ml", category: "liqueurs", subCategory: "Nut & Spice", inStock: true, incoming: false, quantity: 2, unit: "bottle", abv: 28, notes: "In stock: 2 x 700ml bottles at 28% ABV. Iconic Italian almond-flavored amaretto liqueur." },
   { id: "kahlua", name: "Kahlúa Coffee Liqueur", category: "liqueurs", subCategory: "Coffee", inStock: true, abv: 20, notes: "Mexican Arabica coffee and sugarcane rum liqueur for White Russian and B-52." },
   { id: "walcher-coffee", name: "Walcher Premium Coffee Liqueur", category: "liqueurs", subCategory: "Coffee", inStock: true, abv: 20, notes: "Artisanal South Tyrol organic coffee liqueur with deep espresso roast." },
   { id: "lawrenny-espresso-martini", name: "Lawrenny Espresso Martini 1000ml", category: "liqueurs", subCategory: "Ready-to-Serve Cocktails › Coffee", inStock: true, incoming: false, quantity: 1, unit: "bottle", abv: 18, refrigerate: "preferred", notes: "In stock: Lawrenny Espresso Martini, 1000ml, 18% ABV. Tasmanian cold-brew coffee cocktail with local bush and meadow honey, toasted wattle seed, vanilla, nutmeg, cinnamon, and cocoa. Shake over ice and serve chilled." },
@@ -862,7 +868,7 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for after dinner or alongside a small dessert, when you’re in an indulgent and unhurried mood. Serve it cold in the suggested glass and sip slowly, like a liquid dessert.",
     difficulty: 3,
     popularity: 9.7,
-    proTip: "Perform a 'dry shake' (shake all liquid ingredients without ice first) to emulsify the egg white, followed by a 'wet shake' with ice. Drop 2-3 drops of Angostura bitters atop the white foam.\n\nClassic 1-Ingredient Sour Variants:\n• Rum Sour: Swap bourbon for 2 oz Mount Gay Black Barrel Barbados Rum (or Bacardi Superior) for a bright, tropical, sugarcane-rich sour.\n• New York Sour: Gently float 0.5 oz of dry red wine over the top of the foam.\n• Amaretto Sour: Swap bourbon for Disaronno Amaretto (or use 1.5 oz amaretto + 0.75 oz bourbon).",
+    proTip: "Perform a 'dry shake' (shake all liquid ingredients without ice first) to emulsify the egg white, followed by a 'wet shake' with ice. Drop 2-3 drops of Angostura bitters atop the white foam.\n\nClassic 1-Ingredient Sour Variants:\n• Rum Sour: Swap bourbon for 2 oz Mount Gay Black Barrel Barbados Rum (or Bacardi Superior) for a bright, tropical, sugarcane-rich sour.\n• New York Sour: Gently float 0.5 oz of dry red wine over the top of the foam.\n• Amaretto Sour: Swap bourbon for Disaronno Amaretto (or use 1.5 oz amaretto + 0.75 oz bourbon).\n• White Dog Sour: Swap bourbon for 2 oz Moonshine Original Unaged Grain Spirit (93 Proof) for a crisp, sweet-corn Prohibition-style sour.",
     ingredients: [
       { amountOz: "2 oz", amountMl: "60 ml", item: "Jim Beam Black Bourbon (or JD Bonded Rye)", substitute: "Mount Gay Black Barrel Rum (for Rum Sour) or Jack Daniel's Bonded Rye", inventoryId: "jim-beam-black", ingredientGroup: "rye-bourbon" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh pressed lemon or lime juice", inventoryId: "fresh-lemons" },
@@ -4450,9 +4456,9 @@ const DEFAULT_DRINKS = [
     bestMoment: "Best for an evening catch-up or a relaxed pause between plans, when you’re in an easygoing and conversational mood. Serve it freshly shaken and chilled.",
     difficulty: 2,
     popularity: 9.7,
-    proTip: "Make honey syrup by mixing 3 parts pure honey to 1 part warm water so it pours and dissolves easily. With this rich 3:1 syrup, use 0.75 oz for the classic, softer honey-and-juniper sour. For Monkey 47's 47% ABV and intense citrus-spice botanicals, use 0.5 oz: the drier balance keeps the gin prominent and makes a brighter, more spirit-forward Bee's Knees variant. Shake either build hard with fresh lemon; adjust the honey in small increments.",
+    proTip: "Make honey syrup by mixing 3 parts pure honey to 1 part warm water so it pours and dissolves easily. With this rich 3:1 syrup, use 0.75 oz for the classic, softer honey-and-juniper sour. For Monkey 47's 47% ABV and intense citrus-spice botanicals—or Four Pillars Navy Strength Gin's 58.8% ABV finger lime and ginger punch—use 0.5 oz: the drier balance keeps the gin prominent and makes a brighter, more spirit-forward Bee's Knees variant. Shake hard with fresh lemon; adjust the honey in small increments.",
     ingredients: [
-      { amountOz: "2 oz", amountMl: "60 ml", item: "Monkey 47 Schwarzwald Dry Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "monkey-47-dry-gin", ingredientGroup: "gin" },
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Monkey 47 Schwarzwald Dry Gin", substitute: "Four Pillars Navy Strength Gin | Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "monkey-47-dry-gin", ingredientGroup: "gin" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons" },
       { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Honey Syrup (3:1 honey to warm water)", substitute: "0.5 oz for the Monkey 47 variant (balances its 47% ABV) | Simple syrup with honey", inventoryId: "honey-syrup" }
     ],
@@ -6555,6 +6561,177 @@ const DEFAULT_DRINKS = [
       "Garnish with a thin cucumber ribbon or fresh mint leaf."
     ],
     tags: ["gin", "navy-strength", "cucumber", "mint", "lime", "refreshing", "modern-classic", "in-stock"]
+  },
+  {
+    id: "navy-strength-ginger-mule",
+    name: "Navy Strength Ginger Mule",
+    otherNames: "Four Pillars Ginger Mule",
+    category: "Cocktail",
+    baseSpirit: "Gin",
+    glassware: "Highball",
+    alcoholLevel: "Medium (~14% ABV)",
+    alcoholScore: 2,
+    tasteProfile: "Fiery Ginger, Native Finger Lime, Bright Citrus & Peppery Botanicals",
+    bestMoment: "Best for a warm-weather sundowner or easygoing Friday evening catch-up, when you want a crisp, spicy highball with real botanical backbone. Serve tall over plenty of ice while the ginger beer is brisk.",
+    difficulty: 1,
+    popularity: 8.9,
+    proTip: "Recommended by Four Pillars Distillery to showcase Navy Strength Gin's 58.8% ABV, fresh ginger, and turmeric botanicals against fiery ginger beer. If using Fever-Tree Ginger Beer, stir gently once from the bottom so carbonation stays sharp.",
+    ingredients: [
+      { amountOz: "1.5 oz", amountMl: "45 ml", item: "Four Pillars Navy Strength Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "four-pillars-navy-strength-gin", ingredientGroup: "gin" },
+      { amountOz: "0.5 oz", amountMl: "15 ml", item: "Fresh Lime Juice", substitute: "Fresh squeezed lime juice", inventoryId: "fresh-limes" },
+      { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" },
+      { amountOz: "4 oz", amountMl: "120 ml", item: "Fever-Tree Premium Ginger Beer", substitute: "Bundaberg Ginger Beer", inventoryId: "fever-tree-ginger-beer", ingredientGroup: "ginger-beer" },
+      { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Spearmint Sprig & Lime Wedge", substitute: "Lime wheel", inventoryId: "fresh-mint" }
+    ],
+    instructions: [
+      "Fill a tall highball glass with fresh ice cubes.",
+      "Pour in Four Pillars Navy Strength Gin, fresh lime juice, and Angostura bitters.",
+      "Top with chilled ginger beer and stir gently once from the bottom to combine.",
+      "Garnish with a lime wedge and a fresh mint sprig."
+    ],
+    tags: ["gin", "navy-strength", "ginger-beer", "lime", "highball", "refreshing", "in-stock"]
+  },
+  {
+    id: "gin-gin-mule",
+    name: "Gin-Gin Mule",
+    otherNames: "Pegu Club Ginger Mint Gin Mule",
+    category: "Cocktail",
+    baseSpirit: "Gin",
+    glassware: "Highball",
+    alcoholLevel: "Medium (~15% ABV)",
+    alcoholScore: 2,
+    tasteProfile: "Zesty Lime, Cooling Spearmint, Spicy Ginger Beer & Punchy Juniper",
+    bestMoment: "Best for a lively backyard gathering or humid afternoon, when you want something brighter and more aromatic than a Moscow Mule. Serve immediately over cracked or cubed ice while the mint aroma is fresh.",
+    difficulty: 2,
+    popularity: 9.2,
+    proTip: "Created by Audrey Saunders at Bemelmans Bar in New York as a cross between a Moscow Mule and a Mojito. Four Pillars Navy Strength Gin's 58.8% ABV and native finger lime + ginger botanicals cut right through the mint and ginger beer.",
+    ingredients: [
+      { amountOz: "1.5 oz", amountMl: "45 ml", item: "Four Pillars Navy Strength Gin", substitute: "Tanqueray London Dry Gin | The Botanist Islay Dry Gin", inventoryId: "four-pillars-navy-strength-gin", ingredientGroup: "gin" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lime Juice", substitute: "Fresh lime juice", inventoryId: "fresh-limes" },
+      { amountOz: "0.5 oz", amountMl: "15 ml", item: "Simple Syrup", substitute: "Rich simple syrup", inventoryId: "simple-syrup" },
+      { amountOz: "6-8 leaves", amountMl: "6-8 leaves", item: "Fresh Spearmint Leaves", substitute: "Fresh mint sprigs", inventoryId: "fresh-mint" },
+      { amountOz: "3 oz", amountMl: "90 ml", item: "Fever-Tree Premium Ginger Beer", substitute: "Bundaberg Ginger Beer", inventoryId: "fever-tree-ginger-beer", ingredientGroup: "ginger-beer" }
+    ],
+    instructions: [
+      "Gently muddle the fresh mint leaves with simple syrup and lime juice in a cocktail shaker.",
+      "Add Four Pillars Navy Strength Gin and ice, then shake hard for 10 seconds.",
+      "Strain into a highball glass filled with fresh ice.",
+      "Top with chilled ginger beer, stir gently once, and garnish with a slapped mint sprig."
+    ],
+    tags: ["gin", "navy-strength", "mint", "ginger-beer", "lime", "modern-classic", "refreshing", "in-stock"]
+  },
+  {
+    id: "white-dog-sour",
+    name: "White Dog Sour",
+    otherNames: "Prohibition Moonshine Sour",
+    category: "Cocktail",
+    baseSpirit: "Whiskey",
+    glassware: "Coupe / Rocks",
+    alcoholLevel: "Medium-High (~21% ABV)",
+    alcoholScore: 3,
+    tasteProfile: "Sweet Corn Grain, Crisp Lemon, Silky Foam & Aromatic Bitters",
+    bestMoment: "Best for an unhurried evening drink when you want to explore unaged grain whiskey in a familiar, silky-smooth sour format. Serve freshly shaken and sip while the foam cap is thick and aromatic.",
+    difficulty: 2,
+    popularity: 8.6,
+    proTip: "Unaged moonshine (white dog) has no barrel oak tannins, so it behaves like a rustic, sweet-corn white spirit. A thorough dry shake with egg white followed by a cold wet shake tames the 93-proof warmth and lets the clean grain sweetness shine.",
+    ingredients: [
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Moonshine Original Unaged Grain Spirit 93 Proof", substitute: "Jim Beam Black Bourbon", inventoryId: "moonshine-original", ingredientGroup: "moonshine" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Simple Syrup", substitute: "Honey syrup (3:1)", inventoryId: "simple-syrup" },
+      { amountOz: "0.5 oz", amountMl: "15 ml", item: "Egg White (or Aquafaba)", substitute: "Omit for a crisp non-foamy sour", inventoryId: "egg-white" },
+      { amountOz: "3 drops", amountMl: "3 drops", item: "Angostura Bitters", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" }
+    ],
+    instructions: [
+      "Add moonshine, fresh lemon juice, simple syrup, and egg white to a shaker without ice.",
+      "Dry shake vigorously for 10 seconds to build a dense foam.",
+      "Add ice and shake hard for 12–15 seconds until well chilled.",
+      "Double strain into a chilled coupe or rocks glass over fresh ice, and dot the foam with Angostura bitters."
+    ],
+    tags: ["moonshine", "whiskey", "unaged", "sour", "egg-white", "lemon", "in-stock"]
+  },
+  {
+    id: "mountain-mule",
+    name: "Mountain Mule",
+    otherNames: "Moonshine Ginger Highball",
+    category: "Cocktail",
+    baseSpirit: "Whiskey",
+    glassware: "Highball",
+    alcoholLevel: "Medium (~14% ABV)",
+    alcoholScore: 2,
+    tasteProfile: "Sweet Corn Spirit, Fiery Ginger Beer, Tart Lime & Crisp Spice",
+    bestMoment: "Best for a casual evening hangout or weekend barbecue, when you want a punchy, effervescent highball that opens up unaged grain aromas. Serve ice-cold in a tall glass.",
+    difficulty: 1,
+    popularity: 8.7,
+    proTip: "Effervescent ginger beer and fresh lime lift the sweet corn notes of 93-proof unaged moonshine while keeping the finish clean and refreshing. Add 2 dashes of Angostura bitters on top for extra spice.",
+    ingredients: [
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Moonshine Original Unaged Grain Spirit 93 Proof", substitute: "Jameson Irish Whiskey", inventoryId: "moonshine-original", ingredientGroup: "moonshine" },
+      { amountOz: "0.5 oz", amountMl: "15 ml", item: "Fresh Lime Juice", substitute: "Fresh lime juice", inventoryId: "fresh-limes" },
+      { amountOz: "4 oz", amountMl: "120 ml", item: "Fever-Tree Premium Ginger Beer", substitute: "Bundaberg Ginger Beer", inventoryId: "fever-tree-ginger-beer", ingredientGroup: "ginger-beer" },
+      { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" },
+      { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Spearmint Sprig & Lime Wedge", substitute: "Lime wheel", inventoryId: "fresh-mint" }
+    ],
+    instructions: [
+      "Fill a tall highball glass completely with ice cubes.",
+      "Pour in the unaged moonshine and fresh lime juice.",
+      "Top with chilled ginger beer and stir gently once from bottom to top.",
+      "Float 2 dashes of Angostura bitters on top and garnish with a lime wedge and fresh mint sprig."
+    ],
+    tags: ["moonshine", "whiskey", "unaged", "ginger-beer", "lime", "highball", "refreshing", "in-stock"]
+  },
+  {
+    id: "blackberry-moonshine-sour",
+    name: "Blackberry Moonshine Sour",
+    otherNames: "Bramble Moonshine Sour",
+    category: "Cocktail",
+    baseSpirit: "Whiskey",
+    glassware: "Rocks / Old Fashioned",
+    alcoholLevel: "Medium-High (~20% ABV)",
+    alcoholScore: 3,
+    tasteProfile: "Jammy Wild Blackberry, Sweet Corn Grain & Bright Tart Lemon",
+    bestMoment: "Best for a relaxed weekend afternoon or casual get-together, when you want a vibrant, berry-driven sour with rustic grain warmth underneath. Serve over fresh ice.",
+    difficulty: 1,
+    popularity: 8.8,
+    proTip: "Rich wild blackberry liqueur (Giffard Crème de Mûre) naturally complements the sweet-corn backbone of unaged 93-proof moonshine, rounding out its spirited edge into a juicy, balanced sour.",
+    ingredients: [
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Moonshine Original Unaged Grain Spirit 93 Proof", substitute: "Jim Beam Black Bourbon", inventoryId: "moonshine-original", ingredientGroup: "moonshine" },
+      { amountOz: "0.5 oz", amountMl: "15 ml", item: "Giffard Crème de Mûre (Blackberry Liqueur)", substitute: "L'Heritier Guyot Crème de Cassis", inventoryId: "creme-de-mure" },
+      { amountOz: "0.75 oz", amountMl: "22.5 ml", item: "Fresh Lemon Juice", substitute: "Fresh lemon juice", inventoryId: "fresh-lemons" },
+      { amountOz: "0.5 oz", amountMl: "15 ml", item: "Simple Syrup", substitute: "Honey syrup (3:1)", inventoryId: "simple-syrup" }
+    ],
+    instructions: [
+      "Combine moonshine, Crème de Mûre, fresh lemon juice, and simple syrup in a shaker with ice.",
+      "Shake vigorously for 12 seconds until well chilled.",
+      "Strain into a rocks glass filled with fresh ice.",
+      "Garnish with a lemon wheel."
+    ],
+    tags: ["moonshine", "whiskey", "unaged", "blackberry", "creme-de-mure", "lemon", "sour", "in-stock"]
+  },
+  {
+    id: "white-dog-old-fashioned",
+    name: "White Dog Old Fashioned",
+    otherNames: "Unaged Corn Spirit Old Fashioned",
+    category: "Cocktail",
+    baseSpirit: "Whiskey",
+    glassware: "Rocks / Old Fashioned",
+    alcoholLevel: "High (~34% ABV)",
+    alcoholScore: 4,
+    tasteProfile: "Toasted Demerara, Sweet Corn Grain, Aromatic Spice & Orange Oil",
+    bestMoment: "Best for a quiet nightcap or tasting session when you want to appreciate the pure corn and grain character of unaged moonshine softened by demerara and bitters. Stir well and sip slowly.",
+    difficulty: 1,
+    popularity: 8.4,
+    proTip: "Because unaged grain spirit lacks barrel-aged caramel and vanillin, using rich 2:1 Demerara syrup instead of white simple syrup supplies the missing molasses warmth while preserving the bright, sweet-corn distillate.",
+    ingredients: [
+      { amountOz: "2 oz", amountMl: "60 ml", item: "Moonshine Original Unaged Grain Spirit 93 Proof", substitute: "Jim Beam Black Bourbon", inventoryId: "moonshine-original", ingredientGroup: "moonshine" },
+      { amountOz: "0.25 oz", amountMl: "7.5 ml", item: "Demerara Syrup (2:1 Rich Syrup)", substitute: "Simple syrup or maple/agave syrup", inventoryId: "demerara-syrup", ingredientGroup: "old-fashioned-sweetener" },
+      { amountOz: "2 dashes", amountMl: "2 dashes", item: "Angostura Bitters", substitute: "Aromatic bitters", inventoryId: "angostura-bitters" },
+      { amountOz: "Garnish", amountMl: "Garnish", item: "Fresh Orange Peel", substitute: "Lemon twist", inventoryId: "fresh-oranges" }
+    ],
+    instructions: [
+      "Add Demerara syrup, Angostura bitters, and moonshine to a mixing glass or rocks glass.",
+      "Add a large ice block (or dense ice cubes) and stir gently for 20–25 seconds until chilled and lightly diluted.",
+      "Express a fresh orange peel over the surface and drop it into the glass."
+    ],
+    tags: ["moonshine", "whiskey", "unaged", "old-fashioned", "spirit-forward", "bitters", "in-stock"]
   }
 ];
 

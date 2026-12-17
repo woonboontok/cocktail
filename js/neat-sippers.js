@@ -13,7 +13,7 @@
 
   function getGlasswareSpec(entry, item) {
     const id = item.id;
-    if (["jw-black-label", "rittenhouse-rye", "jd-bonded-rye", "jim-beam-black", "jameson-irish-whiskey"].includes(id)) {
+    if (["jw-black-label", "rittenhouse-rye", "jd-bonded-rye", "jim-beam-black", "jameson-irish-whiskey", "moonshine-original"].includes(id)) {
       return { shape: "glencairn", label: "Glencairn / Stemmed Glencairn" };
     }
     if (["four-pillars-navy-strength-gin", "monkey-47-dry-gin", "the-botanist-gin", "pisco", "giffard-cachaca-thoquino"].includes(id)) {
@@ -48,6 +48,7 @@
         return { required: true, label: "Add 3–5 drops spring water (Barsoul drip bottle)" };
       case "jim-beam-black":
       case "jameson-irish-whiskey":
+      case "moonshine-original":
       case "topanito-mezcal-artesanal-espadin":
         return { required: false, label: "Optional: 1–2 drops spring water (Barsoul drip bottle)" };
       default:
@@ -254,6 +255,13 @@
       group: "Spirits",
       serve: "Neat in a small tasting glass",
       whyNeat: "Fresh-cut sugarcane spirit with grassy, floral notes; enjoyable neat as an introduction to agricole-style spirits."
+    },
+    {
+      inventoryId: "moonshine-original",
+      tier: "could",
+      group: "Spirits",
+      serve: "Neat or with 1–2 drops of spring water",
+      whyNeat: "At 93 proof (46.5% ABV), this unaged grain spirit delivers clean sweet-corn aroma, warm grain texture, and a surprisingly smooth finish worth tasting neat."
     },
     {
       inventoryId: "frangelico",
