@@ -1040,7 +1040,7 @@
         : `${salutation} and welcome! I’m glad you stopped by Boon’s Home Bar. Whether you’re in the mood for a classic cocktail, a refreshing zero-proof pour, or a quiet neat sip, everything on the shelf is here for you to explore.`;
     }
     if (input) input.value = guestName;
-    showModal(modal, input || document.getElementById("btn-close-welcome-modal"));
+    showModal(modal, "#guest-name-input");
   }
 
   function closeWelcomeModal() {

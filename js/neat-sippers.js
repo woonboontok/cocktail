@@ -352,6 +352,10 @@
       return Boolean(getDrinkStatus(`neat:${itemId}`).tried);
     }
 
+    function isNeatFavorite(itemId) {
+      return Boolean(getDrinkStatus(`neat:${itemId}`).favorite);
+    }
+
     function getStatusBadge(item) {
       if (!item) return { label: "Not in catalog", cls: "neat-badge-missing" };
       if (item.inStock && item.incoming) return { label: "In Stock (+ Incoming)", cls: "neat-badge-stock" };
@@ -413,9 +417,10 @@
         ? `<div class="neat-water-pill ${waterSpec.required ? "is-required" : "is-optional"}">💧 ${escapeHTML(waterSpec.label)}</div>`
         : "";
       const tried = isNeatTried(item.id);
+      const favorite = isNeatFavorite(item.id);
 
       return `
-        <article class="neat-card ${item.inStock ? "is-in-stock" : "is-out-of-stock"}${tried ? " is-tried" : ""}">
+        <article class="neat-card ${item.inStock ? "is-in-stock" : "is-out-of-stock"}${tried ? " is-tried" : ""}${favorite ? " is-favorite" : ""}">
           <div class="neat-card-top">
             <span class="neat-tier-pill ${tierCls}">${tierLabel}</span>
             <span class="neat-status-badge ${status.cls}">${escapeHTML(status.label)}</span>
@@ -440,6 +445,9 @@
           <p class="neat-card-why">${escapeHTML(entry.whyNeat)}</p>
           <p class="neat-card-howto"><strong>How to enjoy:</strong> ${escapeHTML(howTo)}</p>
           <div class="neat-card-actions">
+            <button type="button" class="status-action neat-tried-btn ${favorite ? "active" : ""}" data-neat-favorite="${escapeHTML(item.id)}" aria-pressed="${favorite}">
+              ${favorite ? "★ Favorited" : "☆ Favorite"}
+            </button>
             <button type="button" class="status-action neat-tried-btn ${tried ? "active" : ""}" data-neat-tried="${escapeHTML(item.id)}" aria-pressed="${tried}">
               ${tried ? "✓ Tried neat" : "Mark as tried"}
             </button>
@@ -476,11 +484,13 @@
       const shouldInStock = hydrated.filter(({ entry, item }) => entry.tier === "should" && item.inStock).length;
       const couldInStock = hydrated.filter(({ entry, item }) => entry.tier === "could" && item.inStock).length;
       const triedCount = hydrated.filter(({ item }) => isNeatTried(item.id)).length;
+      const favoriteCount = hydrated.filter(({ item }) => isNeatFavorite(item.id)).length;
 
       const filtered = hydrated.filter(({ entry, item }) => {
         if (tierFilter !== "all" && entry.tier !== tierFilter) return false;
         if (groupFilter !== "all" && entry.group !== groupFilter) return false;
         if (!matchesStock(item)) return false;
+        if (triedFilter === "favorites" && !isNeatFavorite(item.id)) return false;
         if (triedFilter === "tried" && !isNeatTried(item.id)) return false;
         if (triedFilter === "untried" && isNeatTried(item.id)) return false;
         return true;
@@ -509,6 +519,7 @@
               <div class="neat-kpi"><strong>${couldInStock}</strong><span>Could Sip Neat (In Stock)</span></div>
               <div class="neat-kpi"><strong>${inStockCount}</strong><span>Total Ready to Pour</span></div>
               <div class="neat-kpi"><strong>${triedCount} / ${hydrated.length}</strong><span>Tried Neat</span></div>
+              <div class="neat-kpi"><strong>${favoriteCount}</strong><span>Favorites</span></div>
             </div>
           </header>
 
@@ -582,6 +593,7 @@
               <span class="neat-filter-label">Progress</span>
               <div class="neat-pills">
                 <button type="button" class="neat-pill ${triedFilter === "all" ? "active" : ""}" data-neat-progress="all">All</button>
+                <button type="button" class="neat-pill ${triedFilter === "favorites" ? "active" : ""}" data-neat-progress="favorites">★ Favorites</button>
                 <button type="button" class="neat-pill ${triedFilter === "tried" ? "active" : ""}" data-neat-progress="tried">Tried</button>
                 <button type="button" class="neat-pill ${triedFilter === "untried" ? "active" : ""}" data-neat-progress="untried">Not Tried</button>
               </div>
@@ -626,6 +638,13 @@
           triedFilter = progressBtn.getAttribute("data-neat-progress");
           render();
           container.querySelector(`[data-neat-progress="${triedFilter}"]`)?.focus();
+          return;
+        }
+        const favoriteBtn = event.target.closest("[data-neat-favorite]");
+        if (favoriteBtn) {
+          const id = favoriteBtn.getAttribute("data-neat-favorite");
+          toggleDrinkStatus(`neat:${id}`, "favorite");
+          container.querySelector(`[data-neat-favorite="${id}"]`)?.focus();
           return;
         }
         const triedBtn = event.target.closest("[data-neat-tried]");

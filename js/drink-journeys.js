@@ -429,7 +429,9 @@
           const abvLabel = item.abv ? `${item.abv}% ABV` : (item.proof || "Neat pour");
           const serveLabel = neatEntry?.serve || "Neat in a tasting glass";
           const whyNeat = neatEntry?.whyNeat || "Crafted to be sipped slowly undiluted.";
-          const tried = Boolean(getDrinkStatus(`neat:${item.id}`).tried);
+          const neatStatus = getDrinkStatus(`neat:${item.id}`);
+          const tried = Boolean(neatStatus.tried);
+          const favorite = Boolean(neatStatus.favorite);
           return `
             <article class="journey-course-card">
               <div class="journey-course-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
@@ -448,6 +450,9 @@
                 </button>
                 <p class="journey-tasting-note">${escapeHTML(suggestion.note)}</p>
                 <div class="journey-neat-actions">
+                  <button type="button" class="status-action neat-tried-btn ${favorite ? "active" : ""}" data-journey-neat-favorite="${escapeHTML(item.id)}" aria-pressed="${favorite}">
+                    ${favorite ? "★ Favorited" : "☆ Favorite"}
+                  </button>
                   <button type="button" class="status-action neat-tried-btn ${tried ? "active" : ""}" data-journey-neat-tried="${escapeHTML(item.id)}" aria-pressed="${tried}">
                     ${tried ? "✓ Tried neat" : "Mark as tried"}
                   </button>
@@ -575,6 +580,13 @@
           purpose = purposeButton.getAttribute("data-journey-purpose");
           render();
           container.querySelector(`[data-journey-purpose="${purpose}"]`)?.focus();
+          return;
+        }
+        const neatFavoriteButton = event.target.closest("[data-journey-neat-favorite]");
+        if (neatFavoriteButton) {
+          const id = neatFavoriteButton.getAttribute("data-journey-neat-favorite");
+          toggleDrinkStatus(`neat:${id}`, "favorite");
+          container.querySelector(`[data-journey-neat-favorite="${id}"]`)?.focus();
           return;
         }
         const neatTriedButton = event.target.closest("[data-journey-neat-tried]");

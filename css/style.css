@@ -1911,6 +1911,8 @@ a:hover {
 .pill-surprise-me {
   border-color: var(--accent-copper);
   color: var(--accent-gold);
+  justify-content: center;
+  touch-action: manipulation;
 }
 
 .pill-surprise-me:hover {
@@ -3686,6 +3688,8 @@ input:checked + .switch-slider:before {
   padding-top: 0.5rem;
   border-top: 1px solid var(--border-subtle);
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   justify-content: flex-end;
 }
 
@@ -3694,7 +3698,8 @@ input:checked + .switch-slider:before {
   font-size: 0.8rem;
 }
 
-.neat-card.is-tried {
+.neat-card.is-tried,
+.neat-card.is-favorite {
   border-color: var(--accent-gold);
 }
 

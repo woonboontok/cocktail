@@ -443,9 +443,9 @@
   </div>
 
   <!-- ==================== WELCOME / FIRST-TIME GUIDE MODAL ==================== -->
-  <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
-    <div class="modal-content welcome-modal-content">
-      <button class="modal-close" id="btn-close-welcome-modal" aria-label="Close welcome guide">&times;</button>
+  <div id="welcome-modal" class="modal-backdrop" aria-hidden="true" inert>
+    <div class="modal-dialog welcome-modal-content" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+      <button type="button" class="modal-close-btn" id="btn-close-welcome-modal" aria-label="Close welcome guide">&times;</button>
       <div class="welcome-header">
         <span class="welcome-eyebrow">Welcome to Boon's Home Bar</span>
         <h2 class="modal-drink-title" id="welcome-modal-title">Step right in — make yourself at home.</h2>

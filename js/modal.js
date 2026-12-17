@@ -12,7 +12,9 @@
     backdrop.setAttribute("aria-hidden", "false");
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
-    const target = focusSelector ? backdrop.querySelector(focusSelector) : backdrop.querySelector("button, input, select, textarea");
+    const target = focusSelector
+      ? (typeof focusSelector === "string" ? backdrop.querySelector(focusSelector) : focusSelector)
+      : backdrop.querySelector("button, input, select, textarea");
     if (target) target.focus();
   }
 
