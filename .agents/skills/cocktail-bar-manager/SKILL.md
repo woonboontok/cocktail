@@ -152,14 +152,29 @@ If the new bottle belongs to an existing spirit family (gin, rum, tequila, sake,
 > [!IMPORTANT]
 > **Never set `refrigerate: true` (boolean).** Always use `"must"` or `"preferred"`. The app handles legacy `true` as `"preferred"` for safety, but all new and edited entries must use string values.
 
-### Step 5 — Cocktail recipe review (targeted read)
-Search for the item id in drink recipes using grep rather than reading the whole file:
+### Step 5 — Existing Drink Catalog Review (`js/data.js`)
+Review the existing drinks in `DEFAULT_DRINKS` to check whether the new bottle can be used within or alongside existing recipes:
 ```bash
 grep -n "item-id\|SubstituteName" js/data.js | head -40
 ```
-Only read the relevant recipe blocks. Update `inventoryId` or `ingredientGroup` references where needed. Add new classic cocktails unlocked by the new bottle.
+- Update `inventoryId`, `ingredientGroup`, `substitute`, `proTip`, and `preferNonPremium` where the new bottle is a natural fit or primary option.
+- Add `"in-stock"` to `tags` for any existing drink that can now be made with in-stock bottles.
 
-### Step 6 — Verify (always last)
+### Step 6 — Search Official & Authentic Websites for New Cocktails
+Search the bottle's **official producer/distillery website** and **authentic cocktail references** (e.g., IBA, Difford's Guide, Punch, Imbibe, Liquor.com) for cocktails and drinks the new addition can make—especially those using ingredients already in stock:
+- Add qualifying recipes to `DEFAULT_DRINKS` in `js/data.js` with full schema fields (`bestMoment`, `proTip`, `amountOz`/`amountMl`, `glassware`, `alcoholLevel`, `alcoholScore`, `tasteProfile`, `difficulty`, `popularity`, `instructions`, `tags`).
+- Set `preferNonPremium: true` on `ingredientGroup` ingredients when heavy modifiers would mask a Reserve (`premium: true`) bottle.
+
+### Step 7 — Neat Sippers Section Review (`js/neat-sippers.js`)
+Evaluate whether the new bottle is worth adding to the Neat Sippers guide:
+- Determine if it belongs in `Should Sip Neat` (`tier: "should"`) or `Could Sip Neat` (`tier: "could"`), or if it is strictly a mixer.
+- If worth adding, add an entry to `NEAT_SIPPER_ENTRIES` with `serve` and `whyNeat`, and update `getGlasswareSpec()` and `getWaterDripSpec()` (Barsoul spring-water drip guidance for 45%+ ABV or cask/peated/navy-strength pours) as needed.
+
+### Step 8 — Drink Journey Section Review (`js/drink-journeys.js`)
+Review `JOURNEY_PURPOSES` in `js/drink-journeys.js` to see whether any newly unlocked cocktails (or a new neat sipper) naturally improve the different occasion courses (`unwind`, `quick`, `refresh`, `solo`, `company`, `celebrate`, `party`, `game`, `spiritForward`, `neat`):
+- Only swap or add picks where the drink fits the course's role (`opening`, `brightener`, `feature`, `slow-sip`, `soft-landing`, `reset`, `digestif`) and respects pacing, zero-proof resets, and `AGENTS.md` journey guidelines.
+
+### Step 9 — Verify (always last)
 ```bash
 node -e "
 const fs = require('fs'), vm = require('vm');
