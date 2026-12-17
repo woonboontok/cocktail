@@ -487,6 +487,7 @@ a:hover {
   padding: 2.2rem 1.15rem 1.8rem;
   text-align: center;
   position: relative;
+  overflow: hidden;
 }
 
 .hero-banner::before {
@@ -2697,6 +2698,20 @@ a:hover {
   .search-box {
     flex: 0 0 auto;
     width: 100%;
+  }
+  .sort-group {
+    width: 100%;
+  }
+  .sort-group .custom-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+  .pill-my-bar,
+  .pill-surprise-me,
+  .filter-toggle-btn {
+    width: 100%;
+    justify-content: center;
   }
   .form-row {
     grid-template-columns: 1fr;
